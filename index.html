@@ -4,91 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ETS 토익 단기공략 Part 5 & 6 통합 문제은행 & 핵심 암기장</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pretendard & Noto Sans KR -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Pretendard', 'Noto Sans KR', 'system-ui', '-apple-system', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Pretendard', 'Noto Sans KR', 'system-ui', '-apple-system', 'sans-serif'] },
           colors: {
-            navy: {
-              DEFAULT: '#1E293B',
-              light: '#334155',
-              dark: '#0F172A',
-            },
-            accent: {
-              DEFAULT: '#EA580C',
-              light: '#FFF7ED',
-              hover: '#C2410C',
-            },
-            brand: {
-              DEFAULT: '#4F46E5',
-              light: '#EEF2FF',
-            }
+            navy: { DEFAULT: '#1E293B', light: '#334155', dark: '#0F172A' },
+            accent: { DEFAULT: '#EA580C', light: '#FFF7ED', hover: '#C2410C' },
+            brand: { DEFAULT: '#4F46E5', light: '#EEF2FF' }
           }
         }
       }
     };
   </script>
   <style>
-    body {
-      background-color: #F8FAFC;
-      color: #1E293B;
-      font-family: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #F1F5F9;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-    .dropzone-active {
-      border-color: #EA580C !important;
-      background-color: #FFF7ED !important;
-    }
-    /* Flashcard blur mask */
-    .blur-mask {
-      filter: blur(6px);
-      user-select: none;
-      cursor: pointer;
-      transition: filter 0.2s ease, opacity 0.2s ease;
-    }
-    .blur-mask:hover {
-      filter: blur(4px);
-    }
-    .blur-revealed {
-      filter: blur(0px) !important;
-      user-select: auto;
-    }
-    /* Safe area padding for mobile bottom nav */
-    @media (max-width: 767px) {
-      body {
-        padding-bottom: 74px;
-      }
-    }
+    body { background-color: #F8FAFC; color: #1E293B; font-family: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .dropzone-active { border-color: #EA580C !important; background-color: #FFF7ED !important; }
+    .blur-mask { filter: blur(6px); user-select: none; cursor: pointer; transition: filter 0.2s ease; }
+    .blur-mask:hover { filter: blur(4px); }
+    .blur-revealed { filter: blur(0px) !important; user-select: auto; }
+    @media (max-width: 767px) { body { padding-bottom: 74px; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-navy selection:text-white">
@@ -96,11 +41,8 @@
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-navy text-white shadow-sm border-b border-slate-700/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Brand + Load Status -->
       <button onclick="navigateTab('bank')" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-          ETS
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0 group-hover:scale-105 transition-transform">ETS</div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight truncate">토익 단기공략 P5·6</h1>
@@ -127,7 +69,7 @@
         </button>
       </nav>
 
-      <!-- Header Utility Actions -->
+      <!-- Utility Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button onclick="openImportModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-bold transition-colors shadow-xs flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
@@ -168,7 +110,6 @@
 
     <!-- ==================== VIEW 1: QUIZ BANK ==================== -->
     <section id="view-bank" class="fade-in space-y-6">
-      <!-- Local file:// or missing questions.json notice -->
       <div id="bank-fetch-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
         <div class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded-md bg-amber-200/80 font-extrabold text-[11px] shrink-0">안내</span>
@@ -232,12 +173,8 @@
             <p class="text-xs text-slate-500 mt-1">즉시 해설을 보며 공부하거나, 실전처럼 마지막에 한꺼번에 채점하세요.</p>
           </div>
           <div class="bg-slate-100 p-1.5 rounded-xl inline-flex items-center w-full sm:w-auto border border-slate-200/60">
-            <button id="toggle-study" onclick="setQuizMode('study')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-xs">
-              학습 모드 (즉시 해설)
-            </button>
-            <button id="toggle-exam" onclick="setQuizMode('exam')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-500 hover:text-navy">
-              실전 모드 (제출 후 채점)
-            </button>
+            <button id="toggle-study" onclick="setQuizMode('study')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-xs">학습 모드 (즉시 해설)</button>
+            <button id="toggle-exam" onclick="setQuizMode('exam')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-500 hover:text-navy">실전 모드 (제출 후 채점)</button>
           </div>
         </div>
 
@@ -265,11 +202,8 @@
             <h2 class="text-lg font-extrabold text-navy">단원 및 유형별 문제은행</h2>
             <p class="text-xs text-slate-500 mt-0.5">원하는 파트와 단원, 세부 유형을 골라 바로 풀 수 있습니다.</p>
           </div>
-          <button onclick="startAllQuestions()" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold transition-colors">
-            전체 문항 풀기 →
-          </button>
+          <button onclick="startAllQuestions()" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold transition-colors">전체 문항 풀기 →</button>
         </div>
-
         <div id="unit-tree-container" class="space-y-6"></div>
       </div>
     </section>
@@ -305,13 +239,10 @@
         <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
           <div id="quiz-progress-bar" class="h-full bg-navy rounded-full transition-all duration-300" style="width: 5%"></div>
         </div>
-
         <div id="quiz-nav-bar" class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
       </div>
 
-      <!-- Quiz Body -->
       <div id="quiz-body-grid" class="grid grid-cols-1 gap-5">
-        <!-- Part 6 Passage Panel -->
         <div id="part6-passage-panel" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 flex flex-col">
           <div class="border-b border-slate-100 pb-3 mb-4 flex items-center justify-between">
             <div>
@@ -323,19 +254,15 @@
           <div id="p6-body" class="text-sm sm:text-[15px] leading-8 text-slate-800 whitespace-pre-line custom-scroll overflow-y-auto max-h-[55vh] pr-1"></div>
         </div>
 
-        <!-- Question & Options Panel -->
         <div id="question-panel" class="bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-slate-200/80 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span id="q-label" class="text-xs font-extrabold text-slate-400 tracking-wide">QUESTION 1</span>
               <span id="q-id-tag" class="text-[11px] font-mono text-slate-400"></span>
             </div>
-
             <p id="q-text" class="text-base sm:text-lg font-semibold text-navy leading-relaxed mb-6"></p>
-
             <div id="options-container" class="space-y-3"></div>
 
-            <!-- Immediate Explanation Box (Study Mode) -->
             <div id="explanation-box" class="hidden mt-6 rounded-2xl p-5 border fade-in">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
@@ -354,19 +281,13 @@
           </div>
 
           <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
-            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold text-sm transition-colors disabled:opacity-40 disabled:pointer-events-none">
-              ← 이전
-            </button>
+            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-bold text-sm transition-colors disabled:opacity-40 disabled:pointer-events-none">← 이전</button>
             <div class="hidden sm:block text-[11px] text-slate-400">
               단축키: <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">A-D</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">1-4</kbd> 선택 · <kbd class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">Enter</kbd> 다음
             </div>
             <div class="flex items-center gap-2">
-              <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition-colors shadow-xs">
-                다음 →
-              </button>
-              <button id="btn-submit" onclick="finishQuiz()" class="hidden px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-sm transition-colors shadow-xs">
-                채점하기 ✓
-              </button>
+              <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition-colors shadow-xs">다음 →</button>
+              <button id="btn-submit" onclick="finishQuiz()" class="hidden px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-sm transition-colors shadow-xs">채점하기 ✓</button>
             </div>
           </div>
         </div>
@@ -383,32 +304,16 @@
             <p class="text-sm text-slate-500 mt-1">틀린 문항은 오답 노트에 자동 저장되었습니다.</p>
           </div>
           <div class="flex flex-wrap gap-2.5">
-            <button id="btn-retry-wrong" onclick="retryWrongFromResults()" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition-colors shadow-xs">
-              오답만 다시 풀기
-            </button>
-            <button onclick="navigateTab('bank')" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition-colors shadow-xs">
-              문제은행 홈으로
-            </button>
+            <button id="btn-retry-wrong" onclick="retryWrongFromResults()" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition-colors shadow-xs">오답만 다시 풀기</button>
+            <button onclick="navigateTab('bank')" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition-colors shadow-xs">문제은행 홈으로</button>
           </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-            <div class="text-xs font-semibold text-slate-500">정답 수</div>
-            <div id="res-score" class="text-2xl font-extrabold text-navy mt-1 tabular-nums">0 / 0</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-            <div class="text-xs font-semibold text-slate-500">정답률</div>
-            <div id="res-accuracy" class="text-2xl font-extrabold text-emerald-600 mt-1 tabular-nums">0%</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-            <div class="text-xs font-semibold text-slate-500">소요 시간</div>
-            <div id="res-time" class="text-2xl font-extrabold text-navy mt-1 tabular-nums">00:00</div>
-          </div>
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-            <div class="text-xs font-semibold text-slate-500">문항당 평균</div>
-            <div id="res-avg-time" class="text-2xl font-extrabold text-accent mt-1 tabular-nums">0초</div>
-          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100"><div class="text-xs font-semibold text-slate-500">정답 수</div><div id="res-score" class="text-2xl font-extrabold text-navy mt-1 tabular-nums">0 / 0</div></div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100"><div class="text-xs font-semibold text-slate-500">정답률</div><div id="res-accuracy" class="text-2xl font-extrabold text-emerald-600 mt-1 tabular-nums">0%</div></div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100"><div class="text-xs font-semibold text-slate-500">소요 시간</div><div id="res-time" class="text-2xl font-extrabold text-navy mt-1 tabular-nums">00:00</div></div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100"><div class="text-xs font-semibold text-slate-500">문항당 평균</div><div id="res-avg-time" class="text-2xl font-extrabold text-accent mt-1 tabular-nums">0초</div></div>
         </div>
       </div>
 
@@ -424,26 +329,15 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: 핵심 암기장 (STUDY NOTES & FLASHCARDS) ==================== -->
+    <!-- ==================== VIEW 4: 핵심 암기장 ==================== -->
     <section id="view-notes" class="hidden fade-in space-y-5">
-      <!-- Missing study_notes.json notice -->
-      <div id="notes-fetch-banner" class="hidden bg-brand-light border border-brand/25 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-navy">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-md bg-brand text-white font-extrabold text-[11px] shrink-0">안내</span>
-          <span><code class="font-mono font-bold text-brand">study_notes.json</code>을 같은 폴더에 두거나 <strong>+ JSON 추가</strong>로 업로드하면 UNIT 01~18 전체 488개 암기 항목이 로드됩니다.</span>
-        </div>
-        <button onclick="openImportModal()" class="px-3 py-1.5 rounded-lg bg-brand hover:bg-indigo-700 text-white font-bold shrink-0 self-start sm:self-center transition-colors">JSON 업로드</button>
-      </div>
-
-      <!-- Top Summary & Controls -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-brand-light text-brand text-[11px] font-extrabold mb-1.5">ETS 핵심 암기장</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-brand-light text-brand text-[11px] font-extrabold mb-1.5">ETS 핵심 암기장 · UNIT 01~18 전체 수록</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-navy">Part 5 & 6 필수 문법·콜로케이션 암기장</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">가려진 영역을 클릭하면 정답이 공개됩니다. 플래시카드 모드로 빠르게 회독해 보세요.</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">검색창에 <strong class="text-accent">★</strong> 를 입력하면 취약 개념만 모아볼 수 있습니다. 가려진 영역은 클릭 시 공개됩니다.</p>
           </div>
-          <!-- Overall Memorization Progress + Flashcard CTA -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 min-w-[200px]">
               <div class="flex items-center justify-between text-xs font-bold mb-1.5">
@@ -461,42 +355,35 @@
           </div>
         </div>
 
-        <!-- Search + UNIT Dropdown + Test Mode Toggle + Unmemorized Filter -->
         <div class="flex flex-col lg:flex-row gap-2.5 pt-2 border-t border-slate-100">
-          <!-- Search -->
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input id="notes-search" type="text" oninput="renderNotesView()" placeholder="영어 표현, 한글 뜻, 섹션 제목 검색..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+            <input id="notes-search" type="text" oninput="renderNotesView()" placeholder="영어 표현, 한글 뜻, ★(취약 개념) 검색..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
           </div>
 
-          <!-- UNIT Dropdown -->
           <select id="notes-unit-select" onchange="setNotesUnit(this.value)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand shrink-0">
             <option value="all">전체 UNIT</option>
           </select>
 
-          <!-- Mask Mode Toggle -->
           <div class="bg-slate-100 p-1 rounded-xl inline-flex items-center border border-slate-200/60 shrink-0">
             <button id="mask-none" onclick="setMaskMode('none')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all">모두 보기</button>
             <button id="mask-ko" onclick="setMaskMode('ko')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all">뜻 가리기</button>
             <button id="mask-en" onclick="setMaskMode('en')" class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all">영어 가리기</button>
           </div>
 
-          <!-- Unmemorized Only Toggle -->
           <button id="btn-unmem-only" onclick="toggleUnmemorizedOnly()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 transition-colors shrink-0 flex items-center justify-center gap-1.5">
             <span id="unmem-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
             <span>미암기만 보기</span>
           </button>
         </div>
 
-        <!-- Category Filter Pills -->
         <div id="notes-cat-pills" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
       </div>
 
-      <!-- Study Notes Cards Container -->
       <div id="notes-content-container" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== VIEW 5: 오답 노트 (WRONG NOTES) ==================== -->
+    <!-- ==================== VIEW 5: 오답 노트 ==================== -->
     <section id="view-wrong" class="hidden fade-in space-y-5">
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -505,18 +392,14 @@
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">틀렸던 문항이 자동 저장됩니다. 다시 풀어 마스터한 문항은 개별 삭제할 수 있습니다.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-wrong-session" onclick="startWrongNoteQuiz()" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs">
-            오답 집중 풀이 →
-          </button>
-          <button id="btn-clear-all-wrong" onclick="requestClearAllWrong()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40 text-slate-600 text-xs sm:text-sm font-bold transition-colors">
-            전체 비우기
-          </button>
+          <button id="btn-wrong-session" onclick="startWrongNoteQuiz()" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs">오답 집중 풀이 →</button>
+          <button id="btn-clear-all-wrong" onclick="requestClearAllWrong()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40 text-slate-600 text-xs sm:text-sm font-bold transition-colors">전체 비우기</button>
         </div>
       </div>
       <div id="wrong-list-container" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== VIEW 6: 북마크 (BOOKMARKS) ==================== -->
+    <!-- ==================== VIEW 6: 북마크 ==================== -->
     <section id="view-bookmark" class="hidden fade-in space-y-5">
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -524,9 +407,7 @@
           <h2 class="text-lg sm:text-xl font-extrabold text-navy">북마크 문항 (<span id="bookmark-page-count" class="text-amber-500">0</span>문항)</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">풀이 중 별표(★) 표시해 둔 핵심 문항을 모아 빠르게 복습하세요.</p>
         </div>
-        <button id="btn-bookmark-session" onclick="startBookmarkQuiz()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs shrink-0">
-          북마크 집중 풀이 →
-        </button>
+        <button id="btn-bookmark-session" onclick="startBookmarkQuiz()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs shrink-0">북마크 집중 풀이 →</button>
       </div>
       <div id="bookmark-list-container" class="space-y-3"></div>
     </section>
@@ -545,13 +426,9 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-
-      <!-- Progress Bar -->
       <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-5">
         <div id="fc-progress-bar" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 10%"></div>
       </div>
-
-      <!-- Active Card Area -->
       <div id="fc-card-body">
         <div onclick="flipFlashcard()" class="min-h-[220px] rounded-2xl border-2 border-slate-200 hover:border-brand/50 bg-slate-50/70 p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all select-none">
           <span id="fc-meta" class="text-[11px] font-bold text-slate-400 mb-3"></span>
@@ -561,18 +438,11 @@
           </div>
           <p id="fc-hint" class="mt-5 text-xs font-semibold text-slate-400">카드를 클릭하여 뜻 확인하기</p>
         </div>
-
         <div class="mt-5 grid grid-cols-2 gap-3">
-          <button onclick="flashcardAnswer(false)" class="py-3 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-300 hover:text-rose-600 text-slate-700 font-extrabold text-sm transition-colors">
-            다시 볼래요
-          </button>
-          <button onclick="flashcardAnswer(true)" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm transition-colors shadow-xs">
-            ✓ 외웠어요 (체크)
-          </button>
+          <button onclick="flashcardAnswer(false)" class="py-3 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-300 hover:text-rose-600 text-slate-700 font-extrabold text-sm transition-colors">다시 볼래요</button>
+          <button onclick="flashcardAnswer(true)" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm transition-colors shadow-xs">✓ 외웠어요 (체크)</button>
         </div>
       </div>
-
-      <!-- Done State -->
       <div id="fc-done-body" class="hidden py-8 text-center space-y-4 fade-in">
         <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center text-2xl font-extrabold">✓</div>
         <div>
@@ -598,23 +468,19 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-
       <div id="dropzone" class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center transition-colors cursor-pointer hover:border-accent/60 hover:bg-slate-50" onclick="document.getElementById('json-file-input').click()">
         <input id="json-file-input" type="file" accept=".json,application/json" multiple class="hidden" onchange="handleQuestionFileSelect(event)" />
         <svg class="w-9 h-9 mx-auto text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
         <p class="text-sm font-bold text-navy">여기에 .json 파일을 드래그하거나 클릭하여 선택</p>
         <p class="text-xs text-slate-400 mt-1">문제은행 JSON / 핵심 암기장 JSON 자동 인식 (여러 파일 동시 업로드 가능)</p>
       </div>
-
       <div class="my-4 flex items-center gap-3">
         <div class="flex-1 h-px bg-slate-200"></div>
         <span class="text-xs font-bold text-slate-400">또는 JSON 배열 직접 붙여넣기</span>
         <div class="flex-1 h-px bg-slate-200"></div>
       </div>
-
-      <textarea id="json-paste-area" rows="5" placeholder='문제 JSON 또는 암기장 JSON 배열을 붙여넣으세요...' class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"></textarea>
+      <textarea id="json-paste-area" rows="5" placeholder="문제 JSON 또는 암기장 JSON 배열을 붙여넣으세요..." class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"></textarea>
       <div id="import-error-msg" class="hidden mt-2 text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200"></div>
-
       <div class="mt-5 flex items-center justify-end gap-2">
         <button onclick="closeImportModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-bold">닫기</button>
         <button onclick="handlePasteQuestionImport()" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm font-bold shadow-xs">불러오기</button>
@@ -634,7 +500,6 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-
       <div class="space-y-3">
         <button onclick="exportProgressBackup()" class="w-full p-4 rounded-xl border border-slate-200 hover:border-navy/40 hover:bg-slate-50 text-left transition-colors flex items-center justify-between gap-3">
           <div>
@@ -643,7 +508,6 @@
           </div>
           <svg class="w-5 h-5 text-navy shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
         </button>
-
         <button onclick="document.getElementById('backup-file-input').click()" class="w-full p-4 rounded-xl border border-brand/30 bg-brand-light/40 hover:bg-brand-light text-left transition-colors flex items-center justify-between gap-3">
           <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" onchange="importProgressBackup(event)" />
           <div>
@@ -652,7 +516,6 @@
           </div>
           <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
         </button>
-
         <button onclick="requestResetProgress()" class="w-full p-4 rounded-xl border border-rose-200 bg-rose-50/40 hover:bg-rose-50 text-left transition-colors flex items-center justify-between gap-3">
           <div>
             <div class="text-sm font-bold text-rose-700">학습 기록 초기화</div>
@@ -681,7 +544,7 @@
 
   <script>
     // =========================================================================
-    // 1. DEFAULT SEED QUESTIONS: UNIT 01 문장 구조 (28문항 기본 탑재)
+    // 1. DEFAULT QUESTIONS (UNIT 01 문장 구조 28문항 기본 탑재)
     // =========================================================================
     const DEFAULT_QUESTIONS = [
       { id: 'p5g-u01-f01', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: '기출공식', number: '01', question: '------- of how to use the kit will be available for first-time users on our Web site.', options: ['Demonstrates', 'Demonstrating', 'Demonstrated', 'Demonstrations'], answer: 3, explanation: '문장 맨 앞에 빈칸이 있고 그 뒤에 전치사구가 있다면, 빈칸은 문장의 주어로 쓰인 명사 자리이다. 따라서 명사 (D) Demonstrations가 정답이다.', translation: '도구 세트 이용 방법에 대한 시연이 처음 사용하는 이용자들을 위해 웹사이트에서 제공될 것입니다.' },
@@ -715,97 +578,460 @@
     ];
 
     // =========================================================================
-    // 2. FALLBACK STUDY NOTES (Used only if ./study_notes.json fails to load)
+    // 2. FULL BUILT-IN STUDY NOTES (UNIT 01 ~ UNIT 18 전체 57개 섹션 100% 내장)
+    //    Compact tuple format [en, ko] -> normalized to {en, ko} on boot
     // =========================================================================
-    const DEFAULT_STUDY_NOTES = [
-      {
-        id: 'u01-2v',
-        unit: 'UNIT 01 문장 구조',
-        category: '문법 (UNIT 01~06)',
-        title: '주격 보어가 필요한 2형식 동사 (요약)',
-        items: [
-          { en: 'be / become / remain / stay', ko: '~이다 / ~되다 / ~한 채로 있다' },
-          { en: 'seem / look / appear / prove', ko: '~인 것 같다 / ~하게 보이다 / ~라고 판명되다' }
-        ]
-      },
-      {
-        id: 'u02-uncountable',
-        unit: 'UNIT 02 명사',
-        category: '문법 (UNIT 01~06)',
-        title: '빈출 불가산명사 (요약)',
-        items: [
-          { en: 'advice / information / knowledge', ko: '조언 / 정보 / 지식' },
-          { en: 'equipment / machinery / furniture', ko: '장비 / 기계류 / 가구' },
-          { en: 'consent / access / permission', ko: '동의 / 접근 / 허가' }
-        ]
-      },
-      {
-        id: 'u08-gerund-to',
-        unit: 'UNIT 08 to부정사와 동명사',
-        category: '문법 (UNIT 07~12)',
-        title: '전치사 to + 동명사/명사 (요약)',
-        items: [
-          { en: 'be dedicated / committed / devoted to -ing', ko: '~에 헌신[전념]하다' },
-          { en: 'look forward to / contribute to / object to -ing', ko: '고대하다 / 기여하다 / 반대하다' }
-        ]
-      },
-      {
-        id: 'u13-verb-prep',
-        unit: 'UNIT 13 동사 어휘',
-        category: '어휘 (UNIT 13~16)',
-        title: '특정 전치사와 함께 쓰이는 자동사 (요약)',
-        items: [
-          { en: 'comply with / conform to / coincide with', ko: '~을 준수하다 / ~에 따르다 / ~와 일치하다' },
-          { en: 'subscribe to / account for / participate in', ko: '~을 구독하다 / 설명하다·차지하다 / 참석하다' }
-        ]
-      },
-      {
-        id: 'u18-conj-adv',
-        unit: 'UNIT 18 접속부사 문제',
-        category: 'Part 6 (접속부사)',
-        title: 'Part 6 빈출 접속부사 (요약)',
-        items: [
-          { en: 'however / nevertheless / on the other hand', ko: '그러나 / 그럼에도 불구하고 / 반면에' },
-          { en: 'therefore / consequently / moreover / otherwise', ko: '그러므로 / 결과적으로 / 게다가 / 그렇지 않다면' }
-        ]
-      }
+    const RAW_STUDY_NOTES = [
+      ['u01-2v', 'UNIT 01 문장 구조', '문법 (UNIT 01~06)', '주격 보어가 필요한 2형식 동사 (p.22)', [
+        ['be', '~이다'], ['become', '~되다'], ['remain / stay', '~한 채로 있다'], ['keep', '~하게 유지하다'],
+        ['seem', '~인 것 같다'], ['look / appear', '~하게 보이다'], ['sound / taste', '~하게 들리다 / ~한 맛이 나다'], ['prove', '~라고 판명되다']
+      ]],
+      ['u01-5v', 'UNIT 01 문장 구조', '문법 (UNIT 01~06)', '★ 목적격 보어(형용사)가 필요한 5형식 동사 (p.22)', [
+        ['keep + O + 형용사', 'O를 ~하게 유지하다'], ['find + O + 형용사', 'O를 ~라고 생각하다'],
+        ['consider + O + 형용사', 'O를 ~라고 여기다'], ['leave + O + 형용사', 'O를 ~한 채로 두다'], ['make + O + 형용사', 'O를 ~하게 만들다']
+      ]],
+      ['u02-suffix', 'UNIT 02 명사', '문법 (UNIT 01~06)', '명사형 접미사 (p.26)', [
+        ['-tion / -sion', 'regulation(규정), expansion(확장)'], ['-ment / -ance', 'improvement(개선), assistance(도움)'],
+        ['-ness / -ship', 'business(사업), ownership(소유권)'], ['-ty / -sm', 'facility(시설), criticism(비판)'], ['-ure / -sis', 'procedure(절차), analysis(분석)']
+      ]],
+      ['u02-uncountable', 'UNIT 02 명사', '문법 (UNIT 01~06)', '빈출 불가산명사 (p.27, p.32)', [
+        ['advice', '조언'], ['information', '정보'], ['knowledge', '지식'], ['consent', '동의'], ['access', '접근'],
+        ['advertising', '광고'], ['furniture', '가구'], ['equipment', '장비'], ['merchandise', '상품'],
+        ['baggage / luggage', '수하물'], ['machinery', '기계류'], ['approval', '승인'], ['satisfaction', '만족']
+      ]],
+      ['u02-person-thing', 'UNIT 02 명사', '문법 (UNIT 01~06)', '빈출 사람 명사 vs. 사물/추상 명사 (p.26, p.30)', [
+        ['attendee / attendance', '참석자 / 참석'], ['competitor / competition', '경쟁자 / 경쟁'], ['employee / employment', '직원 / 고용'],
+        ['supervisor / supervision', '감독자 / 감독'], ['a participant / participation', '참여자 / 참여'], ['an assistant / assistance', '조수 / 지원'],
+        ['a manufacturer / manufacturing', '제조업자 / 제조업'], ['a visitor / visitation', '방문객 / 방문'], ['a financier / finance', '자본가 / 금융'],
+        ['an inspector / inspection', '검사관 / 검사'], ['an investor / investment', '투자자 / 투자'], ['a specialist / specialty', '전문가 / 전문 분야']
+      ]],
+      ['u02-compound', 'UNIT 02 명사', '문법 (UNIT 01~06)', '빈출 복합명사 (p.30)', [
+        ['marketing strategy', '마케팅 전략'], ['safety inspection', '안전 점검'], ['performance review', '인사고과'], ['customs regulations', '세관 규정'],
+        ['management position', '경영[관리]직'], ['conference registration', '회의 등록'], ['expiration date', '유효 기간, 만기일'], ['production manager', '생산 관리 책임자'],
+        ['application form', '지원서'], ['confirmation letter', '확인서'], ['employee performance', '직원 성과'], ['expansion strategy', '확장 전략'],
+        ['assembly line', '조립 라인'], ['boarding document', '탑승 서류'], ['employee productivity', '직원 생산성'], ['safety procedure', '안전 절차']
+      ]],
+      ['u02-countable-vs-uncountable', 'UNIT 02 명사', '문법 (UNIT 01~06)', '형태·의미가 비슷한 가산 vs. 불가산명사 (p.32)', [
+        ['a plan / planning', '계획(가산) / 기획(불가산)'], ['an account / accounting', '계좌(가산) / 회계(불가산)'],
+        ['a photocopy / photocopying', '복사물(가산) / 복사(불가산)'], ['a product / production', '제품(가산) / 생산(불가산)'],
+        ['a permit / permission', '허가증(가산) / 허가(불가산)'], ['an advertisement / advertising', '광고(가산) / 광고업(불가산)'],
+        ['a survey / research', '(설문) 조사(가산) / 연구(불가산)'], ['an approach / access', '접근법(가산) / 접근(불가산)']
+      ]],
+      ['u02-special-suffix', 'UNIT 02 명사', '문법 (UNIT 01~06)', '★ 다른 품사처럼 보이는 특이 어미 명사 (p.32)', [
+        ['arrival / approval / disposal', '도착 / 승인 / 처분 (-al)'], ['individual / potential / proposal', '개인 / 잠재력 / 제안서 (-al)'],
+        ['alternative / initiative', '대안 / 주도성, 계획 (-ive)'], ['objective / representative', '목적 / 대표자, 직원 (-ive)'],
+        ['accounting / boarding / cleaning', '회계 / 탑승 / 청소 (-ing)'], ['earnings / housing / opening', '수익 / 주택 / 개점, 공석 (-ing)'],
+        ['pricing / recycling / shipping', '가격 책정 / 재활용 / 배송 (-ing)'], ['advisory / characteristic', '(기상) 경보, 권고 / 특징'], ['receipt / strength', '수령, 영수증 / 힘, 강점']
+      ]],
+      ['u03-reflexive', 'UNIT 03 대명사', '문법 (UNIT 01~06)', '재귀대명사 빈출 관용 표현 (p.38)', [
+        ['pride oneself on', '~에 대해 자부심을 가지다'], ['keep oneself updated', '(최신 뉴스·공지 등을) 계속 확인하다'],
+        ['familiarize / acquaint oneself with', '~을 숙지하다'], ["by oneself (= on one's own)", '혼자서, 스스로'],
+        ['among themselves', '자기들끼리'], ['in itself', '본래, 그 자체로']
+      ]],
+      ['u03-demonstrative', 'UNIT 03 대명사', '문법 (UNIT 01~06)', 'those + 수식어 & 지시대명사 비교 표현 (p.40)', [
+        ['those who + 복수동사', '~하는 사람들'], ['anyone who + 단수동사', '~하는 누구나'],
+        ['those + -ing / -ed / 전치사구', '~하는 / ~된 / ~을 가진 사람들'], ['more/less than + that / those', '~보다 더/덜 ~한 (단수 that / 복수 those)'],
+        ['the same as / similar to / different from', '~와 같은 / 유사한 / 다른 (that/those와 빈출)']
+      ]],
+      ['u03-indefinite', 'UNIT 03 대명사', '문법 (UNIT 01~06)', '수량 부정대명사와 수 일치 (p.42)', [
+        ['each / one / another / either + of the 복수명사', '단수 취급 (단수동사)'],
+        ['both / many / several / a few / few + of the 복수명사', '복수 취급 (복수동사)'],
+        ['a little / little / much + of the 불가산명사', '불가산 단수 취급 (단수동사)'],
+        ['all / none / most / some / any / half + of the 명사', 'of 뒤 명사에 수 일치 (복수→복수 / 불가산→단수)'],
+        ['every / other / -thing / -one / -body', '주의: of the/소유격+명사 수식 불가']
+      ]],
+      ['u04-adj-suffix', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', '형용사형 접미사 (p.46)', [
+        ['-able / -ant, -ent', 'affordable(저렴한), sufficient(충분한)'], ['-al / -ary', 'additional(추가적인), necessary(필요한)'],
+        ['-ful / -ic', 'useful(유용한), specific(구체적인)'], ['-less / -ous', 'careless(부주의한), previous(이전의)'],
+        ['-sive, -tive / -y', 'positive(긍정적인), lengthy(장황한)'], ['분사형 (-ing / -ed)', 'missing(분실된), complicated(복잡한)']
+      ]],
+      ['u04-non-ly-adv', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', '-ly로 끝나지 않는 부사 & 주의할 -ly 부사 (p.46)', [
+        ['so / very / quite', '매우 / 꽤'], ['yet / still / no longer', '아직(부정·의문) / 여전히 / 더 이상 ~않는'],
+        ['well / hard / even / enough', '잘 / 열심히 / 심지어 / 충분히'], ['lately / highly / hardly / closely', '최근에 / 매우 / 거의 ~않는 / 자세히, 밀접하게']
+      ]],
+      ['u04-quantifiers', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', '수량 형용사와 가산·불가산명사 (p.48)', [
+        ['a/an, another, each, every, either, neither', '+ 가산 단수명사'],
+        ['a few, few, several, both, many, a number of', '+ 가산 복수명사'],
+        ['a little, little, much, a large amount of, a great deal of', '+ 불가산명사'],
+        ['all, a lot of, any, some, other, most, a variety/range/selection of', '+ 가산 복수명사 / 불가산명사'],
+        ['no (= not any)', '+ 모든 명사 (단수/복수/불가산)']
+      ]],
+      ['u04-confusing-adj', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', '★ 형태·의미가 비슷한 혼동 형용사 (p.50)', [
+        ['extensive / extended', '폭넓은 / 연장된'], ['informative / informed', '유익한 / 사전 통보된, 잘 아는'],
+        ['confident / confidential', '확신에 찬 / 기밀의'], ['useful / used', '유용한 / 중고의'],
+        ['considerable / considerate', '상당한 / 사려 깊은'], ['comprehensive / comprehensible', '종합적인, 포괄적인 / 이해할 만한']
+      ]],
+      ['u04-special-adj', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', '-ly / -ing / -ed로 끝나는 형용사 (p.50)', [
+        ['costly / likely / lively / orderly / timely', '비용이 드는 / 유력한 / 활기 넘치는 / 질서 정연한 / 시기적절한 (-ly)'],
+        ['qualifying / confusing / existing / leading / promising', '자격을 주는 / 헷갈리는 / 기존의 / 선두의 / 촉망되는 (-ing)'],
+        ['qualified / complicated / detailed / expired / experienced', '자격이 되는 / 복잡한 / 상세한 / 만료된 / 경력이 많은 (-ed)']
+      ]],
+      ['u04-be-adj-prep', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', 'be동사 + 형용사 + 전치사 빈출 표현 (p.50)', [
+        ['be available to / be accessible to', '~에 제공되다 / ~에 접근이 쉽다'], ['be necessary for / be known[renowned] for', '~에 필요하다 / ~로 유명하다'],
+        ['be critical of / be relevant to', '~에 비판적이다 / ~에 관련되다'], ['be enthusiastic about / be knowledgeable about', '~에 열성적이다 / ~에 해박하다'],
+        ['be dependent / reliant on', '~에 달려 있다, 의존하다']
+      ]],
+      ['u04-adv-pos-conj', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', '★ 부사의 위치·수식 대상 & 문장 연결 접속부사 (p.52)', [
+        ['동사 앞 / 동사 사이 / 동사 뒤', 'S+부사+V / 조동사·be·have+부사+V / 자동사·목적어·수동태 뒤'],
+        ['형용사·부사·준동사 수식', 'fully refundable / quite smoothly / carefully reviewing'],
+        ['구/절 수식 (직전·직후)', 'immediately / directly / shortly / soon + after[following] / before'],
+        ['문장 연결 접속부사 (문두+콤마)', 'however(그러나), therefore(그러므로), moreover(게다가), nevertheless(그럼에도), meanwhile(그동안)']
+      ]],
+      ['u04-adv-collocation', 'UNIT 04 형용사와 부사', '문법 (UNIT 01~06)', '★ 시제·숫자·증감·특정 동사 수식 부사 (p.54)', [
+        ['regularly / usually / generally', '현재 시제 시간 부사 (정기적으로/주로/일반적으로)'],
+        ['formerly / previously / once / recently', '과거 시제 시간 부사 (이전에/한때/최근에)'],
+        ['currently / presently / shortly / soon / immediately', '현재진행(현재) / 미래 시제(곧, 즉시)'],
+        ['approximately / nearly / almost / roughly / about / around', '숫자 수식 부사 (거의, 대략, 약)'],
+        ['more than / over / less than / at least / just / only', '숫자 수식 부사 (이상 / 이하 / 적어도 / 겨우)'],
+        ['considerably / greatly / significantly / substantially', '증감 동사 수식 (상당히, 매우)'],
+        ['dramatically / sharply / noticeably / remarkably / steadily / slightly', '증감 동사 수식 (급격히 / 눈에 띄게 / 꾸준히 / 약간)'],
+        ['inspect regularly / review thoroughly / respond promptly', '정기적으로 점검하다 / 철저히 검토하다 / 신속히 답변하다'],
+        ['work collaboratively / close temporarily / approve unanimously', '협력하여 일하다 / 일시적으로 폐장하다 / 만장일치로 승인하다']
+      ]],
+      ['u05-time-place', 'UNIT 05 전치사', '문법 (UNIT 01~06)', '시간(시점/기간) & 장소·방향 전치사 (p.60)', [
+        ['as of / starting / beginning', '~부로 (시점)'], ['by (완료) / until (계속)', '~까지 (시점)'],
+        ['before / prior to / since / after / following', '~ 전에 / ~ 이래로 / ~ 후에 (시점)'],
+        ['during + 명사 / for + 숫자 / over / throughout', '~ 동안 / ~ 내내 (기간)'], ['within / in + 기간', '~ 이내에 / ~ 후에 (기간)'],
+        ['throughout / across / within / inside / outside', '~ 전역에 / ~ 내에 / 안에 / 밖에'],
+        ['next to / beside / by / near / opposite / across from', '~ 옆에 / 근처에 / 맞은편에'],
+        ['between (둘 사이) / among (셋 이상 사이·중에서)', '위치·범위 전치사'],
+        ['into / out of / through / along / across / toward(s)', '안으로 / 밖으로 / 통과하여 / 따라서 / 가로질러 / 향하여']
+      ]],
+      ['u05-meaning', 'UNIT 05 전치사', '문법 (UNIT 01~06)', '이유·양보·주제·수단·추가·제외·포함·반대 전치사 (p.62, p.64)', [
+        ['because of / due to / owing to / thanks to', '~ 때문에, ~ 덕택에 (이유)'], ['given / considering / in light of', '~을 고려[감안]하여 (이유)'],
+        ['despite / in spite of / notwithstanding', '~에도 불구하고 (양보)'], ['regarding / concerning / pertaining to / in[with] regard to', '~에 관한 (주제/연관성)'],
+        ['regardless of', '~와 관련 없는, ~에 상관없이'], ['as / with / without / by / through', '~로서(자격) / ~와 함께 / 없이 / ~에 의해 / ~을 통하여(수단)'],
+        ['like / unlike / under', '~처럼 / ~와 달리(비교) / ~ 아래에, ~ 중인(영향)'], ['in addition to / as well as / besides', '~에 더하여, ~ 이외에 (추가)'],
+        ['except / aside from / other than', '~을 제외하고 (제외)'], ['including / such as', '~을 포함하여 / ~와 같은 (포함)'], ['against / contrary to', '~에 반대하여 / ~와 달리 (반대)']
+      ]],
+      ['u05-phrasal-prep', 'UNIT 05 전치사', '문법 (UNIT 01~06)', '구전치사 & 전치사 관용 표현 (+ 동명사) (p.64)', [
+        ['according to / in accordance with / in compliance with', '~에 따르면 / ~에 따라서 / ~을 준수하여'],
+        ['on behalf of / instead of / in place of', '~을 대표하여 / ~ 대신에'], ['in case of / in the event of', '~의 경우에'],
+        ['ahead of / as a result of / depending on', '~보다 빨리 / ~의 결과로 / ~에 따라 달려 있는'],
+        ["at one's earliest convenience / within walking distance", '가급적 빨리 / 걸어갈 만한 거리인'],
+        ['until further notice / in effect', '추후 공지가 있을 때까지 / 시행 중인'],
+        ['under the supervision of / in charge of', '~의 감독하에 / ~을 담당하는'],
+        ['before/after -ing / on[upon] -ing / by -ing / in -ing', '~전/후에 / ~하자마자 / ~함으로써 / ~하는 데 있어서']
+      ]],
+      ['u06-basic-vi-vt', 'UNIT 06 자/타동사, 수 일치, 태', '문법 (UNIT 01~06)', '★ 대표 자동사와 타동사 (p.68)', [
+        ['대표 자동사 1 (목적어 X)', 'work(일하다), go(가다), come(오다), arrive(도착하다), happen(발생하다), emerge(부상하다)'],
+        ['대표 자동사 2 (목적어 X)', 'vary(다양하다), function(작동하다), rise(오르다), apply(지원하다), originate(유래하다)'],
+        ['대표 타동사 1 (목적어 O)', 'make(만들다), produce(생산하다), design(설계하다), have(가지다), take(취하다)'],
+        ['대표 타동사 2 (목적어 O)', 'offer(제공하다), submit(제출하다), construct(건설하다), maintain(유지하다), describe(묘사하다)']
+      ]],
+      ['u06-vi-vt', 'UNIT 06 자/타동사, 수 일치, 태', '문법 (UNIT 01~06)', '★ 자동사(+부사/전치사) & 3·4형식 타동사 빈출 표현 (p.70)', [
+        ['vary widely / go smoothly / function properly', '매우 다양하다 / 순조롭게 진행되다 / 제대로 작동하다'],
+        ['work collaboratively / rise sharply / arrive punctually', '협력하여 일하다 / 급격히 상승하다 / 정시에 도착하다'],
+        ['comply with / conform to / depend[rely] on', '~을 준수하다 / ~에 따라 달려 있다'],
+        ['inquire about / respond[reply] to / speak[talk] to', '~에 대해 문의하다 / ~에 답변하다 / ~에게 이야기하다'],
+        ['apply for[to] / consist of / result from / benefit from', '~에 신청하다 / ~로 구성되다 / ~에서 발생하다 / ~로부터 이득을 얻다'],
+        ['meet requirements / attract customers / join a company', '요건을 충족시키다 / 고객을 유치하다 / 회사에 입사하다'],
+        ['implement regulations / extend a deadline / reach an agreement', '규정을 시행하다 / 기한을 연장하다 / 합의에 이르다'],
+        ['give / grant / offer / send / charge + IO + DO', '4형식 타동사 (~에게 ...을 주다/수여/제공/보내다/부과하다)'],
+        ['inform / notify / remind + 사람 + of 명사 / that절', '사람에게 ~을 알리다 / 상기시키다']
+      ]],
+      ['u06-subject-verb', 'UNIT 06 자/타동사, 수 일치, 태', '문법 (UNIT 01~06)', '단수·복수 수량 표현과 수 일치 (p.72)', [
+        ['단수동사 수 일치', 'a(n), one, a single, each, another, every + 단수명사 / the number of(~의 수) + 복수명사'],
+        ['복수동사 수 일치', 'a few, few, both, several, a number of(많은) + 복수명사'],
+        ['부분 표현 수 일치', 'all / most / some / half + of the + 복수명사(복수동사) / 불가산명사(단수동사)'],
+        ['동명사구 / 명사절 주어', '단수 취급 (단수동사)']
+      ]],
+      ['u06-passive', 'UNIT 06 자/타동사, 수 일치, 태', '문법 (UNIT 01~06)', '★ 수동태+전치사 & 4·5형식 수동태 (p.74)', [
+        ['be attributed to / be deducted from / be recognized for', '~의 덕택으로 여겨지다 / ~에서 차감되다 / ~에 대해 인정받다'],
+        ['be equipped with / be forwarded[directed] to / be prohibited from', '~을 갖추다 / ~에게 전달되다 / ~이 금지되다'],
+        ['be given / sent / offered / charged + 명사', '4형식 수동태 (~을 받다 / 제공받다 / 청구받다)'],
+        ['be kept clean / be considered safe / be made available', '5형식 수동태 (깨끗하게 유지되다 / 안전하게 여겨지다 / 이용 가능하게 되다)'],
+        ['be found difficult / be left unattended / be named the best', '5형식 수동태 (어렵게 생각되다 / 방치되다 / 최고로 선정되다)']
+      ]],
+      ['u07-tense-clues', 'UNIT 07 시제', '문법 (UNIT 07~12)', '시제별 시간 표현 & by the time & 시간/조건 부사절 (p.80~84)', [
+        ['always / usually / generally / frequently / every+시점', '현재 시제 단서'],
+        ['ago / recently / once / last+시점 / formerly / previously', '과거 시제 단서'],
+        ['shortly / soon / upcoming / later this ~ / in+기간 / next+시점', '미래 시제 단서'],
+        ['currently / presently / now / at the moment', '현재진행 시제 단서'],
+        ['since + 시점/과거동사 / for[over] the last[past] ~ / so far', '현재완료 시제 단서'],
+        ['by the time + 과거동사 / before + 과거', '과거완료 시제 단서 (had p.p.)'],
+        ['by the time + 현재동사 / by + 미래 시점', '미래완료 시제 단서 (will have p.p.)'],
+        ['when / before / after / once / until / as soon as / if / unless / as long as', '시간/조건 부사절 → 현재(완료)가 미래(완료) 대신']
+      ]],
+      ['u07-subjunctive', 'UNIT 07 시제', '문법 (UNIT 07~12)', '권고·요구·제안 동사 & 당위성 형용사 + that + 동사원형 (p.84)', [
+        ['insist / advise / urge', '주장하다 / 권고하다 / (강력히) 권고하다'],
+        ['require / ask / request', '요구하다 / 요청하다'], ['recommend / suggest', '추천하다 / 제안하다'],
+        ['necessary / imperative / vital', '필수적인 (It is ~ that S + 동사원형)'], ['important / critical', '중요한 (It is ~ that S + 동사원형)']
+      ]],
+      ['u08-to-v', 'UNIT 08 to부정사와 동명사', '문법 (UNIT 07~12)', '★ to부정사를 목적어 / 목적격 보어로 취하는 동사 (p.90)', [
+        ['want / hope / wish / refuse / fail + to V', '원하다 / 바라다 / 거절하다 / ~하지 못하다'],
+        ['agree / need / decide / promise / manage + to V', '동의하다 / 필요로 하다 / 결정하다 / 약속하다 / 가까스로 ~하다'],
+        ['intend / plan / aim / deserve / expect + to V', '의도하다 / 계획하다 / 목표로 하다 / ~할 만하다 / 기대하다'],
+        ['ask / require / allow / expect + O + to V', 'O가 ~하도록 요청/요구/허락/기대하다'],
+        ['advise / invite / urge / encourage + O + to V', 'O가 ~하도록 권고/요청/촉구/권장하다'],
+        ['remind / enable / request / permit + O + to V', 'O가 ~하도록 상기시키다 / 가능하게 하다 / 요청 / 허용하다']
+      ]],
+      ['u08-noun-adj-to', 'UNIT 08 to부정사와 동명사', '문법 (UNIT 07~12)', '명사 + to부정사 & be + 형용사 + to부정사 (p.92)', [
+        ['authority / opportunity / chance / ability + to V', '~할 권한 / 기회 / 능력'],
+        ['decision / effort / way / right + to V', '~하려는 결정 / 노력 / 방법 / 권리'],
+        ['plan / attempt / proposal / time + to V', '~할 계획 / 시도 / 제안 / 시간'],
+        ['be willing to / be eager to / be able to / be likely to', '기꺼이 ~하다 / 갈망하다 / ~할 수 있다 / ~할 것 같다'],
+        ['be pleased to / be scheduled to / be due to / be ready to', '~하게 되어 기쁘다 / ~할 예정이다 / ~할 준비가 되다'],
+        ['be eligible to / be reluctant to / be hesitant to / be sure to', '~할 자격이 되다 / 꺼리다 / 망설이다 / 반드시 ~하다']
+      ]],
+      ['u08-to-adv-gerund-noun', 'UNIT 08 to부정사와 동명사', '문법 (UNIT 07~12)', '부사 역할 to부정사 & 동명사 vs. 명사 구별 (p.92, p.96)', [
+        ['부사 역할 to부정사 (목적)', 'to V = in order to V = so as to V (~하기 위해서)'],
+        ['동명사 (-ing) 구별 포인트', '동사 성질 유지 → 뒤에 목적어(명사구) 취함 / 부사의 수식을 받음'],
+        ['명사 구별 포인트', '뒤에 목적어 취할 수 없음 → 관사·소유격·형용사의 수식을 받음']
+      ]],
+      ['u08-gerund', 'UNIT 08 to부정사와 동명사', '문법 (UNIT 07~12)', '★ 동명사 목적어 동사 & 관용 표현 & 전치사 to + -ing (p.94, p.96)', [
+        ['avoid / consider / suggest / recommend + -ing', '피하다 / 고려하다 / 제안하다 / 추천하다'],
+        ['include / admit / postpone / mind + -ing', '포함하다 / 인정하다 / 미루다 / 꺼리다'],
+        ['enjoy / deny / finish / discontinue + -ing', '즐기다 / 부인하다 / 끝내다 / 중단하다'],
+        ['keep -ing / be busy -ing / spend 시간·돈 (in) -ing', '계속 ~하다 / ~하느라 바쁘다 / ~하는 데 시간·돈을 쓰다'],
+        ['on[upon] -ing / cannot help -ing / be worth -ing', '~하자마자 / ~하지 않을 수 없다 / ~할 가치가 있다'],
+        ['feel like -ing / have difficulty[trouble] (in) -ing', '~하고 싶다 / ~하는 데 어려움을 겪다'],
+        ['be dedicated / committed / devoted to + -ing/명사', '~에 헌신[전념]하다 (전치사 to)'],
+        ['be used / accustomed to + -ing/명사', '~에 익숙하다 (전치사 to)'],
+        ['be opposed to / object to / be subject to + -ing/명사', '~에 반대하다 / ~의 대상이다 (전치사 to)'],
+        ['contribute to / look forward to / lead to + -ing/명사', '~에 기여하다 / ~을 고대하다 / ~의 결과를 낳다 (전치사 to)']
+      ]],
+      ['u09-participle-colloc', 'UNIT 09 분사', '문법 (UNIT 07~12)', '★ 현재분사 / 과거분사 + 명사 빈출 표현 (p.102)', [
+        ['existing facility / remaining staff / demanding task', '기존 시설 / 남아 있는 직원 / 까다로운 업무'],
+        ['leading company / growing industry / preceding years', '선도하는 회사 / 성장하는 산업 / 지난 몇 년'],
+        ['outstanding balance / assigned budget / involved task', '미지불 잔고 / 배당된 예산 / 관련된 업무'],
+        ['qualified applicant / detailed information / experienced employee', '적격인 지원자 / 자세한 정보 / 경력 직원'],
+        ['updated manual / accomplished artist / damaged item', '업데이트된 설명서 / 뛰어난 예술가 / 파손된 물품']
+      ]],
+      ['u09-emotion', 'UNIT 09 분사', '문법 (UNIT 07~12)', '감정 동사의 현재분사(유발) vs. 과거분사(느낌) (p.104)', [
+        ['exciting / excited', '신나는 / 신이 난, 흥분한'], ['satisfying / satisfied', '만족스러운 / 만족한'],
+        ['pleasing / pleased', '기분 좋게 하는 / 기뻐하는'], ['overwhelming / overwhelmed', '압도적인 / 압도된'],
+        ['fascinating / fascinated', '매력적인 / 매료된'], ['tiring / tired', '피곤하게 하는 / 피곤한'],
+        ['delighting / delighted', '기쁘게 하는 / 기뻐하는'], ['confusing / confused', '혼란스럽게 하는 / 혼란스러운'],
+        ['surprising / surprised', '놀라운 / 놀란'], ['interesting / interested', '흥미로운 / 관심 있는']
+      ]],
+      ['u10-adverb-conj', 'UNIT 10 접속사', '문법 (UNIT 07~12)', '부사절 접속사 총정리 (p.110, p.112)', [
+        ['when / while / as / before / after / once / until / since / as soon as', '시간 부사절 접속사'],
+        ['because / since / as / now that / in that', '이유 (~ 때문에 / ~이므로 / ~라는 점에서)'],
+        ['although / though / even though / even if / while / whereas', '양보·대조 (비록 ~일지라도 / ~인 반면에)'],
+        ['if / providing(that) / provided(that) / assuming(that)', '조건 (~라면 / ~라고 가정하면)'],
+        ['in case(that) / unless / as long as / in the event(that)', '조건 (~에 대비하여 / ~이 아니라면 / ~하는 한 / ~하는 경우에)'],
+        ['so that / in order that / so[such] ~ that', '목적 (~할 수 있도록) / 결과 (너무 ~해서 …하다)'],
+        ['given that / considering(that) / except(that)', '고려 (~을 고려해 볼 때) / 제외 (~을 제외하고)'],
+        ['as if / as though / whether A or B', '비유 (마치 ~처럼) / 양보 (A이든 B이든 상관없이)']
+      ]],
+      ['u10-conj-vs-prep', 'UNIT 10 접속사', '문법 (UNIT 07~12)', '★ 의미가 비슷한 접속사(+절) vs. 전치사(+명사구) (p.112)', [
+        ['although / even though / though  vs.  despite / in spite of', '비록 ~일지라도 / ~에도 불구하고'],
+        ['because / since / as  vs.  because of / due to / owing to', '~ 때문에'],
+        ['while  vs.  during', '~하는 동안'], ['as soon as / once  vs.  on / upon', '~하자마자'],
+        ['before  vs.  before / prior to', '~ 전에'], ['after  vs.  after / following', '~ 후에']
+      ]],
+      ['u10-coord-wh', 'UNIT 10 접속사', '문법 (UNIT 07~12)', '등위접속사 & 의문사 + 절의 구조 (p.114, p.118)', [
+        ['등위접속사 (단어/구/절 연결)', 'and(그리고), but / yet(그러나), or(또는)'],
+        ['등위접속사 (절과 절만 연결!)', 'so(그래서), for(~ 때문에) — 단어나 구는 연결 불가'],
+        ['의문대명사 + 불완전한 절', 'who(m)(누가/누구를), what(무엇이/무엇을), which(어떤 것이/것을)'],
+        ['의문부사 + 완전한 절', 'when(언제), where(어디서), how(어떻게), why(왜)']
+      ]],
+      ['u10-coord-noun', 'UNIT 10 접속사', '문법 (UNIT 07~12)', '상관접속사 & 형용사+that절 & 복합관계사 (p.114~118)', [
+        ['both A and B / either A or B / neither A nor B', 'A와 B 둘 다 / A 또는 B / A도 B도 아닌'],
+        ['not only A but (also) B (= B as well as A) / not A but B', 'A뿐만 아니라 B도 / A가 아니라 B'],
+        ['be aware / glad / pleased / delighted + that절', '~을 알고 있다 / ~라니 기쁘다'],
+        ['be sure / certain / confident / afraid / sorry + that절', '~을 확신하다 / ~라니 유감이다'],
+        ['whether + to부정사 / 의문사 + to부정사', 'if와 that은 to부정사 축약 불가'],
+        ['whoever / whatever / whichever (+ 불완전한 절)', '명사절·부사절 모두 가능 (~하는 누구/무엇/어느 것이든지)'],
+        ['whenever / wherever / however (+ 완전한 절)', '부사절만 가능 (언제/어디서/아무리 ~하더라도)']
+      ]],
+      ['u11-relatives', 'UNIT 11 관계사', '문법 (UNIT 07~12)', '관계대명사 & 관계부사 핵심 공식 (p.122~128)', [
+        ['사람 선행사: who(주격) / who(m)(목적격) / whose(소유격)', '관계대명사 + 불완전한 절'],
+        ['사물 선행사: which(주격/목적격) / whose(소유격)', 'that은 콤마(,) 뒤 및 전치사 뒤 사용 불가'],
+        ['전치사 + whom (사람) / which (사물)', '전치사 뒤에는 관계부사(where/when) 및 that 불가'],
+        ['수량 표현(all/most/some/two/none) + of + whom / which', '두 절 연결 시 대명사(them) 불가, 관계대명사 필수'],
+        ['when(시간) / where(장소) / why(이유) / how(방법)', '관계부사 + 완전한 절 (the way와 how는 함께 불가)']
+      ]],
+      ['u11-omission', 'UNIT 11 관계사', '문법 (UNIT 07~12)', '★ 관계대명사 생략 조건 (p.124)', [
+        ['목적격 관계대명사 생략', '명사 + (which / that / whom 생략) + 주어 + 타동사'],
+        ['주격 관계대명사 + be동사 생략', '명사 + (who / which + be 생략) + 현재분사(-ing) / 과거분사(-ed) / 형용사구']
+      ]],
+      ['u12-comp-forms', 'UNIT 12 비교/가정법/도치', '문법 (UNIT 07~12)', '비교급·최상급 빈출 형태 (p.134)', [
+        ['비교급 + than', '-er / more ~ + than (형용사 vs 부사는 문장 구조로 판단)'],
+        ['the + 최상급 어울림 표현', 'of / among + 집단, in + 장소, ever / to date(지금까지), possible / available(가능한)']
+      ]],
+      ['u12-comparison', 'UNIT 12 비교/가정법/도치', '문법 (UNIT 07~12)', '비교급·최상급 강조 부사 & 관용 표현 (p.136)', [
+        ['much / even / far / still / a lot + 비교급', '훨씬 (very, too는 비교급 강조 불가)'],
+        ['considerably / significantly / substantially / noticeably + 비교급', '상당히 / 현저하게'],
+        ['even / by far + the 최상급  |  the + single / very + 최상급', '최상급 강조 부사 (위치 주의)'],
+        ['more than / less than / no later than / no less than', '~ 이상의 / ~ 이하의 / 늦어도 ~까지 / 자그마치 ~만큼'],
+        ['no longer (= not ~ any longer) / A rather than B', '더 이상 ~하지 않는 / B라기보다는 A'],
+        ['the same (+명사) as / as ~ as possible', '~와 동일한 / 가능한 한'],
+        ['at the latest / at the earliest / at least + 숫자', '아무리 늦어도 / 아무리 빨라도 / 최소한, 적어도'],
+        ['at your earliest convenience', '가급적 빨리']
+      ]],
+      ['u12-cond-inv', 'UNIT 12 비교/가정법/도치', '문법 (UNIT 07~12)', '★ 가정법 & 도치 구문 공식 (p.138)', [
+        ['가정법 과거: If S + 과거동사(were), S + would/could + V', '현재 사실 반대'],
+        ['가정법 과거완료: If S + had p.p., S + would/could + have p.p.', '과거 사실 반대'],
+        ['가정법 미래: If S + should + V, S + will/can + V (또는 명령문)', '희박한 미래 가정'],
+        ['가정법 도치: Should S + V ~ / Had S + p.p. ~', 'if 생략 시 조동사(Should/Had) 문두 이동'],
+        ['보어 도치: Enclosed / Attached / Included + be동사 + 주어', '동봉된/첨부된/포함된 것은 ~이다'],
+        ['부정어 도치: Never / Seldom / Rarely / Hardly / Little + 조동사 + S + V', '부정어 문두 이동 시 도치'],
+        ['Only 도치: Only + 부사구[절] + 조동사(did/does/do) + S + V', 'Only+부사구/절 문두 이동 시 도치']
+      ]],
+      ['u13-vi-prep', 'UNIT 13 동사 어휘', '어휘 (UNIT 13~16)', '★ 특정 전치사와 함께 쓰이는 자동사 (p.144)', [
+        ['subscribe to', '~을 구독하다'], ['contribute to', '~에 기여하다'], ['account for', '~을 설명하다, 차지하다'],
+        ['serve[work] as', '~로 근무[역임]하다'], ['participate in', '~에 참석하다'], ['coincide with', '~와 일치하다'],
+        ['refer to', '~을 참고하다'], ['object to', '~에 반대하다'], ['register for (= enroll in)', '~에 등록하다'],
+        ['refrain from', '~을 삼가다'], ['specialize in', '~을 전문으로 하다'], ['comply with', '~을 준수하다'],
+        ['appeal to', '~에게 호소하다, 관심을 끌다'], ['apply to', '~에 지원하다; 적용하다'], ['qualify for', '~에 자격을 얻다'],
+        ['depart from', '~에서 출발하다'], ['concentrate[focus] on', '~에 집중하다'], ['proceed with', '~을 진행하다']
+      ]],
+      ['u13-phrasal', 'UNIT 13 동사 어휘', '어휘 (UNIT 13~16)', '구동사: 동사 + 전치사/부사 (p.144)', [
+        ['look into', '~을 알아보다, 고려하다'], ['act on', '~에 작용하다'], ['hand[turn] in(to)', '~을 제출하다'],
+        ['pour in', '한꺼번에 많이 모이다'], ['pick out', '~을 선택하다'], ['use up', '~을 다 써 버리다'],
+        ['team up with', '~와 협력하다'], ['hand over', '~을 넘겨주다'], ['take over from', '~로부터 인계받다'],
+        ['carry out', '~을 수행하다'], ['bring up', '(화제, 주제 등을) 꺼내다'], ['sign up for', '~에 회원 가입[등록]하다'],
+        ['take apart', '~을 분해하다'], ['shut down', '정지시키다, 멈추다'], ['take place', '(행사 등이) 열리다']
+      ]],
+      ['u13-vt-passive', 'UNIT 13 동사 어휘', '어휘 (UNIT 13~16)', '★ 특정 전치사 타동사 & 수동태 빈출 동사 (p.144)', [
+        ['assist A with B', 'A를 B에 대해 돕다'], ['expand A into B', 'A를 B로 확장[진출]시키다'],
+        ['provide A with B (= provide B to A)', 'A에게 B를 제공하다'], ['compensate A for B', 'A에게 B에 대해 보상하다'],
+        ['prohibit[forbid] A from -ing', 'A가 ~하는 것을 금지시키다'], ['submit A to B', 'A를 B에 제출하다'],
+        ['deduct A from B', 'A를 B로부터 빼다[차감하다]'], ['replace A with B', 'A를 B로[와] 교체하다'],
+        ['substitute B for A', 'A를 B로 대신하다[교체하다]'], ['prevent[keep] A from -ing', 'A가 ~하는 것을 막다, 방지하다'],
+        ['be allowed[permitted] in + 장소', '~에 입장이 허용되다'], ['be assigned to + 명사 / to do', '~에 / ~하도록 배정되다'],
+        ['be equipped with', '~을 갖추고 있다'], ['be informed of', '~에 대해 (들어서) 알다'],
+        ['be scheduled to', '~할 예정이다'], ['be expected to', '~할 것으로 예상되다[기대되다]'],
+        ['be advised to', '~하는 것이 권고되다, ~해야 한다'], ['be required to', '~하는 것은 필수이다, ~해야 한다']
+      ]],
+      ['u13-toeic-verbs', 'UNIT 13 동사 어휘', '어휘 (UNIT 13~16)', 'TOEIC 빈출 동사 & 콜로케이션 (p.146)', [
+        ['hire (a qualified applicant)', '고용하다'], ['implement (new policies)', '시행하다'], ['conduct (a safety inspection)', '실시하다'],
+        ['lead (a workshop)', '이끌다'], ['exceed (the speed limit)', '넘어서다'], ['oversee (production)', '감독하다 (= supervise)'],
+        ['review (an expense report)', '검토하다'], ['retain (the workforce)', '보유[보관]하다, 유지하다'], ['attract (customers)', '끌어들이다, 유치하다'],
+        ['extend (the hours of operation)', '(기간, 길이 등을) 연장하다'], ['expand (a business into ~)', '(규모 등을) 확장하다'], ['lease (an office space)', '임대하다, 빌리다'],
+        ['charge (a customer a fee)', '청구하다, 부과하다'], ['convince (him to invest)', '설득하다'], ['yield (positive results)', '(결과 등을) 내다; 생산하다'],
+        ['approve (a proposal)', '승인하다'], ['locate (a defect)', '찾아내다(= find), 장소를 정하다'], ['demonstrate (a method)', '(사용법 등을) 시연하다'],
+        ['identify (key information)', '(신원 등을) 확인하다; 식별하다'], ['acquire (a company)', '인수하다'], ['meet (a deadline)', '충족시키다, (기한을) 지키다'],
+        ['introduce (a new product)', '소개하다; (신제품 등을) 알리다'], ['offer (a discount)', '제공하다'], ['recognize (their efforts)', '인지하다; (공로를) 인정하다'],
+        ['reserve (a table)', '예약하다'], ['differ (widely)', '다르다, 다양하다'], ['address (the issue)', '다루다; 주소를 쓰다'],
+        ['determine (the cause)', '결정하다; (원인을) 밝히다'], ['present (an employee badge)', '제시하다; 발표하다'], ['raise (awareness of ~)', '(가격·의식 등을) 인상하다, 높이다']
+      ]],
+      ['u14-colloc', 'UNIT 14 명사 어휘', '어휘 (UNIT 13~16)', '특정 전치사·동사 명사 & 복수형·혼동 명사 (p.148)', [
+        ['in accordance with / in observance of / in recognition of', '~에 따라서 / ~을 준수하여 / ~을 인정하여'],
+        ['out of stock / out of order / out of service', '품절된 / 고장 난 / 운행[제공]되지 않는'],
+        ["at one's disposal / on hold / on display", '마음대로 / 보류된 / 진열된, 전시 중인'],
+        ['for ~ reasons / a reputation for / concerns about[regarding]', '~의 이유로 / ~에 대한 평판 / ~에 관한 우려'],
+        ['an approach to / a contribution to / a revision[change] to', '~에의 접근(법) / ~에 대한 기여 / ~의 변경, 수정'],
+        ['make an appointment / progress / a contact with / a (phone) call', '예약하다 / 진전을 보이다 / ~와 연락하다 / 전화하다'],
+        ['give[make] a presentation / get a subscription to / take initiative / take measures', '발표하다 / ~을 구독하다 / 솔선수범하다 / 조치를 취하다'],
+        ['benefits / belongings / earnings / directions', '항상 복수: 복리후생 / 소지품 / 소득, 수입 / 길 안내'],
+        ['observation / observance', '관찰 / 준수'], ['measures / measurement', '조치 / 측정'],
+        ['implement / implementation', '도구 / 시행'], ['remainder / reminder', '남은 것 / 상기시켜 주는 것(공지)'],
+        ['variety / variant', '다양성, 종류 / 변종'], ['original / originality', '원본 / 독창성'],
+        ['alternative / alternation', '대안 / 교대, 교체'], ['reader / readership', '독자 / 독자층[수]']
+      ]],
+      ['u14-compound-p148', 'UNIT 14 명사 어휘', '어휘 (UNIT 13~16)', '어휘 편 빈출 복합명사 (p.148)', [
+        ['expiration date / marketing strategy / reference letter', '만기일 / 마케팅 전략 / 추천서'],
+        ['work site / transportation expense / management position', '일터, 작업장 / 운송비 / 관리직'],
+        ['work environment / employee performance / benefit package', '근무 환경 / 직원 성과 / 복리 후생 제도(= benefits)']
+      ]],
+      ['u14-toeic-nouns', 'UNIT 14 명사 어휘', '어휘 (UNIT 13~16)', 'TOEIC 빈출 명사 & 콜로케이션 (p.150)', [
+        ['property (a property owner)', '소유지, 건물, 재산'], ['initiative (take initiative)', '주도권; 계획'], ['compensation (compensation for ~)', '보상(금)'],
+        ['packaging (recyclable packaging)', '포장재'], ['improvement (drainage improvement)', '향상, 개선, 개량 공사'], ['expense (reduce expenses)', '비용'],
+        ['objective (a project objective)', '목표, 목적'], ['mission (offer medical care)', '임무, 사명'], ['overview (give an overview of ~)', '개요, 개관'],
+        ['application (a job application)', '지원, 신청; 적용; 도포'], ['defect (check for defects)', '하자, 결함'], ['coverage (full coverage)', '보험 보장; (언론) 보도'],
+        ['issue (the February issue)', '(잡지 등의) 호'], ['durability (high durability)', '내구성'], ['recipient (recipient of an award)', '받는 사람, 수령인'],
+        ['reimbursement (travel expenses)', '상환, 환급'], ['term (terms and conditions)', '조건; 기간; 용어'], ['version (the printed version)', '~판[형태], 버전'],
+        ['registration (due to low registration)', '등록'], ['phase (in the early phase)', '단계'], ['delegation (delegation of tasks)', '대표단; 위임'],
+        ['allowance (a commuting allowance)', '허용량; 비용, 수당'], ['source (a reliable source)', '출처; 원천'], ['priority (a top priority)', '우선권'],
+        ['replacement (a replacement part)', '교체, 후임자'], ['proximity (proximity to an airport)', '근접성, 가까움'], ['responsibility (responsibilities include)', '직무, 책무'],
+        ['retention (customer retention)', '유지, 보관'], ['acquisition (acquisition of a competitor)', '인수'], ['account (give an account of)', '(은행) 계좌, 계정; 이야기, 설명']
+      ]],
+      ['u15-colloc', 'UNIT 15 형용사 어휘', '어휘 (UNIT 13~16)', '특정 명사·전치사·to부정사 형용사 (p.152)', [
+        ['thorough research / primary responsibilities / defective items', '철저한 조사 / 주요 업무[책임] / 불량품'],
+        ['advanced technology / competitive price / versatile tool', '첨단 기술 / 경쟁력 있는 가격 / 다목적 도구'],
+        ['positive comments / prior experience / frequent maintenance', '긍정적인 의견 / 이전 경험 / 잦은 정비, 점검'],
+        ['exceptional service / routine tasks / confidential document', '탁월한 서비스 / 일상 업무 / 기밀 문서'],
+        ['considerable upturn / contemporary design / incremental improvement', '상당한 상승 / 현대 디자인 / 점진적 향상'],
+        ['flexible schedule / potential client / joint presentation', '유연한 일정 / 잠재 고객 / 공동 발표'],
+        ['be sure / capable / considerate / appreciative / indicative + of', '확신하다 / ~할 수 있다 / 배려하다 / 감사하다 / 나타내다'],
+        ['be responsible / appropriate / eligible / available + for', '책임지다 / 적합하다 / 자격이 있다 / 이용할 수 있다'],
+        ['be prone / pertinent / equivalent / committed / vulnerable / comparable / contrary + to', '~하기 쉽다 / 관련되다 / 동등하다 / 전념하다 / 취약하다 / 필적하다 / 대조적이다'],
+        ['be familiar / satisfied / consistent / compatible / associated + with', '익숙하다 / 만족하다 / 일치하다 / 호환 가능하다 / 관련되다'],
+        ['be exempt from / be optimistic[enthusiastic] about / be dependent on', '~을 면제받다 / 낙관적[열정적]이다 / ~에 달려 있다'],
+        ['be willing / proud / eligible / reluctant / able / bound / about / pleased + to V', '기꺼이~ / 자랑스럽다 / 자격이 있다 / 꺼리다 / 할 수 있다 / 반드시~ / 막 ~하려 하다 / 기뻐하다']
+      ]],
+      ['u15-toeic-adjs', 'UNIT 15 형용사 어휘', '어휘 (UNIT 13~16)', 'TOEIC 빈출 형용사 (p.154)', [
+        ['upcoming', '다가오는'], ['supplemental', '보충의, 추가의'], ['qualified', '자격 있는, 적임의'], ['comprehensive', '종합적인, 포괄적인'], ['adequate', '충분한, 적당한'],
+        ['affordable', '(가격 등이) 알맞은, 저렴한'], ['informative', '유익한'], ['available', '이용할 수 있는, 유효한'], ['aware', '알고 있는, 인식하는'], ['complimentary', '무료의'],
+        ['significant', '중요한, 상당한'], ['extensive', '광범위한, 폭넓은'], ['reliable', '신뢰할 만한'], ['beneficial', '이익이 되는, 도움이 되는'], ['brief', '짧은, 간단한'],
+        ['helpful', '도움이 되는, 유용한'], ['sustainable', '지속 가능한'], ['diverse', '다양한'], ['additional', '추가의'], ['initial', '초기의, 최초의'],
+        ['relevant', '관련 있는, 적절한'], ['consecutive', '연속적인'], ['latest', '최근의, 최신의'], ['delicate', '정교한, 부서지기 쉬운'], ['designated', '지정된'],
+        ['innovative', '혁신적인, 획기적인'], ['limited', '한정된, 제한을 받은'], ['accurate', '정확한, 정밀한'], ['sufficient', '충분한'], ['accessible', '접근할 수 있는, 사용하기 쉬운']
+      ]],
+      ['u16-num-tense-inc', 'UNIT 16 부사 어휘', '어휘 (UNIT 13~16)', '숫자·시제·증감 동사 수식 부사 (p.156)', [
+        ['대략·거의 (숫자 앞)', 'nearly / almost / approximately / around / roughly / about'],
+        ['이상·이하 / 최대·최소 / 겨우', 'more than, over / less than / up to, a maximum of / at least, a minimum of / only, just, no more than'],
+        ['시제 부사 (현재/과거/미래/진행)', 'routinely, occasionally / recently, previously, once / soon, shortly / currently, presently'],
+        ['증감 동사 수식 부사', 'significantly, considerably, substantially / noticeably, remarkably, markedly / sharply, drastically, rapidly / gradually, steadily, slightly']
+      ]],
+      ['u16-colloc', 'UNIT 16 부사 어휘', '어휘 (UNIT 13~16)', '★ 특정 형용사·분사·동사와 함께 쓰이는 부사 (p.156)', [
+        ['temporarily unavailable', '일시적으로 사용할 수 없는'], ['highly effective', '매우 효과적인'], ['strictly confidential', '엄격히 기밀의'],
+        ['fiercely competitive', '대단히 경쟁적인'], ['available exclusively to + 사람', '~만 이용할 수 있는'], ['conveniently located', '편리한 곳에 위치한'],
+        ['commonly asked', '자주 문의되는'], ['severely damaged', '심하게 손상된'], ['specifically designed', '특별히 고안된'],
+        ['regularly publish', '정기적으로 출간하다'], ['officially begin', '공식적으로 시작하다'], ['eagerly await', '간절히 기다리다'],
+        ['work closely with', '~와 긴밀하게 일하다'], ['listen attentively', '주의 깊게 듣다'], ['newly constructed', '신축된'],
+        ['originally planned', '원래 계획된'], ['reasonably priced', '저렴한 가격의'], ['unless otherwise stated', '별도의 지시 사항이 없다면']
+      ]],
+      ['u16-toeic-advs', 'UNIT 16 부사 어휘', '어휘 (UNIT 13~16)', 'TOEIC 빈출 부사 (p.158)', [
+        ['relatively', '상대적으로, 비교적'], ['finally', '마침내, 결국'], ['wisely', '현명하게'], ['firmly', '단단히, 강하게'], ['intentionally', '고의로, 의도적으로'],
+        ['specifically', '명확하게, 특별히'], ['periodically', '정기적으로'], ['solely', '오직, 단독으로'], ['properly', '적절하게'], ['collectively', '전체적으로, 집단으로'],
+        ['elsewhere', '(어딘가) 다른 곳에서'], ['unexpectedly', '예상외로'], ['markedly', '현저하게, 두드러지게'], ['precisely', '정확히'], ['gladly', '기꺼이'],
+        ['entirely', '완전히, 전적으로'], ['shortly', '곧 (shortly after 직후에)'], ['perfectly', '완벽히'], ['awkwardly', '어색하게, 서투르게'], ['quite', '꽤, 상당히'],
+        ['directly', '직접, 바로'], ['closely', '면밀하게, 밀접하게'], ['immediately', '즉시, 바로'], ['diligently', '근면하게'], ['cautiously', '조심하여, 신중히'],
+        ['primarily', '주로, 우선'], ['sincerely', '진심으로'], ['consistently', '지속적으로'], ['frequently', '자주, 빈번하게'], ['rapidly', '빠르게']
+      ]],
+      ['u18-conj-adv', 'UNIT 18 접속부사 (Part 6)', 'Part 6 (접속부사)', 'Part 6 빈출 접속부사 24개 전체 (p.164)', [
+        ['therefore / thus / consequently', '그러므로 / 따라서 / 결과적으로'], ['as a result / accordingly', '그 결과 / 그에 따라'],
+        ['however / nevertheless', '그러나 / 그럼에도 불구하고'], ['in contrast / on the other hand', '그에 반해서 / 반면에'],
+        ['besides / furthermore / moreover / in addition', '게다가 / 추가로'], ['likewise', '마찬가지로'], ['instead', '대신'],
+        ['if so / if not / otherwise', '만일 그렇다면 / 만일 그렇지 않다면 / 그렇지 않다면'],
+        ['namely / for instance / in short', '즉, 다시 말해 / 예를 들면 / 간단히 말해서'],
+        ['then / meanwhile / to that end', '그 다음에, 그때 / 그동안 / 그런 목적으로']
+      ]],
+      ['u18-adv-vs-conj-prep', 'UNIT 18 접속부사 (Part 6)', 'Part 6 (접속부사)', '접속부사 vs. 접속사 vs. 전치사 구별 (p.164)', [
+        ['접속부사 (However, S + V)', '문장 앞에 단독으로 쓰여 콤마(,)와 함께 앞 문장과의 논리적 관계 연결'],
+        ['접속사 (Although S + V, S + V)', '두 개의 절(주어+동사)을 하나로 이어 주는 역할'],
+        ['전치사 (Despite + 명사구, S + V)', '뒤에 명사(구) 또는 동명사만 취함']
+      ]]
     ];
 
+    const DEFAULT_STUDY_NOTES = RAW_STUDY_NOTES.map(([id, unit, category, title, pairs]) => ({
+      id, unit, category, title,
+      items: pairs.map(([en, ko]) => ({ en, ko }))
+    }));
+
     // =========================================================================
-    // 3. LOCALSTORAGE & STATE LAYER
+    // 3. LOCALSTORAGE & STATE MANAGEMENT
     // =========================================================================
-    const STORAGE_KEYS = {
-      IMPORTED_QS:    'ets_p56_imported_qs_v3',
-      IMPORTED_NOTES: 'ets_p56_imported_notes_v3',
-      SOLVED:         'ets_p56_solved_v3',
-      WRONG:          'ets_p56_wrong_v3',
-      BOOKMARKS:      'ets_p56_bookmarks_v3',
-      MEMORIZED:      'ets_p56_memorized_v3'
+    const DB_KEYS = {
+      QUESTIONS: 'ets_p56_questions_v3',
+      PASSAGES:  'ets_p56_passages_v3',
+      NOTES:     'ets_p56_notes_v3',
+      SOLVED:    'ets_p56_solved_v3',
+      WRONG:     'ets_p56_wrong_v3',
+      BOOKMARKS: 'ets_p56_bookmarks_v3',
+      MEMORIZED: 'ets_p56_memorized_v3'
     };
 
     const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
     let db = {
-      questions: [],       // Merged: DEFAULT + fetched questions.json + localStorage imported
-      fetchedQs: [],
-      importedQs: [],
-      studyNotes: [],      // Merged: fetched study_notes.json or DEFAULT_STUDY_NOTES + importedNotes
-      fetchedNotes: [],
-      importedNotes: [],
-      questionsFetchFailed: false,
-      notesFetchFailed: false,
-      solved: {},          // { [id]: { correct: bool } }
-      wrongIds: [],        // string[]
-      bookmarkIds: [],     // string[]
-      memorizedIds: []     // string[]
+      questions: [],
+      passages: {},
+      studyNotes: [],
+      solved: {},
+      wrongIds: [],
+      bookmarkIds: [],
+      memorizedIds: []
     };
 
     let state = {
-      activeTab: 'bank',         // 'bank' | 'notes' | 'wrong' | 'bookmark'
-      subView: null,             // null | 'quiz' | 'result'
-      mode: 'study',             // 'study' | 'exam'
+      tab: 'bank',             // 'bank' | 'notes' | 'wrong' | 'bookmark' | 'quiz' | 'result'
+      mode: 'study',           // 'study' | 'exam'
       unitSelectedSection: {},
-      // Quiz session
       quizTitle: '',
       questions: [],
       currentIndex: 0,
@@ -816,29 +1042,47 @@
       timerInterval: null,
       reviewFilter: 'all',
       lastWrongQuestions: [],
-      // Study notes
-      notesCat: 'all',
+      // Notes view state
+      notesCat: '전체',
       notesUnit: 'all',
-      maskMode: 'none',          // 'none' | 'ko' | 'en'
-      unmemOnly: false,
-      // Flashcard modal
-      fcItems: [],
+      notesMask: 'none',       // 'none' | 'ko' | 'en'
+      notesUnmemOnly: false,
+      // Flashcard modal state
+      fcDeck: [],
       fcIndex: 0,
       fcFlipped: false,
-      fcMemorizedInSession: 0
+      fcKnownCount: 0
     };
 
-    function loadProgressFromStorage() {
+    function loadDB() {
       try {
-        db.importedQs = JSON.parse(localStorage.getItem(STORAGE_KEYS.IMPORTED_QS) || '[]');
-        db.importedNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.IMPORTED_NOTES) || '[]');
-        db.solved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SOLVED) || '{}');
-        db.wrongIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WRONG) || '[]');
-        db.bookmarkIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]');
-        db.memorizedIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMORIZED) || '[]');
+        const rawQ = localStorage.getItem(DB_KEYS.QUESTIONS);
+        const rawP = localStorage.getItem(DB_KEYS.PASSAGES);
+        const rawN = localStorage.getItem(DB_KEYS.NOTES);
+        const rawS = localStorage.getItem(DB_KEYS.SOLVED);
+        const rawW = localStorage.getItem(DB_KEYS.WRONG);
+        const rawB = localStorage.getItem(DB_KEYS.BOOKMARKS);
+        const rawM = localStorage.getItem(DB_KEYS.MEMORIZED);
+
+        db.questions = rawQ ? JSON.parse(rawQ) : [...DEFAULT_QUESTIONS];
+        db.passages = rawP ? JSON.parse(rawP) : {};
+        db.solved = rawS ? JSON.parse(rawS) : {};
+        db.wrongIds = rawW ? JSON.parse(rawW) : [];
+        db.bookmarkIds = rawB ? JSON.parse(rawB) : [];
+        db.memorizedIds = rawM ? JSON.parse(rawM) : [];
+
+        if (!Array.isArray(db.questions) || db.questions.length === 0) {
+          db.questions = [...DEFAULT_QUESTIONS];
+        }
+
+        // Always ensure built-in 57 sections are present & up-to-date
+        const savedNotes = rawN ? JSON.parse(rawN) : [];
+        db.studyNotes = mergeNotesArray(DEFAULT_STUDY_NOTES, Array.isArray(savedNotes) ? savedNotes : []);
+        saveDB();
       } catch (e) {
-        db.importedQs = [];
-        db.importedNotes = [];
+        db.questions = [...DEFAULT_QUESTIONS];
+        db.passages = {};
+        db.studyNotes = [...DEFAULT_STUDY_NOTES];
         db.solved = {};
         db.wrongIds = [];
         db.bookmarkIds = [];
@@ -846,240 +1090,360 @@
       }
     }
 
-    function saveProgressToStorage() {
+    function saveDB() {
       try {
-        localStorage.setItem(STORAGE_KEYS.IMPORTED_QS, JSON.stringify(db.importedQs));
-        localStorage.setItem(STORAGE_KEYS.IMPORTED_NOTES, JSON.stringify(db.importedNotes));
-        localStorage.setItem(STORAGE_KEYS.SOLVED, JSON.stringify(db.solved));
-        localStorage.setItem(STORAGE_KEYS.WRONG, JSON.stringify(db.wrongIds));
-        localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(db.bookmarkIds));
-        localStorage.setItem(STORAGE_KEYS.MEMORIZED, JSON.stringify(db.memorizedIds));
+        localStorage.setItem(DB_KEYS.QUESTIONS, JSON.stringify(db.questions));
+        localStorage.setItem(DB_KEYS.PASSAGES, JSON.stringify(db.passages));
+        localStorage.setItem(DB_KEYS.NOTES, JSON.stringify(db.studyNotes));
+        localStorage.setItem(DB_KEYS.SOLVED, JSON.stringify(db.solved));
+        localStorage.setItem(DB_KEYS.WRONG, JSON.stringify(db.wrongIds));
+        localStorage.setItem(DB_KEYS.BOOKMARKS, JSON.stringify(db.bookmarkIds));
+        localStorage.setItem(DB_KEYS.MEMORIZED, JSON.stringify(db.memorizedIds));
       } catch (e) {
         showToast('브라우저 저장 공간이 부족합니다.');
       }
     }
 
-    function normalizeQuestion(q) {
-      if (!q || !q.id || !q.question || !Array.isArray(q.options)) return null;
-      return {
-        id: String(q.id),
-        part: q.part || 'Part 5 문법',
-        unit: q.unit || '기타 단원',
-        section: q.section || '일반',
-        number: q.number ? String(q.number) : '',
-        passage: q.passage || null,
-        question: q.question,
-        options: q.options,
-        answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
-        explanation: q.explanation || q.exp || '',
-        translation: q.translation || q.trans || ''
-      };
+    function getUnitSortNum(unitStr) {
+      const m = String(unitStr || '').match(/UNIT\s*(\d+)/i);
+      return m ? parseInt(m[1], 10) : 99;
     }
 
     function normalizeNoteSection(sec) {
-      if (!sec || !sec.id || !sec.title || !Array.isArray(sec.items)) return null;
+      if (!sec || !sec.id || !Array.isArray(sec.items)) return null;
       return {
         id: String(sec.id),
-        unit: sec.unit || '기타 단원',
+        unit: sec.unit || '기타 UNIT',
         category: sec.category || '기타',
-        title: sec.title,
-        items: sec.items
-          .filter(it => it && typeof it.en === 'string' && typeof it.ko === 'string')
-          .map((it, idx) => ({
-            uid: it.id ? String(it.id) : `${sec.id}__${idx}`,
-            en: it.en,
-            ko: it.ko
-          }))
+        title: sec.title || '암기 항목',
+        items: sec.items.map(it => Array.isArray(it) ? { en: it[0], ko: it[1] } : { en: it.en || '', ko: it.ko || '' }).filter(it => it.en || it.ko)
       };
     }
 
-    function rebuildQuestionBank() {
-      const merged = [];
-      const idxMap = new Map();
-      const addList = (arr) => {
-        if (!Array.isArray(arr)) return;
-        arr.forEach(raw => {
-          const norm = normalizeQuestion(raw);
-          if (!norm) return;
-          if (idxMap.has(norm.id)) merged[idxMap.get(norm.id)] = norm;
-          else {
-            idxMap.set(norm.id, merged.length);
-            merged.push(norm);
+    function mergeNotesArray(baseArr, extraArr) {
+      const map = new Map();
+      baseArr.forEach(s => { const n = normalizeNoteSection(s); if (n) map.set(n.id, n); });
+      extraArr.forEach(s => { const n = normalizeNoteSection(s); if (n && !map.has(n.id)) map.set(n.id, n); });
+      return Array.from(map.values()).sort((a, b) => getUnitSortNum(a.unit) - getUnitSortNum(b.unit));
+    }
+
+    async function autoFetchExternalData() {
+      // 1) Try loading ./questions.json (for GitHub Pages)
+      try {
+        const resQ = await fetch('./questions.json', { cache: 'no-cache' });
+        if (resQ.ok) {
+          const parsedQ = await resQ.json();
+          mergeQuestionsPayload(parsedQ, true);
+        } else if (db.questions.length <= DEFAULT_QUESTIONS.length) {
+          document.getElementById('bank-fetch-banner').classList.remove('hidden');
+        }
+      } catch (e) {
+        if (db.questions.length <= DEFAULT_QUESTIONS.length) {
+          document.getElementById('bank-fetch-banner').classList.remove('hidden');
+        }
+      }
+
+      // 2) Optionally try loading ./study_notes.json if hosted alongside
+      try {
+        const resN = await fetch('./study_notes.json', { cache: 'no-cache' });
+        if (resN.ok) {
+          const parsedN = await resN.json();
+          if (Array.isArray(parsedN)) {
+            db.studyNotes = mergeNotesArray(db.studyNotes, parsedN);
+            saveDB();
           }
-        });
-      };
-      addList(DEFAULT_QUESTIONS);
-      addList(db.fetchedQs);
-      addList(db.importedQs);
-      db.questions = merged;
-      updateHeaderLoadBadge();
-    }
+        }
+      } catch (e) { /* Built-in 57 sections already loaded */ }
 
-    function rebuildStudyNotes() {
-      const base = (db.fetchedNotes.length > 0 || db.importedNotes.length > 0) ? [] : DEFAULT_STUDY_NOTES;
-      const merged = [];
-      const idxMap = new Map();
-      const addList = (arr) => {
-        if (!Array.isArray(arr)) return;
-        arr.forEach(raw => {
-          const norm = normalizeNoteSection(raw);
-          if (!norm) return;
-          if (idxMap.has(norm.id)) merged[idxMap.get(norm.id)] = norm;
-          else {
-            idxMap.set(norm.id, merged.length);
-            merged.push(norm);
-          }
-        });
-      };
-      addList(base);
-      addList(db.fetchedNotes);
-      addList(db.importedNotes);
-      db.studyNotes = merged;
-    }
-
-    async function autoFetchAllJson() {
-      const [qRes, nRes] = await Promise.allSettled([
-        fetch('./questions.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(); return r.json(); }),
-        fetch('./study_notes.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(); return r.json(); })
-      ]);
-
-      if (qRes.status === 'fulfilled') {
-        const data = qRes.value;
-        db.fetchedQs = Array.isArray(data) ? data : (Array.isArray(data?.questions) ? data.questions : []);
-        db.questionsFetchFailed = db.fetchedQs.length === 0;
-      } else {
-        db.fetchedQs = [];
-        db.questionsFetchFailed = true;
-      }
-
-      if (nRes.status === 'fulfilled') {
-        const data = nRes.value;
-        db.fetchedNotes = Array.isArray(data) ? data : (Array.isArray(data?.notes) ? data.notes : []);
-        db.notesFetchFailed = db.fetchedNotes.length === 0;
-      } else {
-        db.fetchedNotes = [];
-        db.notesFetchFailed = true;
-      }
-
-      rebuildQuestionBank();
-      rebuildStudyNotes();
-      updateFetchBanners();
-      renderAllBadgesAndActiveView();
-    }
-
-    function updateFetchBanners() {
-      const bankBanner = document.getElementById('bank-fetch-banner');
-      const notesBanner = document.getElementById('notes-fetch-banner');
-      if (bankBanner) {
-        bankBanner.classList.toggle('hidden', !(db.questionsFetchFailed && db.importedQs.length === 0));
-      }
-      if (notesBanner) {
-        notesBanner.classList.toggle('hidden', !(db.notesFetchFailed && db.importedNotes.length === 0));
-      }
-    }
-
-    function updateHeaderLoadBadge() {
-      const badge = document.getElementById('header-load-badge');
-      const text = document.getElementById('header-load-text');
-      if (badge && text) {
-        text.textContent = `총 ${db.questions.length}문항 로드됨`;
-        badge.classList.remove('hidden');
-        badge.classList.add('sm:inline-flex');
-      }
+      updateGlobalBadges();
+      renderCurrentTab();
     }
 
     // =========================================================================
-    // 4. NAVIGATION & TAB MANAGEMENT
+    // 4. MERGE & IMPORT LOGIC (AUTO-DETECT QUESTIONS VS STUDY NOTES)
     // =========================================================================
-    function navigateTab(tab) {
-      if (state.subView === 'quiz') {
+    function mergeQuestionsPayload(parsed, silent) {
+      let incomingQ = [];
+      let incomingP = [];
+
+      if (Array.isArray(parsed)) {
+        incomingQ = parsed;
+      } else if (parsed && typeof parsed === 'object') {
+        if (Array.isArray(parsed.questions)) incomingQ = parsed.questions;
+        if (Array.isArray(parsed.passages)) incomingP = parsed.passages;
+        else if (parsed.passages && typeof parsed.passages === 'object') incomingP = Object.values(parsed.passages);
+      }
+
+      incomingP.forEach(p => {
+        if (p && (p.id || p.passageId)) {
+          const pid = p.id || p.passageId;
+          db.passages[pid] = { ...p, id: pid };
+        }
+      });
+
+      const idxMap = new Map();
+      db.questions.forEach((q, i) => idxMap.set(q.id, i));
+
+      let added = 0, updated = 0;
+      incomingQ.forEach(q => {
+        if (!q || !q.id || !q.question || !Array.isArray(q.options)) return;
+        const norm = {
+          id: String(q.id),
+          part: q.part || 'Part 5 문법',
+          unit: q.unit || '기타 단원',
+          section: q.section || '일반',
+          number: q.number || '',
+          question: q.question,
+          options: q.options,
+          answer: typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0),
+          explanation: q.explanation || q.exp || '',
+          translation: q.translation || q.trans || '',
+          passage: q.passage || null,
+          passageId: q.passageId || null,
+          blankNum: q.blankNum || null
+        };
+        if (idxMap.has(norm.id)) {
+          db.questions[idxMap.get(norm.id)] = norm;
+          updated++;
+        } else {
+          db.questions.push(norm);
+          idxMap.set(norm.id, db.questions.length - 1);
+          added++;
+        }
+      });
+
+      saveDB();
+      if (db.questions.length > DEFAULT_QUESTIONS.length) {
+        document.getElementById('bank-fetch-banner').classList.add('hidden');
+      }
+      if (!silent) {
+        updateGlobalBadges();
+        renderCurrentTab();
+      }
+      return { type: 'questions', added, updated, total: db.questions.length };
+    }
+
+    function mergeAutoDetectPayload(parsed) {
+      // Detect study_notes.json: array of objects with `items` array
+      const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.studyNotes) ? parsed.studyNotes : null);
+      if (arr && arr.length > 0 && arr[0] && Array.isArray(arr[0].items)) {
+        const before = db.studyNotes.length;
+        db.studyNotes = mergeNotesArray(db.studyNotes, arr);
+        saveDB();
+        updateGlobalBadges();
+        renderCurrentTab();
+        return { type: 'notes', added: Math.max(0, db.studyNotes.length - before), total: db.studyNotes.length };
+      }
+      return mergeQuestionsPayload(parsed, false);
+    }
+
+    function openImportModal() {
+      document.getElementById('json-paste-area').value = '';
+      document.getElementById('import-error-msg').classList.add('hidden');
+      document.getElementById('import-modal').classList.remove('hidden');
+    }
+    function closeImportModal() { document.getElementById('import-modal').classList.add('hidden'); }
+
+    function handlePasteQuestionImport() {
+      const raw = document.getElementById('json-paste-area').value.trim();
+      const errEl = document.getElementById('import-error-msg');
+      errEl.classList.add('hidden');
+      if (!raw) { errEl.textContent = 'JSON 텍스트를 입력해 주세요.'; errEl.classList.remove('hidden'); return; }
+      try {
+        const parsed = JSON.parse(raw);
+        const res = mergeAutoDetectPayload(parsed);
+        closeImportModal();
+        if (res.type === 'notes') showToast(`암기장 로드 완료! (총 ${res.total}개 섹션)`);
+        else showToast(`신규 ${res.added}문항 추가 완료! (총 ${res.total}문항)`);
+      } catch (e) {
+        errEl.textContent = 'JSON 파싱 오류: ' + e.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleQuestionFileSelect(e) {
+      processImportFiles(Array.from(e.target.files || []));
+      e.target.value = '';
+    }
+
+    async function processImportFiles(files) {
+      if (!files.length) return;
+      const errEl = document.getElementById('import-error-msg');
+      errEl.classList.add('hidden');
+      let qAdded = 0, nLoaded = false;
+      try {
+        for (const f of files) {
+          const parsed = JSON.parse(await f.text());
+          const res = mergeAutoDetectPayload(parsed);
+          if (res.type === 'notes') nLoaded = true;
+          else qAdded += res.added;
+        }
+        closeImportModal();
+        if (nLoaded && qAdded > 0) showToast(`문제 ${qAdded}문항 + 암기장 업데이트 완료!`);
+        else if (nLoaded) showToast(`핵심 암기장 업데이트 완료! (총 ${db.studyNotes.length}섹션)`);
+        else showToast(`신규 ${qAdded}문항 추가 완료! (총 ${db.questions.length}문항)`);
+      } catch (e) {
+        errEl.textContent = '파일 오류: ' + e.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function setupDropzone() {
+      const dz = document.getElementById('dropzone');
+      ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dropzone-active'); }));
+      ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dropzone-active'); }));
+      dz.addEventListener('drop', e => {
+        const files = Array.from(e.dataTransfer.files || []).filter(f => f.name.endsWith('.json') || f.type === 'application/json');
+        if (!files.length) return showToast('.json 파일만 업로드할 수 있습니다.');
+        processImportFiles(files);
+      });
+    }
+
+    // =========================================================================
+    // 5. BACKUP / RESTORE PROGRESS
+    // =========================================================================
+    function openBackupModal() { document.getElementById('backup-modal').classList.remove('hidden'); }
+    function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
+
+    function exportProgressBackup() {
+      const payload = {
+        backupVersion: 3,
+        exportedAt: new Date().toISOString(),
+        solved: db.solved,
+        wrongIds: db.wrongIds,
+        bookmarkIds: db.bookmarkIds,
+        memorizedIds: db.memorizedIds
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ETS_TOEIC_학습기록백업_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      closeBackupModal();
+      showToast('학습 기록 백업 파일이 다운로드되었습니다.');
+    }
+
+    async function importProgressBackup(e) {
+      const file = (e.target.files || [])[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.solved && typeof parsed.solved === 'object') db.solved = parsed.solved;
+        if (Array.isArray(parsed.wrongIds)) db.wrongIds = parsed.wrongIds;
+        if (Array.isArray(parsed.bookmarkIds)) db.bookmarkIds = parsed.bookmarkIds;
+        if (Array.isArray(parsed.memorizedIds)) db.memorizedIds = parsed.memorizedIds;
+        saveDB();
+        closeBackupModal();
+        updateGlobalBadges();
+        renderCurrentTab();
+        showToast('학습 기록이 성공적으로 복원되었습니다!');
+      } catch (err) {
+        showToast('백업 파일 형식이 올바르지 않습니다.');
+      }
+    }
+
+    function requestResetProgress() {
+      closeBackupModal();
+      openConfirmModal('학습 기록 초기화', '풀이 완료 기록, 오답 노트, 북마크, 암기장 체크 기록이 모두 초기화됩니다. 계속할까요?', () => {
+        db.solved = {};
+        db.wrongIds = [];
+        db.bookmarkIds = [];
+        db.memorizedIds = [];
+        saveDB();
+        updateGlobalBadges();
+        renderCurrentTab();
+        showToast('학습 기록이 초기화되었습니다.');
+      });
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & GLOBAL BADGES
+    // =========================================================================
+    function updateGlobalBadges() {
+      const validWrong = db.wrongIds.filter(id => db.questions.some(q => q.id === id));
+      const validBm = db.bookmarkIds.filter(id => db.questions.some(q => q.id === id));
+      document.getElementById('header-load-text').textContent = `총 ${db.questions.length}문항 로드됨`;
+      document.getElementById('nav-badge-wrong').textContent = validWrong.length;
+      document.getElementById('nav-badge-bookmark').textContent = validBm.length;
+      const mobW = document.getElementById('nav-mob-badge-wrong');
+      mobW.textContent = validWrong.length;
+      mobW.classList.toggle('hidden', validWrong.length === 0);
+    }
+
+    function navigateTab(tabName) {
+      if (state.tab === 'quiz' && tabName !== 'quiz') {
         openConfirmModal('퀴즈를 종료할까요?', '진행 중인 퀴즈 화면을 닫고 이동합니다.', () => {
           stopTimer();
-          state.subView = null;
-          setActiveTab(tab);
+          switchTabImmediate(tabName);
         });
         return;
       }
-      state.subView = null;
-      setActiveTab(tab);
+      switchTabImmediate(tabName);
     }
 
-    function setActiveTab(tab) {
-      state.activeTab = tab;
+    function switchTabImmediate(tabName) {
+      state.tab = tabName;
+      ['bank', 'quiz', 'result', 'notes', 'wrong', 'bookmark'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
+      });
+
+      const activeMain = (tabName === 'quiz' || tabName === 'result') ? 'bank' : tabName;
       ['bank', 'notes', 'wrong', 'bookmark'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        // Desktop nav
         const topBtn = document.getElementById(`nav-top-${t}`);
-        if (topBtn) {
-          if (t === tab) {
-            topBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-navy shadow-xs flex items-center gap-1.5';
-          } else {
-            topBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white flex items-center gap-1.5';
-          }
-        }
-        // Mobile nav
         const mobBtn = document.getElementById(`nav-mob-${t}`);
+        const isAct = t === activeMain;
+        if (topBtn) {
+          topBtn.className = isAct
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-navy shadow-xs flex items-center gap-1.5'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white flex items-center gap-1.5';
+        }
         if (mobBtn) {
-          mobBtn.className = `relative flex flex-col items-center justify-center py-1 rounded-xl transition-colors ${t === tab ? 'text-accent font-bold' : 'text-slate-400 font-semibold'}`;
+          mobBtn.className = isAct
+            ? 'relative flex flex-col items-center justify-center py-1 rounded-xl text-accent font-bold'
+            : 'relative flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 font-semibold';
         }
       });
 
-      document.getElementById('view-quiz').classList.add('hidden');
-      document.getElementById('view-result').classList.add('hidden');
-
-      renderAllBadgesAndActiveView();
+      renderCurrentTab();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function showSubView(viewName) {
-      state.subView = viewName;
-      ['bank', 'notes', 'wrong', 'bookmark', 'quiz', 'result'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderAllBadgesAndActiveView() {
-      const validWrong = db.wrongIds.filter(id => db.questions.some(q => q.id === id));
-      const validBm = db.bookmarkIds.filter(id => db.questions.some(q => q.id === id));
-
-      document.getElementById('nav-badge-wrong').textContent = validWrong.length;
-      document.getElementById('nav-badge-bookmark').textContent = validBm.length;
-      const mobWrong = document.getElementById('nav-mob-badge-wrong');
-      mobWrong.textContent = validWrong.length;
-      mobWrong.classList.toggle('hidden', validWrong.length === 0);
-
-      if (state.subView) return;
-      if (state.activeTab === 'bank') renderBankDashboard();
-      else if (state.activeTab === 'notes') renderNotesView();
-      else if (state.activeTab === 'wrong') renderWrongNotesView();
-      else if (state.activeTab === 'bookmark') renderBookmarksView();
+    function renderCurrentTab() {
+      if (state.tab === 'bank') renderBankView();
+      else if (state.tab === 'notes') renderNotesView();
+      else if (state.tab === 'wrong') renderWrongView();
+      else if (state.tab === 'bookmark') renderBookmarkView();
     }
 
     // =========================================================================
-    // 5. QUIZ BANK DASHBOARD
+    // 7. VIEW 1: BANK DASHBOARD
     // =========================================================================
     function setQuizMode(mode) {
       state.mode = mode;
-      const btnStudy = document.getElementById('toggle-study');
-      const btnExam = document.getElementById('toggle-exam');
-      if (mode === 'study') {
-        btnStudy.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-xs';
-        btnExam.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-500 hover:text-navy';
-      } else {
-        btnExam.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-xs';
-        btnStudy.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-500 hover:text-navy';
-      }
+      const bS = document.getElementById('toggle-study');
+      const bE = document.getElementById('toggle-exam');
+      bS.className = mode === 'study'
+        ? 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-xs'
+        : 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-500 hover:text-navy';
+      bE.className = mode === 'exam'
+        ? 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-navy shadow-xs'
+        : 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-500 hover:text-navy';
     }
 
-    function renderBankDashboard() {
+    function renderBankView() {
       const totalQ = db.questions.length;
-      const solvedIds = Object.keys(db.solved).filter(id => db.questions.some(q => q.id === id));
+      const qIdSet = new Set(db.questions.map(q => q.id));
+      const solvedIds = Object.keys(db.solved).filter(id => qIdSet.has(id));
       const solvedCount = solvedIds.length;
       const correctCount = solvedIds.filter(id => db.solved[id]?.correct).length;
       const accuracy = solvedCount > 0 ? Math.round((correctCount / solvedCount) * 100) : 0;
       const solvedPct = totalQ > 0 ? Math.round((solvedCount / totalQ) * 100) : 0;
-      const validWrong = db.wrongIds.filter(id => db.questions.some(q => q.id === id));
+      const validWrong = db.wrongIds.filter(id => qIdSet.has(id));
 
       document.getElementById('kpi-total').textContent = totalQ;
       document.getElementById('kpi-total-bar').style.width = `${Math.min(100, Math.round((totalQ / 680) * 100))}%`;
@@ -1089,10 +1453,6 @@
       document.getElementById('kpi-accuracy-sub').textContent = `정답 ${correctCount} / 풀이 ${solvedCount}`;
       document.getElementById('kpi-wrong').textContent = validWrong.length;
 
-      renderUnitTree();
-    }
-
-    function renderUnitTree() {
       const container = document.getElementById('unit-tree-container');
       container.innerHTML = '';
 
@@ -1104,30 +1464,27 @@
         uMap.get(q.unit).push(q);
       });
 
-      partMap.forEach((unitMap, partName) => {
-        const sectionEl = document.createElement('div');
-        sectionEl.className = 'space-y-3';
-        const partTotal = Array.from(unitMap.values()).reduce((sum, arr) => sum + arr.length, 0);
-
-        sectionEl.innerHTML = `
+      partMap.forEach((uMap, partName) => {
+        const partSec = document.createElement('div');
+        partSec.className = 'space-y-3';
+        const partTotal = Array.from(uMap.values()).reduce((a, b) => a + b.length, 0);
+        partSec.innerHTML = `
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-5 rounded-full bg-accent"></span>
-            <h3 class="text-sm sm:text-base font-extrabold text-navy">${partName}</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-navy">${escapeHtml(partName)}</h3>
             <span class="text-xs font-semibold text-slate-400">(${partTotal}문항)</span>
-          </div>
-        `;
+          </div>`;
 
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
 
-        unitMap.forEach((unitQs, unitName) => {
-          const unitKey = `${partName}__${unitName}`;
+        uMap.forEach((unitQs, unitName) => {
+          const uKey = `${partName}__${unitName}`;
           const sections = ['전체', ...new Set(unitQs.map(q => q.section))];
-          if (!state.unitSelectedSection[unitKey] || !sections.includes(state.unitSelectedSection[unitKey])) {
-            state.unitSelectedSection[unitKey] = '전체';
+          if (!state.unitSelectedSection[uKey] || !sections.includes(state.unitSelectedSection[uKey])) {
+            state.unitSelectedSection[uKey] = '전체';
           }
-          const activeSec = state.unitSelectedSection[unitKey];
-
+          const activeSec = state.unitSelectedSection[uKey];
           const solvedInUnit = unitQs.filter(q => db.solved[q.id]);
           const correctInUnit = solvedInUnit.filter(q => db.solved[q.id].correct);
           const progPct = Math.round((solvedInUnit.length / unitQs.length) * 100);
@@ -1137,65 +1494,69 @@
           const card = document.createElement('div');
           card.className = 'bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 flex flex-col justify-between gap-4 hover:shadow-sm transition-shadow';
 
-          const pillsHtml = sections.map(sec => {
+          const pillsWrap = document.createElement('div');
+          pillsWrap.className = 'mt-4 flex flex-wrap gap-1.5';
+          sections.forEach(sec => {
             const cnt = sec === '전체' ? unitQs.length : unitQs.filter(q => q.section === sec).length;
-            const cls = sec === activeSec
-              ? 'bg-navy text-white border-navy'
-              : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
-            return `<button onclick="selectUnitSection('${escAttr(unitKey)}', '${escAttr(sec)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${cls}">${sec} (${cnt})</button>`;
-          }).join('');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = `${sec} (${cnt})`;
+            btn.className = sec === activeSec
+              ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-navy text-white border-navy transition-colors'
+              : 'px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 transition-colors';
+            btn.onclick = () => { state.unitSelectedSection[uKey] = sec; renderBankView(); };
+            pillsWrap.appendChild(btn);
+          });
 
-          card.innerHTML = `
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="text-base font-extrabold text-navy">${unitName}</h4>
-                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold shrink-0">${unitQs.length}문항</span>
-              </div>
-              <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
-                <span>진도율 <strong class="text-navy">${progPct}%</strong> (${solvedInUnit.length}/${unitQs.length})</span>
-                <span>정답률 <strong class="text-emerald-600">${accPct}%</strong></span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
-                <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${progPct}%"></div>
-              </div>
-              <div class="mt-4 flex flex-wrap gap-1.5">${pillsHtml}</div>
+          const topDiv = document.createElement('div');
+          topDiv.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-base font-extrabold text-navy">${escapeHtml(unitName)}</h4>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-bold shrink-0">${unitQs.length}문항</span>
             </div>
-            <button onclick="startUnitQuiz('${escAttr(partName)}', '${escAttr(unitName)}')" class="w-full py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-xs sm:text-sm transition-colors shadow-xs">
-              ${activeSec} 풀기 (${filteredCount}문항)
-            </button>
-          `;
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>진도율 <strong class="text-navy">${progPct}%</strong> (${solvedInUnit.length}/${unitQs.length})</span>
+              <span>정답률 <strong class="text-emerald-600">${accPct}%</strong></span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${progPct}%"></div>
+            </div>`;
+          topDiv.appendChild(pillsWrap);
+
+          const startBtn = document.createElement('button');
+          startBtn.type = 'button';
+          startBtn.className = 'w-full py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-xs sm:text-sm transition-colors shadow-xs';
+          startBtn.textContent = `${activeSec} 풀기 (${filteredCount}문항)`;
+          startBtn.onclick = () => startUnitQuiz(partName, unitName);
+
+          card.appendChild(topDiv);
+          card.appendChild(startBtn);
           grid.appendChild(card);
         });
 
-        sectionEl.appendChild(grid);
-        container.appendChild(sectionEl);
+        partSec.appendChild(grid);
+        container.appendChild(partSec);
       });
     }
 
-    function selectUnitSection(unitKey, section) {
-      state.unitSelectedSection[unitKey] = section;
-      renderUnitTree();
-    }
-
     // =========================================================================
-    // 6. QUIZ LAUNCHERS & PLAYER
+    // 8. QUIZ LAUNCHERS, TIMER & PLAYER
     // =========================================================================
     function startAllQuestions() {
-      if (db.questions.length === 0) return;
+      if (!db.questions.length) return;
       launchQuiz([...db.questions], '보유 문항 전체', false);
     }
 
     function startUnitQuiz(partName, unitName) {
-      const unitKey = `${partName}__${unitName}`;
-      const sec = state.unitSelectedSection[unitKey] || '전체';
+      const sec = state.unitSelectedSection[`${partName}__${unitName}`] || '전체';
       const qs = db.questions.filter(q => q.part === partName && q.unit === unitName && (sec === '전체' || q.section === sec));
-      if (qs.length === 0) return;
+      if (!qs.length) return;
       launchQuiz(qs, `${unitName} (${sec})`, false);
     }
 
     function startMockQuiz(count) {
       const pool = [...db.questions];
-      if (pool.length === 0) return;
+      if (!pool.length) return;
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -1206,20 +1567,14 @@
 
     function startWrongNoteQuiz() {
       const qs = db.wrongIds.map(id => db.questions.find(q => q.id === id)).filter(Boolean);
-      if (qs.length === 0) {
-        showToast('오답 노트에 저장된 문항이 없습니다.');
-        return;
-      }
-      launchQuiz(qs, '오답 노트 집중 풀이', false);
+      if (!qs.length) return showToast('오답 노트에 저장된 문항이 없습니다.');
+      launchQuiz(qs, '오답 노트 집중 복습', false);
     }
 
     function startBookmarkQuiz() {
       const qs = db.bookmarkIds.map(id => db.questions.find(q => q.id === id)).filter(Boolean);
-      if (qs.length === 0) {
-        showToast('북마크된 문항이 없습니다.');
-        return;
-      }
-      launchQuiz(qs, '북마크 집중 풀이', false);
+      if (!qs.length) return showToast('북마크된 문항이 없습니다.');
+      launchQuiz(qs, '북마크 집중 복습', false);
     }
 
     function launchQuiz(questions, title, isTimed) {
@@ -1231,19 +1586,12 @@
       state.isTimed = isTimed;
       state.timeLimit = isTimed ? questions.length * 20 : 0;
       state.secondsElapsed = 0;
-
-      showSubView('quiz');
+      switchTabImmediate('quiz');
       startTimer();
       renderCurrentQuestion();
     }
 
-    function requestExitQuiz() {
-      openConfirmModal('퀴즈를 종료할까요?', '현재 풀이 화면을 닫고 목록으로 돌아갑니다.', () => {
-        stopTimer();
-        state.subView = null;
-        setActiveTab(state.activeTab);
-      });
-    }
+    function requestExitQuiz() { navigateTab('bank'); }
 
     function startTimer() {
       updateTimerDisplay();
@@ -1259,16 +1607,11 @@
     }
 
     function stopTimer() {
-      if (state.timerInterval) {
-        clearInterval(state.timerInterval);
-        state.timerInterval = null;
-      }
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
     }
 
     function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
     function updateTimerDisplay() {
@@ -1283,9 +1626,10 @@
       }
     }
 
-    function extractBlankNum(q) {
-      const m = q.question.match(/\[(\d+)\]/);
-      return m ? m[1] : null;
+    function getPassageText(q) {
+      if (q.passage) return q.passage;
+      if (q.passageId && db.passages[q.passageId]) return db.passages[q.passageId].body || '';
+      return null;
     }
 
     function renderCurrentQuestion() {
@@ -1296,17 +1640,16 @@
 
       document.getElementById('quiz-part-badge').textContent = q.part;
       document.getElementById('quiz-unit-badge').textContent = q.unit;
-      document.getElementById('quiz-section-badge').textContent = q.section + (q.number ? ` · ${q.number}` : '');
+      document.getElementById('quiz-section-badge').textContent = q.section;
       document.getElementById('quiz-current-num').textContent = idx + 1;
       document.getElementById('quiz-total-num').textContent = total;
       document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
-      document.getElementById('q-id-tag').textContent = q.id;
+      document.getElementById('q-id-tag').textContent = q.number ? `#${q.number}` : q.id;
 
-      // Bookmark icon
       const isBm = db.bookmarkIds.includes(q.id);
       document.getElementById('btn-bookmark-toggle').className = `p-1.5 rounded-lg transition-colors ${isBm ? 'text-amber-400 bg-amber-50' : 'text-slate-300 hover:bg-slate-100'}`;
 
-      // Nav pills
+      // Nav Pills
       const navBar = document.getElementById('quiz-nav-bar');
       navBar.innerHTML = '';
       state.questions.forEach((item, i) => {
@@ -1314,7 +1657,7 @@
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.textContent = i + 1;
-        pill.onclick = () => jumpToQuestion(i);
+        pill.onclick = () => { state.currentIndex = i; renderCurrentQuestion(); };
         let cls = 'w-7 h-7 rounded-lg text-xs font-bold shrink-0 transition-all border ';
         if (i === idx) cls += 'bg-navy text-white border-navy ring-2 ring-navy/20';
         else if (ans !== null) {
@@ -1325,83 +1668,85 @@
         navBar.appendChild(pill);
       });
 
-      // Part 6 Split View vs Part 5
+      // Passage vs Single Question
       const grid = document.getElementById('quiz-body-grid');
       const p6Panel = document.getElementById('part6-passage-panel');
+      const passageText = getPassageText(q);
 
-      if (q.passage) {
+      if (passageText) {
         grid.className = 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start';
         p6Panel.classList.remove('hidden');
         p6Panel.classList.add('lg:col-span-7');
         document.getElementById('question-panel').className = 'lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 flex flex-col justify-between';
-        renderPart6Passage(q);
-        const bNum = extractBlankNum(q) || (idx + 1);
-        document.getElementById('q-label').textContent = `BLANK [${bNum}]`;
+
+        // Match all questions sharing this same passage
+        const related = state.questions.map((item, i) => ({ item, i })).filter(x => getPassageText(x.item) === passageText);
+        let html = escapeHtml(passageText);
+        related.forEach(({ item, i }) => {
+          const m = String(item.question || '').match(/\[(\d+)\]/);
+          const bNum = item.blankNum || (m ? m[1] : null);
+          if (!bNum) return;
+          const sel = state.userAnswers[i];
+          const isAct = i === idx;
+          const label = sel !== null ? `[${bNum}] ${escapeHtml(item.options[sel])}` : `[${bNum}] ______`;
+          let cls = 'inline-block px-2 py-0.5 mx-0.5 rounded-lg font-bold transition-all cursor-pointer border ';
+          if (isAct) cls += 'bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-500/30';
+          else if (sel !== null) {
+            if (state.mode === 'study') cls += sel === item.answer ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-rose-50 text-rose-700 border-rose-300';
+            else cls += 'bg-navy/10 text-navy border-navy/30';
+          } else cls += 'bg-slate-100 text-slate-500 border-slate-300 hover:bg-slate-200';
+          const span = `<span onclick="jumpToQuestion(${i})" class="${cls}">${label}</span>`;
+          html = html.replace(`[${bNum}]`, span).replace(`{{${bNum}}}`, span);
+        });
+        document.getElementById('p6-body').innerHTML = html;
+        document.getElementById('q-label').textContent = `QUESTION ${idx + 1} · PART 6`;
         document.getElementById('q-text').textContent = q.question;
       } else {
         grid.className = 'grid grid-cols-1 max-w-3xl mx-auto w-full gap-5';
         p6Panel.classList.add('hidden');
         document.getElementById('question-panel').className = 'bg-white rounded-2xl p-5 sm:p-8 shadow-xs border border-slate-200/80 flex flex-col justify-between';
         document.getElementById('q-label').textContent = `QUESTION ${idx + 1}`;
-        const blankHtml = `<span class="inline-block min-w-[84px] border-b-2 border-accent text-center font-extrabold text-accent px-2 mx-1">${userAns !== null ? q.options[userAns] : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>`;
-        document.getElementById('q-text').innerHTML = q.question.replace(/-------+|------+/g, blankHtml);
+        const blankHtml = `<span class="inline-block min-w-[84px] border-b-2 border-accent text-center font-extrabold text-accent px-2 mx-1">${userAns !== null ? escapeHtml(q.options[userAns]) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span>`;
+        document.getElementById('q-text').innerHTML = escapeHtml(q.question).replace(/-------+|------+/g, blankHtml);
       }
 
       // Options
       const optContainer = document.getElementById('options-container');
       optContainer.innerHTML = '';
       const isStudyAnswered = state.mode === 'study' && userAns !== null;
-
       q.options.forEach((optText, i) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => selectOption(i);
-
         let baseCls = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-start gap-3 text-sm sm:text-[15px] font-medium ';
         let badgeCls = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ';
-
         if (isStudyAnswered) {
-          if (i === q.answer) {
-            baseCls += 'bg-emerald-50 border-emerald-500 text-emerald-900';
-            badgeCls += 'bg-emerald-500 text-white';
-          } else if (i === userAns && i !== q.answer) {
-            baseCls += 'bg-rose-50 border-rose-400 text-rose-900';
-            badgeCls += 'bg-rose-500 text-white';
-          } else {
-            baseCls += 'bg-white border-slate-100 text-slate-400 opacity-70';
-            badgeCls += 'bg-slate-100 text-slate-400';
-          }
+          if (i === q.answer) { baseCls += 'bg-emerald-50 border-emerald-500 text-emerald-900'; badgeCls += 'bg-emerald-500 text-white'; }
+          else if (i === userAns) { baseCls += 'bg-rose-50 border-rose-400 text-rose-900'; badgeCls += 'bg-rose-500 text-white'; }
+          else { baseCls += 'bg-white border-slate-100 text-slate-400 opacity-70'; badgeCls += 'bg-slate-100 text-slate-400'; }
         } else if (userAns === i) {
-          baseCls += 'bg-navy/5 border-navy text-navy font-semibold';
-          badgeCls += 'bg-navy text-white';
+          baseCls += 'bg-navy/5 border-navy text-navy font-semibold'; badgeCls += 'bg-navy text-white';
         } else {
-          baseCls += 'bg-white border-slate-200/80 text-slate-700 hover:border-navy/40 hover:bg-slate-50';
-          badgeCls += 'bg-slate-100 text-slate-600';
+          baseCls += 'bg-white border-slate-200/80 text-slate-700 hover:border-navy/40 hover:bg-slate-50'; badgeCls += 'bg-slate-100 text-slate-600';
         }
-
         btn.className = baseCls;
-        btn.innerHTML = `
-          <span class="${badgeCls}">${OPTION_LABELS[i]}</span>
-          <span class="pt-0.5 leading-snug">${optText}</span>
-        `;
+        btn.innerHTML = `<span class="${badgeCls}">${OPTION_LABELS[i]}</span><span class="pt-0.5 leading-snug">${escapeHtml(optText)}</span>`;
         optContainer.appendChild(btn);
       });
 
-      // Immediate Explanation (Study Mode)
+      // Explanation Box
       const expBox = document.getElementById('explanation-box');
       if (isStudyAnswered) {
         const isCorrect = userAns === q.answer;
         expBox.classList.remove('hidden');
         expBox.className = `mt-6 rounded-2xl p-5 border fade-in ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
-        const statusBadge = document.getElementById('exp-status-badge');
-        statusBadge.textContent = isCorrect ? '정답입니다!' : '오답입니다';
-        statusBadge.className = `px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}`;
+        const badge = document.getElementById('exp-status-badge');
+        badge.textContent = isCorrect ? '정답입니다!' : '오답입니다';
+        badge.className = `px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}`;
         document.getElementById('exp-correct-answer').textContent = `정답: (${OPTION_LABELS[q.answer]}) ${q.options[q.answer]}`;
-        document.getElementById('exp-text').textContent = q.explanation;
-        document.getElementById('exp-trans').textContent = q.translation;
-
-        const removeBtn = document.getElementById('btn-remove-wrong');
-        removeBtn.classList.toggle('hidden', !(isCorrect && db.wrongIds.includes(q.id)));
+        document.getElementById('exp-text').textContent = q.explanation || '해설이 제공되지 않았습니다.';
+        document.getElementById('exp-trans').textContent = q.translation || '-';
+        document.getElementById('btn-remove-wrong').classList.toggle('hidden', !(isCorrect && db.wrongIds.includes(q.id)));
       } else {
         expBox.classList.add('hidden');
       }
@@ -1412,44 +1757,23 @@
       document.getElementById('btn-submit').classList.toggle('hidden', !isLast);
     }
 
-    function renderPart6Passage(currentQ) {
-      let html = currentQ.passage;
-      const siblings = state.questions
-        .map((q, idx) => ({ q, idx }))
-        .filter(item => item.q.passage === currentQ.passage);
-
-      siblings.forEach(({ q, idx }) => {
-        const bNum = extractBlankNum(q);
-        if (!bNum) return;
-        const sel = state.userAnswers[idx];
-        const isActive = q.id === currentQ.id;
-
-        const displayVal = sel !== null ? `[${bNum}] ${q.options[sel]}` : `[${bNum}] ______`;
-        let cls = 'inline-block px-2 py-0.5 mx-0.5 rounded-lg font-bold transition-all cursor-pointer border ';
-        if (isActive) cls += 'bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-500/30';
-        else if (sel !== null) {
-          if (state.mode === 'study') cls += sel === q.answer ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-rose-50 text-rose-700 border-rose-300';
-          else cls += 'bg-navy/10 text-navy border-navy/30';
-        } else cls += 'bg-slate-100 text-slate-500 border-slate-300 hover:bg-slate-200';
-
-        const spanHtml = `<span onclick="jumpToQuestion(${idx})" class="${cls}">${displayVal}</span>`;
-        html = html.replace(`[${bNum}]`, spanHtml);
-      });
-
-      document.getElementById('p6-body').innerHTML = html;
+    function jumpToQuestion(i) {
+      if (i >= 0 && i < state.questions.length) { state.currentIndex = i; renderCurrentQuestion(); }
     }
+    function prevQuestion() { if (state.currentIndex > 0) { state.currentIndex--; renderCurrentQuestion(); } }
+    function nextQuestion() { if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderCurrentQuestion(); } }
 
-    function selectOption(optIdx) {
+    function selectOption(optIndex) {
       const idx = state.currentIndex;
       const q = state.questions[idx];
       if (state.mode === 'study' && state.userAnswers[idx] !== null) return;
-
-      state.userAnswers[idx] = optIdx;
+      state.userAnswers[idx] = optIndex;
       if (state.mode === 'study') {
-        const isCorrect = optIdx === q.answer;
+        const isCorrect = optIndex === q.answer;
         db.solved[q.id] = { correct: isCorrect };
         if (!isCorrect && !db.wrongIds.includes(q.id)) db.wrongIds.push(q.id);
-        saveProgressToStorage();
+        saveDB();
+        updateGlobalBadges();
       }
       renderCurrentQuestion();
     }
@@ -1457,7 +1781,8 @@
     function removeCurrentFromWrongNote() {
       const q = state.questions[state.currentIndex];
       db.wrongIds = db.wrongIds.filter(id => id !== q.id);
-      saveProgressToStorage();
+      saveDB();
+      updateGlobalBadges();
       document.getElementById('btn-remove-wrong').classList.add('hidden');
       showToast('오답 노트에서 해제되었습니다.');
     }
@@ -1471,19 +1796,14 @@
         db.bookmarkIds.push(q.id);
         showToast('북마크에 저장되었습니다.');
       }
-      saveProgressToStorage();
+      saveDB();
+      updateGlobalBadges();
       renderCurrentQuestion();
     }
 
-    function jumpToQuestion(idx) {
-      if (idx >= 0 && idx < state.questions.length) {
-        state.currentIndex = idx;
-        renderCurrentQuestion();
-      }
-    }
-    function prevQuestion() { if (state.currentIndex > 0) { state.currentIndex--; renderCurrentQuestion(); } }
-    function nextQuestion() { if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderCurrentQuestion(); } }
-
+    // =========================================================================
+    // 9. RESULTS VIEW
+    // =========================================================================
     function finishQuiz() {
       stopTimer();
       const total = state.questions.length;
@@ -1494,22 +1814,19 @@
         const isCorrect = state.userAnswers[i] === q.answer;
         if (isCorrect) correctCount++;
         else wrongQs.push(q);
-
         db.solved[q.id] = { correct: isCorrect };
         if (!isCorrect && !db.wrongIds.includes(q.id)) db.wrongIds.push(q.id);
       });
 
-      saveProgressToStorage();
+      saveDB();
+      updateGlobalBadges();
       state.lastWrongQuestions = wrongQs;
-
-      const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
-      const avgSec = total > 0 ? Math.round(state.secondsElapsed / total) : 0;
 
       document.getElementById('res-title').textContent = `${state.quizTitle} 결과`;
       document.getElementById('res-score').textContent = `${correctCount} / ${total}`;
-      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-accuracy').textContent = `${total > 0 ? Math.round((correctCount / total) * 100) : 0}%`;
       document.getElementById('res-time').textContent = formatTime(state.secondsElapsed);
-      document.getElementById('res-avg-time').textContent = `${avgSec}초`;
+      document.getElementById('res-avg-time').textContent = `${total > 0 ? Math.round(state.secondsElapsed / total) : 0}초`;
 
       const retryBtn = document.getElementById('btn-retry-wrong');
       retryBtn.classList.toggle('hidden', wrongQs.length === 0);
@@ -1517,97 +1834,82 @@
 
       state.reviewFilter = 'all';
       filterReview('all');
-      showSubView('result');
+      switchTabImmediate('result');
     }
 
     function filterReview(type) {
       state.reviewFilter = type;
-      const btnAll = document.getElementById('rev-filter-all');
-      const btnWrong = document.getElementById('rev-filter-wrong');
-      if (type === 'all') {
-        btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all';
-        btnWrong.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
-      } else {
-        btnWrong.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all';
-        btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
-      }
-      renderReviewList();
-    }
+      const bA = document.getElementById('rev-filter-all');
+      const bW = document.getElementById('rev-filter-wrong');
+      bA.className = type === 'all' ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
+      bW.className = type === 'wrong' ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all' : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
 
-    function renderReviewList() {
       const container = document.getElementById('res-review-list');
       container.innerHTML = '';
-      const items = state.questions.map((q, idx) => ({
-        q, idx, userAns: state.userAnswers[idx], isCorrect: state.userAnswers[idx] === q.answer
-      })).filter(item => state.reviewFilter === 'all' || !item.isCorrect);
+      const items = state.questions.map((q, idx) => ({ q, idx, userAns: state.userAnswers[idx], isCorrect: state.userAnswers[idx] === q.answer }))
+        .filter(it => type === 'all' || !it.isCorrect);
 
-      if (items.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm font-medium">표시할 오답 문항이 없습니다. 완벽합니다! 🎉</div>`;
+      if (!items.length) {
+        container.innerHTML = '<div class="text-center py-10 text-slate-400 text-sm font-medium">표시할 오답 문항이 없습니다. 완벽합니다!</div>';
         return;
       }
 
       items.forEach(({ q, idx, userAns, isCorrect }) => {
         const card = document.createElement('div');
         card.className = `rounded-2xl p-5 border ${isCorrect ? 'bg-white border-slate-200/80' : 'bg-rose-50/40 border-rose-200'}`;
-        const userText = userAns !== null ? `(${OPTION_LABELS[userAns]}) ${q.options[userAns]}` : '미선택';
-        const ansText = `(${OPTION_LABELS[q.answer]}) ${q.options[q.answer]}`;
+        const uText = userAns !== null ? `(${OPTION_LABELS[userAns]}) ${escapeHtml(q.options[userAns])}` : '미선택';
+        const cText = `(${OPTION_LABELS[q.answer]}) ${escapeHtml(q.options[q.answer])}`;
         card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isCorrect ? '정답' : '오답'}</span>
-              <span class="text-xs font-bold text-slate-500">#${idx + 1} · ${q.unit} (${q.section})</span>
+              <span class="text-xs font-bold text-slate-500">#${idx + 1} · ${escapeHtml(q.unit)} · ${escapeHtml(q.section)}</span>
             </div>
-            <span class="text-[11px] font-mono text-slate-400">${q.id}</span>
+            <span class="text-[11px] font-mono text-slate-400">${escapeHtml(q.id)}</span>
           </div>
-          <p class="text-sm sm:text-base font-bold text-navy leading-relaxed mb-3">${q.question}</p>
+          <p class="text-sm sm:text-base font-bold text-navy leading-relaxed mb-3">${escapeHtml(q.question)}</p>
           <div class="flex flex-wrap gap-2 text-xs sm:text-sm mb-3">
-            <span class="px-3 py-1 rounded-xl ${isCorrect ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'} font-semibold">내 답안: ${userText}</span>
-            ${!isCorrect ? `<span class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">정답: ${ansText}</span>` : ''}
+            <span class="px-3 py-1.5 rounded-xl ${isCorrect ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'} font-semibold">내 답안: ${uText}</span>
+            ${!isCorrect ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">정답: ${cText}</span>` : ''}
           </div>
           <div class="text-xs sm:text-sm text-slate-700 space-y-1.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-100">
-            <p><strong class="text-navy">해설:</strong> ${q.explanation}</p>
-            <p class="text-slate-500"><strong class="text-slate-600">번역:</strong> ${q.translation}</p>
-          </div>
-        `;
+            <p><strong class="text-navy">해설:</strong> ${escapeHtml(q.explanation)}</p>
+            <p class="text-slate-500"><strong class="text-slate-600">번역:</strong> ${escapeHtml(q.translation)}</p>
+          </div>`;
         container.appendChild(card);
       });
     }
 
     function retryWrongFromResults() {
-      if (state.lastWrongQuestions.length > 0) {
-        launchQuiz([...state.lastWrongQuestions], `${state.quizTitle} - 오답 다시 풀기`, false);
-      }
+      if (state.lastWrongQuestions.length > 0) launchQuiz([...state.lastWrongQuestions], `${state.quizTitle} - 오답 복습`, false);
     }
 
     // =========================================================================
-    // 7. 핵심 암기장 (STUDY NOTES & FLASHCARDS)
+    // 10. VIEW 4: 핵심 암기장 & FLASHCARDS
     // =========================================================================
-    function setNotesCategory(catId) {
-      state.notesCat = catId;
-      state.notesUnit = 'all';
-      renderNotesView();
-    }
-
-    function setNotesUnit(unitVal) {
-      state.notesUnit = unitVal;
-      renderNotesView();
-    }
+    function getItemMemKey(secId, itemIdx) { return `${secId}::${itemIdx}`; }
 
     function setMaskMode(mode) {
-      state.maskMode = mode;
+      state.notesMask = mode;
       ['none', 'ko', 'en'].forEach(m => {
-        const el = document.getElementById(`mask-${m}`);
-        if (m === mode) el.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all';
-        else el.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
+        const btn = document.getElementById(`mask-${m}`);
+        btn.className = m === mode
+          ? 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-xs transition-all'
+          : 'flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-navy transition-all';
       });
       renderNotesView();
     }
 
+    function setNotesUnit(val) {
+      state.notesUnit = val;
+      renderNotesView();
+    }
+
     function toggleUnmemorizedOnly() {
-      state.unmemOnly = !state.unmemOnly;
+      state.notesUnmemOnly = !state.notesUnmemOnly;
       const btn = document.getElementById('btn-unmem-only');
       const dot = document.getElementById('unmem-dot');
-      if (state.unmemOnly) {
+      if (state.notesUnmemOnly) {
         btn.className = 'px-3.5 py-2 rounded-xl border border-brand bg-brand-light text-xs font-bold text-brand transition-colors shrink-0 flex items-center justify-center gap-1.5';
         dot.className = 'w-2 h-2 rounded-full bg-brand';
       } else {
@@ -1617,149 +1919,146 @@
       renderNotesView();
     }
 
-    function toggleMemorizedItem(uid) {
-      if (db.memorizedIds.includes(uid)) {
-        db.memorizedIds = db.memorizedIds.filter(id => id !== uid);
-      } else {
-        db.memorizedIds.push(uid);
-      }
-      saveProgressToStorage();
+    function toggleNoteItemMemorized(key) {
+      const idx = db.memorizedIds.indexOf(key);
+      if (idx >= 0) db.memorizedIds.splice(idx, 1);
+      else db.memorizedIds.push(key);
+      saveDB();
       renderNotesView();
     }
 
     function getFilteredNoteSections() {
-      const query = (document.getElementById('notes-search')?.value || '').trim().toLowerCase();
+      const q = (document.getElementById('notes-search').value || '').trim().toLowerCase();
       return db.studyNotes.map(sec => {
-        if (state.notesCat !== 'all' && sec.category !== state.notesCat) return null;
+        if (state.notesCat !== '전체' && sec.category !== state.notesCat) return null;
         if (state.notesUnit !== 'all' && sec.unit !== state.notesUnit) return null;
 
-        const titleMatch = query && (sec.title.toLowerCase().includes(query) || sec.unit.toLowerCase().includes(query));
-        const items = sec.items.filter(it => {
-          if (state.unmemOnly && db.memorizedIds.includes(it.uid)) return false;
-          if (query && !titleMatch && !it.en.toLowerCase().includes(query) && !it.ko.toLowerCase().includes(query)) return false;
-          return true;
+        const secMatch = !q || sec.title.toLowerCase().includes(q) || sec.unit.toLowerCase().includes(q);
+        const filteredItems = sec.items.map((it, idx) => ({ ...it, idx, key: getItemMemKey(sec.id, idx) })).filter(it => {
+          const isMem = db.memorizedIds.includes(it.key);
+          if (state.notesUnmemOnly && isMem) return false;
+          if (!q) return true;
+          return secMatch || it.en.toLowerCase().includes(q) || it.ko.toLowerCase().includes(q);
         });
-
-        if (items.length === 0) return null;
-        return { ...sec, filteredItems: items };
+        if (!filteredItems.length) return null;
+        return { ...sec, filteredItems };
       }).filter(Boolean);
     }
 
     function renderNotesView() {
       // Overall progress
-      const allItems = db.studyNotes.flatMap(sec => sec.items);
-      const memCount = allItems.filter(it => db.memorizedIds.includes(it.uid)).length;
-      const memPct = allItems.length > 0 ? Math.round((memCount / allItems.length) * 100) : 0;
+      let totalItems = 0, memCount = 0;
+      db.studyNotes.forEach(sec => {
+        sec.items.forEach((_, idx) => {
+          totalItems++;
+          if (db.memorizedIds.includes(getItemMemKey(sec.id, idx))) memCount++;
+        });
+      });
+      const pct = totalItems > 0 ? Math.round((memCount / totalItems) * 100) : 0;
+      document.getElementById('notes-progress-text').textContent = `${memCount} / ${totalItems}개 (${pct}%)`;
+      document.getElementById('notes-progress-bar').style.width = `${pct}%`;
 
-      document.getElementById('notes-progress-text').textContent = `${memCount} / ${allItems.length}개 (${memPct}%)`;
-      document.getElementById('notes-progress-bar').style.width = `${memPct}%`;
-
-      // Category Pills (Dynamic from data)
-      const categories = ['all', ...new Set(db.studyNotes.map(s => s.category))];
-      if (!categories.includes(state.notesCat)) state.notesCat = 'all';
-
+      // Populate Category Pills
+      const cats = ['전체', ...new Set(db.studyNotes.map(s => s.category))];
+      if (!cats.includes(state.notesCat)) state.notesCat = '전체';
       const pillsEl = document.getElementById('notes-cat-pills');
       pillsEl.innerHTML = '';
-      categories.forEach(cat => {
-        const isAct = state.notesCat === cat;
+      cats.forEach(cat => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.onclick = () => setNotesCategory(cat);
-        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition-colors ${isAct ? 'bg-navy text-white border-navy' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}`;
-        btn.textContent = cat === 'all' ? '전체' : cat;
+        btn.textContent = cat;
+        btn.className = cat === state.notesCat
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-navy text-white shrink-0 transition-colors'
+          : 'px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 shrink-0 transition-colors';
+        btn.onclick = () => { state.notesCat = cat; state.notesUnit = 'all'; renderNotesView(); };
         pillsEl.appendChild(btn);
       });
 
-      // UNIT Dropdown (Dynamic from data, scoped by category if selected)
-      const unitSelect = document.getElementById('notes-unit-select');
-      const availableUnits = [...new Set(
-        db.studyNotes
-          .filter(s => state.notesCat === 'all' || s.category === state.notesCat)
-          .map(s => s.unit)
-      )];
-      if (state.notesUnit !== 'all' && !availableUnits.includes(state.notesUnit)) {
-        state.notesUnit = 'all';
-      }
-      unitSelect.innerHTML = `<option value="all">전체 UNIT (${availableUnits.length})</option>` +
-        availableUnits.map(u => `<option value="${escAttr(u)}" ${state.notesUnit === u ? 'selected' : ''}>${u}</option>`).join('');
+      // Populate UNIT Dropdown
+      const units = [...new Set(db.studyNotes.filter(s => state.notesCat === '전체' || s.category === state.notesCat).map(s => s.unit))];
+      const selEl = document.getElementById('notes-unit-select');
+      selEl.innerHTML = `<option value="all">전체 UNIT (${units.length})</option>` + units.map(u => `<option value="${escapeHtml(u)}" ${state.notesUnit === u ? 'selected' : ''}>${escapeHtml(u)}</option>`).join('');
 
-      // Render Filtered Sections
-      const filteredSections = getFilteredNoteSections();
+      // Render Sections
       const container = document.getElementById('notes-content-container');
       container.innerHTML = '';
+      const sections = getFilteredNoteSections();
 
-      if (filteredSections.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-slate-400 text-sm font-medium border border-slate-200/80">조건에 맞는 암기 항목이 없습니다.</div>`;
+      if (!sections.length) {
+        container.innerHTML = '<div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 text-slate-400 text-sm font-semibold">조건에 맞는 암기 항목이 없습니다.</div>';
         return;
       }
 
-      filteredSections.forEach(sec => {
-        const secTotal = sec.items.length;
-        const secMem = sec.items.filter(it => db.memorizedIds.includes(it.uid)).length;
-        const secPct = secTotal > 0 ? Math.round((secMem / secTotal) * 100) : 0;
-
+      sections.forEach(sec => {
+        const secMem = sec.items.filter((_, i) => db.memorizedIds.includes(getItemMemKey(sec.id, i))).length;
+        const secPct = Math.round((secMem / sec.items.length) * 100);
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80';
+        card.className = 'bg-white rounded-2xl shadow-xs border border-slate-200/80 overflow-hidden';
 
-        const rowsHtml = sec.filteredItems.map(it => {
-          const isMem = db.memorizedIds.includes(it.uid);
-          const enMask = state.maskMode === 'en' ? 'blur-mask' : '';
-          const koMask = state.maskMode === 'ko' ? 'blur-mask' : '';
-          return `
-            <div class="py-2.5 border-b border-slate-100 last:border-b-0 flex items-start sm:items-center gap-3 ${isMem ? 'opacity-60' : ''}">
-              <input type="checkbox" ${isMem ? 'checked' : ''} onchange="toggleMemorizedItem('${escAttr(it.uid)}')" class="mt-1 sm:mt-0 w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand cursor-pointer shrink-0" />
-              <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-                <div onclick="this.classList.toggle('blur-revealed')" class="sm:col-span-6 text-sm font-bold text-navy leading-snug ${enMask}">
-                  ${it.en}
-                </div>
-                <div onclick="this.classList.toggle('blur-revealed')" class="sm:col-span-6 text-xs sm:text-sm text-slate-600 leading-snug ${koMask}">
-                  ${it.ko}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-slate-100">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-md bg-brand-light text-brand text-[11px] font-extrabold">${sec.unit}</span>
-              <h4 class="text-sm sm:text-base font-extrabold text-navy">${sec.title}</h4>
-            </div>
-            <span class="text-xs font-bold text-slate-500 tabular-nums">암기 ${secMem}/${secTotal} (${secPct}%)</span>
+        const header = document.createElement('div');
+        header.className = 'px-5 py-3.5 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2';
+        header.innerHTML = `
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md bg-brand-light text-brand text-[11px] font-extrabold">${escapeHtml(sec.unit)}</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-navy">${escapeHtml(sec.title)}</h3>
           </div>
-          <div>${rowsHtml}</div>
-        `;
+          <span class="text-xs font-bold text-slate-500 tabular-nums">암기 ${secMem}/${sec.items.length} (${secPct}%)</span>`;
+        card.appendChild(header);
+
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-slate-100';
+
+        sec.filteredItems.forEach(it => {
+          const isMem = db.memorizedIds.includes(it.key);
+          const row = document.createElement('div');
+          row.className = `px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 transition-colors ${isMem ? 'bg-emerald-50/30' : 'hover:bg-slate-50/60'}`;
+
+          const left = document.createElement('div');
+          left.className = 'flex items-start gap-3 sm:w-1/2';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.checked = isMem;
+          chk.className = 'mt-1 w-4 h-4 rounded accent-brand cursor-pointer shrink-0';
+          chk.onchange = () => toggleNoteItemMemorized(it.key);
+
+          const enSpan = document.createElement('span');
+          enSpan.className = `text-sm font-bold text-navy leading-snug ${state.notesMask === 'en' ? 'blur-mask' : ''}`;
+          enSpan.textContent = it.en;
+          if (state.notesMask === 'en') enSpan.onclick = () => enSpan.classList.toggle('blur-revealed');
+
+          left.appendChild(chk);
+          left.appendChild(enSpan);
+
+          const koSpan = document.createElement('span');
+          koSpan.className = `text-xs sm:text-sm text-slate-600 pl-7 sm:pl-0 sm:w-1/2 leading-snug ${state.notesMask === 'ko' ? 'blur-mask' : ''}`;
+          koSpan.textContent = it.ko;
+          if (state.notesMask === 'ko') koSpan.onclick = () => koSpan.classList.toggle('blur-revealed');
+
+          row.appendChild(left);
+          row.appendChild(koSpan);
+          list.appendChild(row);
+        });
+
+        card.appendChild(list);
         container.appendChild(card);
       });
     }
 
-    // ==================== FLASHCARD MINI-TEST LOGIC ====================
+    // Flashcard Mini-Test
     function openFlashcardModal() {
       const sections = getFilteredNoteSections();
-      const flat = [];
-      sections.forEach(sec => {
-        sec.filteredItems.forEach(it => {
-          flat.push({ ...it, unit: sec.unit, title: sec.title });
-        });
-      });
+      const deck = [];
+      sections.forEach(sec => sec.filteredItems.forEach(it => deck.push({ unit: sec.unit, title: sec.title, en: it.en, ko: it.ko, key: it.key })));
+      if (!deck.length) return showToast('테스트할 암기 항목이 없습니다.');
 
-      if (flat.length === 0) {
-        showToast('테스트할 암기 항목이 없습니다. 필터를 확인해 주세요.');
-        return;
-      }
-
-      // Shuffle
-      for (let i = flat.length - 1; i > 0; i--) {
+      for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [flat[i], flat[j]] = [flat[j], flat[i]];
+        [deck[i], deck[j]] = [deck[j], deck[i]];
       }
-
-      state.fcItems = flat;
+      state.fcDeck = deck.slice(0, 20);
       state.fcIndex = 0;
       state.fcFlipped = false;
-      state.fcMemorizedInSession = 0;
-
+      state.fcKnownCount = 0;
       document.getElementById('fc-card-body').classList.remove('hidden');
       document.getElementById('fc-done-body').classList.add('hidden');
       document.getElementById('flashcard-modal').classList.remove('hidden');
@@ -1772,14 +2071,13 @@
     }
 
     function renderFlashcard() {
-      const total = state.fcItems.length;
-      const item = state.fcItems[state.fcIndex];
+      const item = state.fcDeck[state.fcIndex];
+      const total = state.fcDeck.length;
       document.getElementById('fc-counter').textContent = `${state.fcIndex + 1} / ${total}`;
       document.getElementById('fc-progress-bar').style.width = `${((state.fcIndex + 1) / total) * 100}%`;
       document.getElementById('fc-meta').textContent = `${item.unit} · ${item.title}`;
       document.getElementById('fc-en').textContent = item.en;
       document.getElementById('fc-ko').textContent = item.ko;
-
       state.fcFlipped = false;
       document.getElementById('fc-ko-wrap').classList.add('hidden');
       document.getElementById('fc-hint').classList.remove('hidden');
@@ -1791,30 +2089,26 @@
       document.getElementById('fc-hint').classList.toggle('hidden', state.fcFlipped);
     }
 
-    function flashcardAnswer(memorized) {
-      const item = state.fcItems[state.fcIndex];
-      if (memorized) {
-        if (!db.memorizedIds.includes(item.uid)) {
-          db.memorizedIds.push(item.uid);
-          saveProgressToStorage();
-        }
-        state.fcMemorizedInSession++;
+    function flashcardAnswer(known) {
+      const item = state.fcDeck[state.fcIndex];
+      if (known) {
+        state.fcKnownCount++;
+        if (!db.memorizedIds.includes(item.key)) { db.memorizedIds.push(item.key); saveDB(); }
       }
-
-      if (state.fcIndex < state.fcItems.length - 1) {
+      if (state.fcIndex + 1 < state.fcDeck.length) {
         state.fcIndex++;
         renderFlashcard();
       } else {
         document.getElementById('fc-card-body').classList.add('hidden');
         document.getElementById('fc-done-body').classList.remove('hidden');
-        document.getElementById('fc-done-summary').textContent = `총 ${state.fcItems.length}개 중 ${state.fcMemorizedInSession}개를 암기 완료로 체크했습니다.`;
+        document.getElementById('fc-done-summary').textContent = `총 ${state.fcDeck.length}개 중 ${state.fcKnownCount}개를 암기 완료로 체크했습니다.`;
       }
     }
 
     // =========================================================================
-    // 8. WRONG NOTES & BOOKMARKS VIEWS
+    // 11. VIEW 5 & 6: WRONG NOTES & BOOKMARKS
     // =========================================================================
-    function renderWrongNotesView() {
+    function renderWrongView() {
       const qs = db.wrongIds.map(id => db.questions.find(q => q.id === id)).filter(Boolean);
       document.getElementById('wrong-page-count').textContent = qs.length;
       document.getElementById('btn-wrong-session').disabled = qs.length === 0;
@@ -1822,272 +2116,101 @@
 
       const container = document.getElementById('wrong-list-container');
       container.innerHTML = '';
-
-      if (qs.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-12 text-center text-slate-400 text-sm font-medium border border-slate-200/80">저장된 오답 문항이 없습니다. 문제를 풀다 틀리면 이곳에 자동 기록됩니다.</div>`;
+      if (!qs.length) {
+        container.innerHTML = '<div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 text-slate-400 text-sm font-semibold">저장된 오답 문항이 없습니다.</div>';
         return;
       }
 
       qs.forEach(q => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 space-y-2.5';
+        card.className = 'bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 space-y-3';
         card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[11px] font-bold">${q.unit}</span>
-              <span class="text-xs text-slate-400 font-semibold">${q.section} ${q.number}</span>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[11px] font-bold">${escapeHtml(q.unit)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">${escapeHtml(q.section)}</span>
             </div>
-            <button onclick="removeWrongItem('${escAttr(q.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 text-xs font-bold transition-colors">
-              ✓ 마스터(삭제)
-            </button>
+            <button onclick="deleteWrongById('${escapeHtml(q.id)}')" class="text-xs font-bold text-slate-400 hover:text-rose-600">해제 ✕</button>
           </div>
-          <p class="text-sm sm:text-base font-bold text-navy leading-relaxed">${q.question}</p>
-          <div class="text-xs sm:text-sm text-emerald-700 font-bold">정답: (${OPTION_LABELS[q.answer]}) ${q.options[q.answer]}</div>
-          <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">${q.explanation}</p>
-        `;
+          <p class="text-sm sm:text-base font-bold text-navy leading-relaxed">${escapeHtml(q.question)}</p>
+          <div class="text-xs sm:text-sm bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-1">
+            <p class="font-bold text-emerald-700">정답: (${OPTION_LABELS[q.answer]}) ${escapeHtml(q.options[q.answer])}</p>
+            <p class="text-slate-700">${escapeHtml(q.explanation)}</p>
+            <p class="text-slate-500">${escapeHtml(q.translation)}</p>
+          </div>`;
         container.appendChild(card);
       });
     }
 
-    function removeWrongItem(id) {
+    function deleteWrongById(id) {
       db.wrongIds = db.wrongIds.filter(x => x !== id);
-      saveProgressToStorage();
-      renderAllBadgesAndActiveView();
-      showToast('오답 노트에서 삭제되었습니다.');
+      saveDB();
+      updateGlobalBadges();
+      renderWrongView();
+      showToast('오답 노트에서 해제되었습니다.');
     }
 
     function requestClearAllWrong() {
-      openConfirmModal('오답 노트 전체 비우기', '저장된 모든 오답 문항을 삭제할까요?', () => {
+      openConfirmModal('오답 노트 비우기', '저장된 모든 오답 문항을 오답 노트에서 삭제할까요?', () => {
         db.wrongIds = [];
-        saveProgressToStorage();
-        renderAllBadgesAndActiveView();
+        saveDB();
+        updateGlobalBadges();
+        renderWrongView();
         showToast('오답 노트를 모두 비웠습니다.');
       });
     }
 
-    function renderBookmarksView() {
+    function renderBookmarkView() {
       const qs = db.bookmarkIds.map(id => db.questions.find(q => q.id === id)).filter(Boolean);
       document.getElementById('bookmark-page-count').textContent = qs.length;
       document.getElementById('btn-bookmark-session').disabled = qs.length === 0;
 
       const container = document.getElementById('bookmark-list-container');
       container.innerHTML = '';
-
-      if (qs.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-12 text-center text-slate-400 text-sm font-medium border border-slate-200/80">북마크된 문항이 없습니다. 풀이 중 별표(★) 버튼을 눌러 저장해 보세요.</div>`;
+      if (!qs.length) {
+        container.innerHTML = '<div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 text-slate-400 text-sm font-semibold">북마크된 문항이 없습니다. 풀이 화면에서 ★ 버튼을 눌러 저장해 보세요.</div>';
         return;
       }
 
       qs.forEach(q => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 space-y-2.5';
+        card.className = 'bg-white rounded-2xl p-5 shadow-xs border border-slate-200/80 space-y-3';
         card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-600 text-[11px] font-bold">${q.unit}</span>
-              <span class="text-xs text-slate-400 font-semibold">${q.section} ${q.number}</span>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-600 text-[11px] font-bold">${escapeHtml(q.unit)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">${escapeHtml(q.section)}</span>
             </div>
-            <button onclick="removeBookmarkItem('${escAttr(q.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition-colors">
-              ★ 해제
-            </button>
+            <button onclick="deleteBookmarkById('${escapeHtml(q.id)}')" class="text-xs font-bold text-slate-400 hover:text-amber-600">해제 ✕</button>
           </div>
-          <p class="text-sm sm:text-base font-bold text-navy leading-relaxed">${q.question}</p>
-          <div class="text-xs sm:text-sm text-emerald-700 font-bold">정답: (${OPTION_LABELS[q.answer]}) ${q.options[q.answer]}</div>
-          <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">${q.explanation}</p>
-        `;
+          <p class="text-sm sm:text-base font-bold text-navy leading-relaxed">${escapeHtml(q.question)}</p>
+          <div class="text-xs sm:text-sm bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-1">
+            <p class="font-bold text-emerald-700">정답: (${OPTION_LABELS[q.answer]}) ${escapeHtml(q.options[q.answer])}</p>
+            <p class="text-slate-700">${escapeHtml(q.explanation)}</p>
+          </div>`;
         container.appendChild(card);
       });
     }
 
-    function removeBookmarkItem(id) {
+    function deleteBookmarkById(id) {
       db.bookmarkIds = db.bookmarkIds.filter(x => x !== id);
-      saveProgressToStorage();
-      renderAllBadgesAndActiveView();
+      saveDB();
+      updateGlobalBadges();
+      renderBookmarkView();
       showToast('북마크가 해제되었습니다.');
     }
 
     // =========================================================================
-    // 9. JSON IMPORT & PROGRESS BACKUP / RESTORE
+    // 12. UTILITIES, CONFIRM MODAL, TOAST & KEYBOARD SHORTCUTS
     // =========================================================================
-    function openImportModal() {
-      document.getElementById('json-paste-area').value = '';
-      document.getElementById('import-error-msg').classList.add('hidden');
-      document.getElementById('import-modal').classList.remove('hidden');
-    }
-    function closeImportModal() { document.getElementById('import-modal').classList.add('hidden'); }
-    function openBackupModal() { document.getElementById('backup-modal').classList.remove('hidden'); }
-    function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
-
-    function mergeImportedQuestions(parsed) {
-      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : (Array.isArray(parsed?.notes) ? parsed.notes : []));
-      if (list.length === 0) throw new Error('불러올 JSON 배열이 비어 있습니다.');
-
-      // Auto-detect study_notes.json vs questions.json
-      const first = list[0];
-      const isStudyNotes = first && Array.isArray(first.items) && typeof first.title === 'string';
-
-      if (isStudyNotes) {
-        const map = new Map();
-        db.importedNotes.forEach((s, i) => map.set(s.id, i));
-        list.forEach(raw => {
-          const norm = normalizeNoteSection(raw);
-          if (!norm) return;
-          if (map.has(norm.id)) db.importedNotes[map.get(norm.id)] = norm;
-          else {
-            map.set(norm.id, db.importedNotes.length);
-            db.importedNotes.push(norm);
-          }
-        });
-        saveProgressToStorage();
-        rebuildStudyNotes();
-        updateFetchBanners();
-        renderAllBadgesAndActiveView();
-        return { type: 'notes', count: db.studyNotes.reduce((s, sec) => s + sec.items.length, 0) };
-      }
-
-      // Otherwise treat as questions.json
-      const map = new Map();
-      db.importedQs.forEach((q, i) => map.set(q.id, i));
-      list.forEach(raw => {
-        const norm = normalizeQuestion(raw);
-        if (!norm) return;
-        if (map.has(norm.id)) db.importedQs[map.get(norm.id)] = norm;
-        else {
-          map.set(norm.id, db.importedQs.length);
-          db.importedQs.push(norm);
-        }
-      });
-
-      saveProgressToStorage();
-      rebuildQuestionBank();
-      updateFetchBanners();
-      renderAllBadgesAndActiveView();
-      return { type: 'questions', count: db.questions.length };
-    }
-
-    function handlePasteQuestionImport() {
-      const raw = document.getElementById('json-paste-area').value.trim();
-      const errEl = document.getElementById('import-error-msg');
-      errEl.classList.add('hidden');
-      if (!raw) {
-        errEl.textContent = 'JSON 텍스트를 입력해 주세요.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        const res = mergeImportedQuestions(parsed);
-        closeImportModal();
-        showToast(res.type === 'notes' ? `핵심 암기장 로드 완료! (총 ${res.count}개 항목)` : `문제 불러오기 완료! (총 ${res.count}문항)`);
-      } catch (err) {
-        errEl.textContent = `JSON 파싱 오류: ${err.message}`;
-        errEl.classList.remove('hidden');
-      }
-    }
-
-    async function handleQuestionFileSelect(event) {
-      const files = Array.from(event.target.files || []);
-      event.target.value = '';
-      await processQuestionFiles(files);
-    }
-
-    async function processQuestionFiles(files) {
-      const errEl = document.getElementById('import-error-msg');
-      errEl.classList.add('hidden');
-      let lastRes = null;
-      try {
-        for (const f of files) {
-          const text = await f.text();
-          lastRes = mergeImportedQuestions(JSON.parse(text));
-        }
-        closeImportModal();
-        if (lastRes?.type === 'notes') showToast(`핵심 암기장 로드 완료! (총 ${lastRes.count}개 항목)`);
-        else showToast(`파일 불러오기 완료! (총 ${db.questions.length}문항)`);
-      } catch (err) {
-        errEl.textContent = `파일 오류: ${err.message}`;
-        errEl.classList.remove('hidden');
-      }
-    }
-
-    function setupDropzone() {
-      const dz = document.getElementById('dropzone');
-      ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dropzone-active'); }));
-      ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dropzone-active'); }));
-      dz.addEventListener('drop', e => {
-        const files = Array.from(e.dataTransfer.files || []).filter(f => f.name.endsWith('.json') || f.type === 'application/json');
-        if (files.length === 0) { showToast('.json 파일만 업로드 가능합니다.'); return; }
-        processQuestionFiles(files);
-      });
-    }
-
-    function exportProgressBackup() {
-      const payload = {
-        type: 'ets-toeic-progress-backup',
-        exportedAt: new Date().toISOString(),
-        solved: db.solved,
-        wrongIds: db.wrongIds,
-        bookmarkIds: db.bookmarkIds,
-        memorizedIds: db.memorizedIds
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ETS_토익_학습기록_백업_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      closeBackupModal();
-      showToast('학습 기록 백업 파일이 다운로드되었습니다.');
-    }
-
-    async function importProgressBackup(event) {
-      const file = event.target.files?.[0];
-      event.target.value = '';
-      if (!file) return;
-      try {
-        const data = JSON.parse(await file.text());
-        if (data.solved && typeof data.solved === 'object') db.solved = data.solved;
-        if (Array.isArray(data.wrongIds)) db.wrongIds = data.wrongIds;
-        if (Array.isArray(data.bookmarkIds)) db.bookmarkIds = data.bookmarkIds;
-        if (Array.isArray(data.memorizedIds)) db.memorizedIds = data.memorizedIds;
-        saveProgressToStorage();
-        closeBackupModal();
-        renderAllBadgesAndActiveView();
-        showToast('학습 기록이 성공적으로 복원되었습니다!');
-      } catch (e) {
-        showToast('올바른 백업 JSON 파일이 아닙니다.');
-      }
-    }
-
-    function requestResetProgress() {
-      closeBackupModal();
-      openConfirmModal('학습 기록 초기화', '풀이 기록, 오답 노트, 북마크, 암기 체크를 모두 초기화할까요?', () => {
-        db.solved = {};
-        db.wrongIds = [];
-        db.bookmarkIds = [];
-        db.memorizedIds = [];
-        saveProgressToStorage();
-        renderAllBadgesAndActiveView();
-        showToast('학습 기록이 초기화되었습니다.');
-      });
-    }
-
-    // =========================================================================
-    // 10. MODALS, TOAST, HELPERS & KEYBOARD SHORTCUTS
-    // =========================================================================
-    function escAttr(str) {
-      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function openConfirmModal(title, msg, onOk) {
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-msg').textContent = msg;
-      document.getElementById('confirm-ok-btn').onclick = () => {
-        closeConfirmModal();
-        if (onOk) onOk();
-      };
+      document.getElementById('confirm-ok-btn').onclick = () => { closeConfirmModal(); if (onOk) onOk(); };
       document.getElementById('confirm-modal').classList.remove('hidden');
     }
     function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
@@ -2098,17 +2221,17 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
     function setupKeyboardShortcuts() {
       document.addEventListener('keydown', e => {
-        if (state.subView !== 'quiz') return;
-        const modalOpen =
-          !document.getElementById('import-modal').classList.contains('hidden') ||
-          !document.getElementById('backup-modal').classList.contains('hidden') ||
-          !document.getElementById('confirm-modal').classList.contains('hidden');
-        if (modalOpen) return;
+        if (state.tab !== 'quiz') return;
+        const anyModal = !document.getElementById('import-modal').classList.contains('hidden')
+          || !document.getElementById('backup-modal').classList.contains('hidden')
+          || !document.getElementById('confirm-modal').classList.contains('hidden')
+          || !document.getElementById('flashcard-modal').classList.contains('hidden');
+        if (anyModal) return;
 
         const key = e.key.toLowerCase();
         if (key === 'a' || key === '1') selectOption(0);
@@ -2128,10 +2251,12 @@
 
     // Boot
     window.addEventListener('DOMContentLoaded', () => {
-      loadProgressFromStorage();
+      loadDB();
       setupDropzone();
       setupKeyboardShortcuts();
-      autoFetchAllJson();
+      updateGlobalBadges();
+      renderBankView();
+      autoFetchExternalData();
     });
   </script>
 </body>
