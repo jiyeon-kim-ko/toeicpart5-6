@@ -131,7 +131,7 @@
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button onclick="openImportModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-bold transition-colors shadow-xs flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-          <span class="hidden sm:inline">JSON 문제 추가</span>
+          <span class="hidden sm:inline">JSON 추가</span>
           <span class="sm:hidden">추가</span>
         </button>
         <button onclick="openBackupModal()" title="백업 / 복원" class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
@@ -168,6 +168,15 @@
 
     <!-- ==================== VIEW 1: QUIZ BANK ==================== -->
     <section id="view-bank" class="fade-in space-y-6">
+      <!-- Local file:// or missing questions.json notice -->
+      <div id="bank-fetch-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-amber-200/80 font-extrabold text-[11px] shrink-0">안내</span>
+          <span><code class="font-mono font-bold">questions.json</code> 자동 로딩에 실패했습니다 (로컬 실행 등). 우측 상단 <strong>+ JSON 추가</strong>로 파일을 올리면 680문항 전체가 로드됩니다.</span>
+        </div>
+        <button onclick="openImportModal()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0 self-start sm:self-center transition-colors">JSON 업로드</button>
+      </div>
+
       <!-- KPI Row -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80">
@@ -417,33 +426,53 @@
 
     <!-- ==================== VIEW 4: 핵심 암기장 (STUDY NOTES & FLASHCARDS) ==================== -->
     <section id="view-notes" class="hidden fade-in space-y-5">
+      <!-- Missing study_notes.json notice -->
+      <div id="notes-fetch-banner" class="hidden bg-brand-light border border-brand/25 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-navy">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-brand text-white font-extrabold text-[11px] shrink-0">안내</span>
+          <span><code class="font-mono font-bold text-brand">study_notes.json</code>을 같은 폴더에 두거나 <strong>+ JSON 추가</strong>로 업로드하면 UNIT 01~18 전체 488개 암기 항목이 로드됩니다.</span>
+        </div>
+        <button onclick="openImportModal()" class="px-3 py-1.5 rounded-lg bg-brand hover:bg-indigo-700 text-white font-bold shrink-0 self-start sm:self-center transition-colors">JSON 업로드</button>
+      </div>
+
       <!-- Top Summary & Controls -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-lg bg-brand-light text-brand text-[11px] font-extrabold mb-1.5">ETS 핵심 암기장</span>
             <h2 class="text-lg sm:text-xl font-extrabold text-navy">Part 5 & 6 필수 문법·콜로케이션 암기장</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">가려진 영역을 터치하면 정답이 부드럽게 보입니다. 암기 완료를 체크하며 회독하세요.</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">가려진 영역을 클릭하면 정답이 공개됩니다. 플래시카드 모드로 빠르게 회독해 보세요.</p>
           </div>
-          <!-- Overall Memorization Progress -->
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 min-w-[210px]">
-            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-              <span class="text-slate-600">암기 달성률</span>
-              <span id="notes-progress-text" class="text-brand tabular-nums">0 / 0 (0%)</span>
+          <!-- Overall Memorization Progress + Flashcard CTA -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 min-w-[200px]">
+              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-600">암기 완료</span>
+                <span id="notes-progress-text" class="text-brand tabular-nums">0 / 0개 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="notes-progress-bar" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
             </div>
-            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-              <div id="notes-progress-bar" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
+            <button onclick="openFlashcardModal()" class="px-4 py-3 rounded-xl bg-brand hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-xs flex items-center justify-center gap-1.5 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              <span>플래시카드 테스트</span>
+            </button>
           </div>
         </div>
 
-        <!-- Search + Test Mode Toggle + Unmemorized Filter -->
-        <div class="flex flex-col lg:flex-row gap-3 pt-2 border-t border-slate-100">
+        <!-- Search + UNIT Dropdown + Test Mode Toggle + Unmemorized Filter -->
+        <div class="flex flex-col lg:flex-row gap-2.5 pt-2 border-t border-slate-100">
           <!-- Search -->
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input id="notes-search" type="text" oninput="renderNotesView()" placeholder="영어 표현 또는 한국어 뜻 검색 (예: comply, ~에도 불구하고, 불가산)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+            <input id="notes-search" type="text" oninput="renderNotesView()" placeholder="영어 표현, 한글 뜻, 섹션 제목 검색..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
           </div>
+
+          <!-- UNIT Dropdown -->
+          <select id="notes-unit-select" onchange="setNotesUnit(this.value)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand shrink-0">
+            <option value="all">전체 UNIT</option>
+          </select>
 
           <!-- Mask Mode Toggle -->
           <div class="bg-slate-100 p-1 rounded-xl inline-flex items-center border border-slate-200/60 shrink-0">
@@ -464,22 +493,22 @@
       </div>
 
       <!-- Study Notes Cards Container -->
-      <div id="notes-content-container" class="space-y-5"></div>
+      <div id="notes-content-container" class="space-y-4"></div>
     </section>
 
     <!-- ==================== VIEW 5: 오답 노트 (WRONG NOTES) ==================== -->
     <section id="view-wrong" class="hidden fade-in space-y-5">
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-extrabold mb-1.5">WRONG NOTES</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-navy">오답 노트 (<span id="wrong-page-count">0</span>문항)</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">틀린 문항만 모아서 집중 풀이하고, 완벽히 이해한 문항은 해제하세요.</p>
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-extrabold mb-1.5">WRONG NOTE</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-navy">오답 노트 (<span id="wrong-page-count" class="text-rose-500">0</span>문항)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">틀렸던 문항이 자동 저장됩니다. 다시 풀어 마스터한 문항은 개별 삭제할 수 있습니다.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <button id="btn-wrong-session" onclick="startWrongNoteQuiz()" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs">
-            오답 집중 풀이 시작
+            오답 집중 풀이 →
           </button>
-          <button id="btn-clear-all-wrong" onclick="requestClearAllWrong()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 text-xs sm:text-sm font-bold transition-colors">
+          <button id="btn-clear-all-wrong" onclick="requestClearAllWrong()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-40 text-slate-600 text-xs sm:text-sm font-bold transition-colors">
             전체 비우기
           </button>
         </div>
@@ -491,12 +520,12 @@
     <section id="view-bookmark" class="hidden fade-in space-y-5">
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-600 text-[11px] font-extrabold mb-1.5">BOOKMARKS</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-navy">북마크 문항 (<span id="bookmark-page-count">0</span>문항)</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">별표(★) 표시해 둔 중요 문항만 골라 빠르게 복습합니다.</p>
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-600 text-[11px] font-extrabold mb-1.5">BOOKMARK</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-navy">북마크 문항 (<span id="bookmark-page-count" class="text-amber-500">0</span>문항)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">풀이 중 별표(★) 표시해 둔 핵심 문항을 모아 빠르게 복습하세요.</p>
         </div>
-        <button id="btn-bookmark-session" onclick="startBookmarkQuiz()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs self-start sm:self-center">
-          북마크 집중 풀이 시작
+        <button id="btn-bookmark-session" onclick="startBookmarkQuiz()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs shrink-0">
+          북마크 집중 풀이 →
         </button>
       </div>
       <div id="bookmark-list-container" class="space-y-3"></div>
@@ -504,13 +533,66 @@
 
   </main>
 
+  <!-- ==================== FLASHCARD MINI-TEST MODAL ==================== -->
+  <div id="flashcard-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-brand-light text-brand text-xs font-extrabold">플래시카드 테스트</span>
+          <span id="fc-counter" class="text-xs font-bold text-slate-500 tabular-nums">1 / 10</span>
+        </div>
+        <button onclick="closeFlashcardModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-5">
+        <div id="fc-progress-bar" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Active Card Area -->
+      <div id="fc-card-body">
+        <div onclick="flipFlashcard()" class="min-h-[220px] rounded-2xl border-2 border-slate-200 hover:border-brand/50 bg-slate-50/70 p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all select-none">
+          <span id="fc-meta" class="text-[11px] font-bold text-slate-400 mb-3"></span>
+          <div id="fc-en" class="text-xl sm:text-2xl font-extrabold text-navy leading-snug break-words"></div>
+          <div id="fc-ko-wrap" class="hidden mt-5 pt-4 border-t border-slate-200 w-full fade-in">
+            <div id="fc-ko" class="text-base sm:text-lg font-bold text-brand leading-snug"></div>
+          </div>
+          <p id="fc-hint" class="mt-5 text-xs font-semibold text-slate-400">카드를 클릭하여 뜻 확인하기</p>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button onclick="flashcardAnswer(false)" class="py-3 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-300 hover:text-rose-600 text-slate-700 font-extrabold text-sm transition-colors">
+            다시 볼래요
+          </button>
+          <button onclick="flashcardAnswer(true)" class="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm transition-colors shadow-xs">
+            ✓ 외웠어요 (체크)
+          </button>
+        </div>
+      </div>
+
+      <!-- Done State -->
+      <div id="fc-done-body" class="hidden py-8 text-center space-y-4 fade-in">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center text-2xl font-extrabold">✓</div>
+        <div>
+          <h4 class="text-lg font-extrabold text-navy">플래시카드 회독 완료!</h4>
+          <p id="fc-done-summary" class="text-sm text-slate-500 mt-1"></p>
+        </div>
+        <div class="flex justify-center gap-2 pt-2">
+          <button onclick="closeFlashcardModal()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold">암기장으로 돌아가기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== JSON IMPORT MODAL ==================== -->
   <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 class="text-lg font-extrabold text-navy">JSON 문제 팩 추가</h3>
-          <p class="text-xs text-slate-500 mt-0.5">추가 .json 파일을 업로드하거나 JSON 텍스트를 붙여넣으세요. (ID 기준 자동 중복 제거)</p>
+          <h3 class="text-lg font-extrabold text-navy">JSON 데이터 추가 (문제 / 암기장 자동 판별)</h3>
+          <p class="text-xs text-slate-500 mt-0.5"><code class="font-mono">questions.json</code> 또는 <code class="font-mono">study_notes.json</code> 파일을 올리거나 붙여넣으세요.</p>
         </div>
         <button onclick="closeImportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -521,7 +603,7 @@
         <input id="json-file-input" type="file" accept=".json,application/json" multiple class="hidden" onchange="handleQuestionFileSelect(event)" />
         <svg class="w-9 h-9 mx-auto text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
         <p class="text-sm font-bold text-navy">여기에 .json 파일을 드래그하거나 클릭하여 선택</p>
-        <p class="text-xs text-slate-400 mt-1">questions.json 또는 단원별 JSON 파일 지원</p>
+        <p class="text-xs text-slate-400 mt-1">문제은행 JSON / 핵심 암기장 JSON 자동 인식 (여러 파일 동시 업로드 가능)</p>
       </div>
 
       <div class="my-4 flex items-center gap-3">
@@ -530,7 +612,7 @@
         <div class="flex-1 h-px bg-slate-200"></div>
       </div>
 
-      <textarea id="json-paste-area" rows="5" placeholder='[{"id":"p5g-u02-f05", "part":"Part 5 문법", ...}]' class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"></textarea>
+      <textarea id="json-paste-area" rows="5" placeholder='문제 JSON 또는 암기장 JSON 배열을 붙여넣으세요...' class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"></textarea>
       <div id="import-error-msg" class="hidden mt-2 text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200"></div>
 
       <div class="mt-5 flex items-center justify-end gap-2">
@@ -599,361 +681,92 @@
 
   <script>
     // =========================================================================
-    // 1. BUILT-IN DEFAULT QUESTIONS: UNIT 01 문장 구조 (28 QUESTIONS)
+    // 1. DEFAULT SEED QUESTIONS: UNIT 01 문장 구조 (28문항 기본 탑재)
     // =========================================================================
     const DEFAULT_QUESTIONS = [
-      {"id":"p5g-u01-f01","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"기출공식","number":"01","question":"------- of how to use the kit will be available for first-time users on our Web site.","options":["Demonstrates","Demonstrating","Demonstrated","Demonstrations"],"answer":3,"explanation":"문장 맨 앞에 빈칸이 있고 그 뒤에 전치사구가 있다면, 빈칸은 문장의 주어로 쓰인 명사 자리이다. 따라서 명사 (D) Demonstrations가 정답이다.","translation":"도구 세트 이용 방법에 대한 시연이 처음 사용하는 이용자들을 위해 웹사이트에서 제공될 것입니다."},
-      {"id":"p5g-u01-f02","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"기출공식","number":"02","question":"With the Rentnor Arts Center's virtual library, viewers can ------- dozens of recent performances at home.","options":["experience","experiences","experiencing","experienced"],"answer":0,"explanation":"빈칸은 문장의 동사 자리이며, 조동사 can 뒤에는 동사원형이 와야 하므로 (A) experience가 정답이다.","translation":"렌트너 아트 센터의 가상 도서관으로 관람객들은 집에서 다수의 최신 공연을 경험할 수 있다."},
-      {"id":"p5g-u01-f03","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"기출공식","number":"03","question":"The manufacturing plant in Asan will be ------- next month as soon as construction is complete.","options":["operational","operation","operates","operate"],"answer":0,"explanation":"be동사 뒤 주격 보어 자리로, 문맥상 '공장이 가동되는' 상태를 나타내므로 형용사 (A) operational이 정답이다.","translation":"아산에 있는 제조 공장은 공사가 끝나는 대로 다음 달에 가동될 것이다."},
-      {"id":"p5g-u01-f04","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"기출공식","number":"04","question":"------- you place an order, enter the eight-digit number at the bottom of the coupon.","options":["For","In case of","At times","When"],"answer":3,"explanation":"빈칸 뒤에 완전한 두 개의 절이 나오므로 빈칸에는 수식어절을 이끄는 접속사 (D) When이 정답이다. (A) For와 (B) In case of는 전치사로 뒤에 구를 취하므로 오답이다.","translation":"주문하실 때 쿠폰 아래에 있는 여덟 자리 숫자를 입력하세요."},
-      {"id":"p5g-u01-p1-01","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-1","question":"The ------- of the Municipal Park Restoration Project was announced yesterday by the local hospitality association.","options":["completed","completes","completion","complete"],"answer":2,"explanation":"빈칸은 문장의 주어 자리이며, 빈칸 앞에 관사 The가 있고, 뒤에 전치사 of가 있으므로 명사가 필요하다. 따라서 '완료'라는 의미의 명사 (C) completion이 정답이다.","translation":"시 공원 복구 프로젝트의 완료가 지역 숙박업 협회에 의해 어제 발표되었다."},
-      {"id":"p5g-u01-p1-02","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-2","question":"The study showed that having too many choices can ------- shoppers, which may stop them from making a purchase.","options":["exhaust","exhausting","exhaustive","exhaustion"],"answer":0,"explanation":"조동사 can 뒤에는 동사원형이 와야 하므로 '지치게 하다'의 의미인 동사 (A) exhaust가 정답이다.","translation":"연구는 선택권이 너무 많으면 쇼핑객들이 지칠 수 있고, 이로 인해 구매 행위를 멈출 수 있다는 것을 보여 주었다."},
-      {"id":"p5g-u01-p1-03","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-3","question":"Please ------- your driver's license to the receptionist to receive a parking pass.","options":["present","presents","presented","presentation"],"answer":0,"explanation":"빈칸은 부사 Please 다음에 위치해 명령문을 만들고 your driver's license를 목적어로 취하는 동사 자리로, 동사원형이 와야 한다. 따라서 (A) present가 정답이다.","translation":"주차권을 받으려면 접수 담당자에게 운전면허증을 제시해 주세요."},
-      {"id":"p5g-u01-p1-04","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-4","question":"Since the city implemented ------- on disposable plastic bags, more people have started to carry reusable shopping bags.","options":["regulate","regulates","regulatory","regulations"],"answer":3,"explanation":"동사 implemented의 목적어 자리이므로, 명사인 (D) regulations(규제, 규정)가 정답이다.","translation":"시(市)가 일회용 비닐 봉투에 대한 규제를 시행한 이후로 더 많은 사람들이 재사용할 수 있는 쇼핑백을 들고 다니기 시작했다."},
-      {"id":"p5g-u01-p1-05","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-5","question":"When Ms. Wilkes finally retires, the department ------- a reception in recognition of her lengthy service.","options":["to hold","will hold","holding","having held"],"answer":1,"explanation":"빈칸은 주절의 주어 the department의 동사 자리로, a reception을 목적어로 취한다. 따라서 문장의 동사 역할을 할 수 있는 (B) will hold가 정답이다.","translation":"마침내 윌크스 씨가 은퇴하면, 부서는 그녀의 오랜 공로를 인정하는 축하 연회를 열 것이다."},
-      {"id":"p5g-u01-p1-06","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-6","question":"The new online forms simplify the procedure for requesting ------- to use company funds.","options":["authorizes","authorization","authorized","authorize"],"answer":1,"explanation":"빈칸은 전치사 for의 목적어인 동명사 requesting의 목적어 역할을 하는 자리이다. 따라서 명사인 (B) authorization(승인, 허가)이 정답이다.","translation":"새로운 온라인 양식은 회사 자금을 사용하기 위한 승인을 요청하는 절차를 간소화한다."},
-      {"id":"p5g-u01-p1-07","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-7","question":"Upon -------, please make the payment to our courier.","options":["deliver","delivery","delivers","delivered"],"answer":1,"explanation":"빈칸은 전치사 Upon의 목적어 역할을 하는 명사 자리이므로, (B) delivery(배송)가 정답이다. 'upon+명사/동명사'는 '~할 때' 또는 '~하자마자'의 의미로 쓰인다.","translation":"배송 시 저희 택배 기사에게 결제 부탁드립니다."},
-      {"id":"p5g-u01-p1-08","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P1-8","question":"This special annual gathering ------- our students with an opportunity to explore various jobs available in the culinary industry.","options":["provides","providing","to provide","having provided"],"answer":0,"explanation":"빈칸은 주어 This special annual gathering의 동사 자리로, our students를 목적어로 취한다. 따라서 문장의 동사 역할을 할 수 있는 (A) provides(제공하다)가 정답이다.","translation":"이 특별한 연례 모임은 우리 학생들에게 요식업계에서 찾을 수 있는 다양한 직업을 탐색할 수 있는 기회를 제공합니다."},
-      {"id":"p5g-u01-p2-01","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-1","question":"Participation in the Louisville Business Workshops is ------- to all business owners.","options":["open","opener","opens","openly"],"answer":0,"explanation":"빈칸은 be동사의 보어 자리이며, 문맥상 '참석은 ~에게(to) 개방되어 있다'라는 의미가 되어야 자연스러우므로 형용사 (A) open이 정답이다.","translation":"루이스빌 비즈니스 워크숍의 참석은 모든 사업주들에게 개방되어 있다."},
-      {"id":"p5g-u01-p2-02","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-2","question":"The inspiring personal stories in the keynote speaker's speech made it -------.","options":["memories","memorable","memorably","memorized"],"answer":1,"explanation":"빈칸은 'made+목적어(it)+목적격 보어'의 5형식 구문에서 목적어 it을 보충 설명하는 목적격 보어 자리이다. 따라서 형용사 (B) memorable(기억할 만한)이 정답이다.","translation":"기조 연설자의 연설에서 영감을 주는 그의 개인적 이야기는 연설을 기억에 남게 만들었다."},
-      {"id":"p5g-u01-p2-03","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-3","question":"Though it was passed yesterday, the new law will not become ------- until next year.","options":["effect","effects","effective","effectively"],"answer":2,"explanation":"2형식 동사 become 뒤에 오며, 주절의 주어 the new law를 보충 설명하는 주격 보어 자리이다. 따라서 형용사 (C) effective(시행되는)가 정답이다.","translation":"어제 통과되기는 했지만, 새 법은 내년까지 시행되지 않을 것이다."},
-      {"id":"p5g-u01-p2-04","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-4","question":"The afternoon flight from Tokyo has been canceled ------- a mechanical problem.","options":["as much as","due to","because","in case"],"answer":1,"explanation":"빈칸 뒤에 명사구 a mechanical problem이 이어지므로 이유를 나타내는 전치사 (B) due to(~ 때문에)가 정답이다. because는 접속사이므로 뒤에 절이 나와야 한다.","translation":"도쿄발 오후 항공편은 기계적 결함 때문에 결항되었다."},
-      {"id":"p5g-u01-p2-05","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-5","question":"The architect made sure the project plan would be ------- to the town's residents.","options":["acceptable","to accept","acceptably","accepting"],"answer":0,"explanation":"빈칸은 that절의 주어인 the project plan에 대해 설명하는 주격 보어 자리이다. 따라서 '받아들여지는'을 의미하는 형용사 (A) acceptable이 정답이다.","translation":"건축가는 프로젝트 계획이 지역 주민들에게 받아들여질 만하도록 노력했다."},
-      {"id":"p5g-u01-p2-06","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-6","question":"Guffey Motors believes that drivers will find its new compact car ------- for city driving.","options":["idealizes","idealize","ideally","ideal"],"answer":3,"explanation":"빈칸은 'find+목적어(its new compact car)+목적격 보어'의 5형식 구문에서 목적어를 보충 설명하는 목적격 보어 자리이므로 형용사 (D) ideal이 정답이다.","translation":"거피 모터스는 운전자들이 자사의 신형 소형차를 도시 주행에 이상적으로 느낄 것이라고 믿는다."},
-      {"id":"p5g-u01-p2-07","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-7","question":"The clients from Seaton Beverages seemed slightly ------- with the marketing strategy we proposed.","options":["disappoint","disappoints","disappointed","disappointment"],"answer":2,"explanation":"빈칸은 2형식 동사 seemed의 주격 보어 자리이며, 앞에 부사 slightly가 있으므로 부사의 수식을 받을 수 있는 형용사(과거분사) (C) disappointed(실망한)가 정답이다.","translation":"시튼 음료의 고객들은 우리가 제안한 마케팅 전략에 조금 실망한 것 같았다."},
-      {"id":"p5g-u01-p2-08","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS PRACTICE","number":"P2-8","question":"------- the new computers are arriving next week, no plans have been made to dispose of the old ones.","options":["Despite","Nevertheless","Although","Whereby"],"answer":2,"explanation":"빈칸 뒤에 '주어(the new computers)+동사(are arriving)'가 이어지므로 양보의 부사절 접속사 (C) Although가 정답이다. Despite는 전치사, Nevertheless는 접속부사이다.","translation":"다음 주에 새 컴퓨터가 오는데도 기존 컴퓨터를 폐기할 계획을 세우지 않았다."},
-      {"id":"p5g-u01-t-01","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 1","question":"The new ------- of cosmetics will be distributed to stores sometime next month.","options":["line","liner","lined","lining"],"answer":0,"explanation":"빈칸 앞에 정관사와 형용사가 있으므로 명사 자리이며, 문맥상 '신제품 라인'을 뜻하는 명사 (A) line이 정답이다.","translation":"새로운 화장품 라인은 다음 달 중에 매장에 유통될 예정이다."},
-      {"id":"p5g-u01-t-02","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 2","question":"Due to its variety of uses, demand for corn is expected to remain ------- for the foreseeable future.","options":["heighten","height","high","highly"],"answer":2,"explanation":"2형식 동사 remain 뒤에 오는 주격 보어 자리로, 주어인 demand for corn의 상태를 설명하는 형용사 (C) high(높은)가 정답이다.","translation":"다양한 용도 때문에 옥수수 수요는 가까운 장래에 여전히 높을 것으로 예상된다."},
-      {"id":"p5g-u01-t-03","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 3","question":"The Bridgewater School of Design ------- certificates to students upon successful completion of the program.","options":["is awarding","to award","having awarded","being awarded"],"answer":0,"explanation":"The Bridgewater School of Design이 주어이고 빈칸이 동사 자리이다. 준동사인 to부정사와 분사는 문장의 동사가 될 수 없으므로 (A) is awarding이 정답이다.","translation":"브릿지워터 디자인 학교는 프로그램을 성공적으로 수료하는 즉시 학생들에게 수료증을 수여할 것이다."},
-      {"id":"p5g-u01-t-04","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 4","question":"The goal of our publication is to provide ------- to students who want to study overseas.","options":["to assist","assisting","assistance","assist"],"answer":2,"explanation":"빈칸은 to부정사(to provide)의 목적어 자리이므로 '도움'이라는 의미의 명사 (C) assistance가 정답이다.","translation":"우리 출판물의 목적은 유학을 가려는 학생들에게 도움을 제공하는 것이다."},
-      {"id":"p5g-u01-t-05","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 5","question":"Many rail travelers ------- Westerch Station's layout confusing.","options":["agree","take","look","find"],"answer":3,"explanation":"빈칸 뒤 목적어와 목적격 보어인 형용사 confusing이 있으므로 '~을 ...하게 생각하다, 느끼다'의 의미를 지닌 5형식 동사 (D) find가 정답이다.","translation":"많은 철도 이용객들은 웨스터치 역의 배치가 헷갈린다고 느낀다."},
-      {"id":"p5g-u01-t-06","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 6","question":"After analyzing the provided samples, the laboratory ------- a report on the condition of your soil.","options":["having produced","producing","to produce","will produce"],"answer":3,"explanation":"빈칸은 주어 the laboratory의 동사 자리로, a report를 목적어로 취한다. 문장의 동사 역할을 할 수 있는 (D) will produce가 정답이다.","translation":"제공된 샘플을 분석한 후, 실험실에서 토양 상태에 대한 보고서를 작성할 것입니다."},
-      {"id":"p5g-u01-t-07","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 7","question":"------- the nursery started growing rare seedlings, its profit has increased significantly.","options":["Since","With","Despite","Due to"],"answer":0,"explanation":"빈칸은 완전한 절(the nursery started growing rare seedlings)을 이끄는 부사절 접속사 자리이다. 보기 중 유일한 접속사인 (A) Since(~ 이래로)가 정답이다.","translation":"묘목장이 희귀 묘목을 재배하기 시작한 이래로 수익이 크게 증가했다."},
-      {"id":"p5g-u01-t-08","part":"Part 5 문법","unit":"UNIT 01 문장 구조","section":"ETS TEST","number":"TEST 8","question":"Use an airtight container to keep the finished cake ------- until it is served.","options":["freshness","freshen","fresh","freshly"],"answer":2,"explanation":"빈칸은 'keep+목적어(the finished cake)+목적격 보어'의 5형식 구문에서 목적어를 보충 설명하는 자리이므로 형용사 (C) fresh(신선한)가 정답이다.","translation":"서빙될 때까지 완성된 케이크를 신선하게 유지하기 위해서는 밀폐 용기를 사용하세요."}
+      { id: 'p5g-u01-f01', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: '기출공식', number: '01', question: '------- of how to use the kit will be available for first-time users on our Web site.', options: ['Demonstrates', 'Demonstrating', 'Demonstrated', 'Demonstrations'], answer: 3, explanation: '문장 맨 앞에 빈칸이 있고 그 뒤에 전치사구가 있다면, 빈칸은 문장의 주어로 쓰인 명사 자리이다. 따라서 명사 (D) Demonstrations가 정답이다.', translation: '도구 세트 이용 방법에 대한 시연이 처음 사용하는 이용자들을 위해 웹사이트에서 제공될 것입니다.' },
+      { id: 'p5g-u01-f02', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: '기출공식', number: '02', question: "With the Rentnor Arts Center's virtual library, viewers can ------- dozens of recent performances at home.", options: ['experience', 'experiences', 'experiencing', 'experienced'], answer: 0, explanation: '빈칸은 문장의 동사 자리이며, 조동사 can 뒤에는 동사원형이 와야 하므로 (A) experience가 정답이다.', translation: '렌트너 아트 센터의 가상 도서관으로 관람객들은 집에서 다수의 최신 공연을 경험할 수 있다.' },
+      { id: 'p5g-u01-f03', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: '기출공식', number: '03', question: 'The manufacturing plant in Asan will be ------- next month as soon as construction is complete.', options: ['operational', 'operation', 'operates', 'operate'], answer: 0, explanation: "be동사 뒤 주격 보어 자리로, 문맥상 '공장이 가동되는' 상태를 나타내므로 형용사 (A) operational이 정답이다.", translation: '아산에 있는 제조 공장은 공사가 끝나는 대로 다음 달에 가동될 것이다.' },
+      { id: 'p5g-u01-f04', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: '기출공식', number: '04', question: '------- you place an order, enter the eight-digit number at the bottom of the coupon.', options: ['For', 'In case of', 'At times', 'When'], answer: 3, explanation: '빈칸 뒤에 완전한 두 개의 절이 나오므로 빈칸에는 수식어절을 이끄는 접속사 (D) When이 정답이다. (A) For와 (B) In case of는 전치사로 뒤에 구를 취하므로 오답이다.', translation: '주문하실 때 쿠폰 아래에 있는 여덟 자리 숫자를 입력하세요.' },
+      { id: 'p5g-u01-p1-01', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-1', question: 'The ------- of the Municipal Park Restoration Project was announced yesterday by the local hospitality association.', options: ['completed', 'completes', 'completion', 'complete'], answer: 2, explanation: "빈칸은 문장의 주어 자리이며, 빈칸 앞에 관사 The가 있고, 뒤에 전치사 of가 있으므로 명사가 필요하다. 따라서 '완료'라는 의미의 명사 (C) completion이 정답이다.", translation: '시 공원 복구 프로젝트의 완료가 지역 숙박업 협회에 의해 어제 발표되었다.' },
+      { id: 'p5g-u01-p1-02', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-2', question: 'The study showed that having too many choices can ------- shoppers, which may stop them from making a purchase.', options: ['exhaust', 'exhausting', 'exhaustive', 'exhaustion'], answer: 0, explanation: "조동사 can 뒤에는 동사원형이 와야 하므로 '지치게 하다'의 의미인 동사 (A) exhaust가 정답이다.", translation: '연구는 선택권이 너무 많으면 쇼핑객들이 지칠 수 있고, 이로 인해 구매 행위를 멈출 수 있다는 것을 보여 주었다.' },
+      { id: 'p5g-u01-p1-03', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-3', question: "Please ------- your driver's license to the receptionist to receive a parking pass.", options: ['present', 'presents', 'presented', 'presentation'], answer: 0, explanation: "빈칸은 부사 Please 다음에 위치해 명령문을 만들고 your driver's license를 목적어로 취하는 동사 자리로, 동사원형이 와야 한다. 따라서 (A) present가 정답이다.", translation: '주차권을 받으려면 접수 담당자에게 운전면허증을 제시해 주세요.' },
+      { id: 'p5g-u01-p1-04', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-4', question: 'Since the city implemented ------- on disposable plastic bags, more people have started to carry reusable shopping bags.', options: ['regulate', 'regulates', 'regulatory', 'regulations'], answer: 3, explanation: '동사 implemented의 목적어 자리이므로, 명사인 (D) regulations(규제, 규정)가 정답이다.', translation: '시(市)가 일회용 비닐 봉투에 대한 규제를 시행한 이후로 더 많은 사람들이 재사용할 수 있는 쇼핑백을 들고 다니기 시작했다.' },
+      { id: 'p5g-u01-p1-05', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-5', question: 'When Ms. Wilkes finally retires, the department ------- a reception in recognition of her lengthy service.', options: ['to hold', 'will hold', 'holding', 'having held'], answer: 1, explanation: '빈칸은 주절의 주어 the department의 동사 자리로, a reception을 목적어로 취한다. 따라서 문장의 동사 역할을 할 수 있는 (B) will hold가 정답이다.', translation: '마침내 윌크스 씨가 은퇴하면, 부서는 그녀의 오랜 공로를 인정하는 축하 연회를 열 것이다.' },
+      { id: 'p5g-u01-p1-06', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-6', question: 'The new online forms simplify the procedure for requesting ------- to use company funds.', options: ['authorizes', 'authorization', 'authorized', 'authorize'], answer: 1, explanation: '빈칸은 전치사 for의 목적어인 동명사 requesting의 목적어 역할을 하는 자리이다. 따라서 명사인 (B) authorization(승인, 허가)이 정답이다.', translation: '새로운 온라인 양식은 회사 자금을 사용하기 위한 승인을 요청하는 절차를 간소화한다.' },
+      { id: 'p5g-u01-p1-07', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-7', question: 'Upon -------, please make the payment to our courier.', options: ['deliver', 'delivery', 'delivers', 'delivered'], answer: 1, explanation: "빈칸은 전치사 Upon의 목적어 역할을 하는 명사 자리이므로, (B) delivery(배송)가 정답이다. 'upon+명사/동명사'는 '~할 때' 또는 '~하자마자'의 의미로 쓰인다.", translation: '배송 시 저희 택배 기사에게 결제 부탁드립니다.' },
+      { id: 'p5g-u01-p1-08', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P1-8', question: 'This special annual gathering ------- our students with an opportunity to explore various jobs available in the culinary industry.', options: ['provides', 'providing', 'to provide', 'having provided'], answer: 0, explanation: '빈칸은 주어 This special annual gathering의 동사 자리로, our students를 목적어로 취한다. 따라서 문장의 동사 역할을 할 수 있는 (A) provides(제공하다)가 정답이다.', translation: '이 특별한 연례 모임은 우리 학생들에게 요식업계에서 찾을 수 있는 다양한 직업을 탐색할 수 있는 기회를 제공합니다.' },
+      { id: 'p5g-u01-p2-01', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-1', question: 'Participation in the Louisville Business Workshops is ------- to all business owners.', options: ['open', 'opener', 'opens', 'openly'], answer: 0, explanation: "빈칸은 be동사의 보어 자리이며, 문맥상 '참석은 ~에게(to) 개방되어 있다'라는 의미가 되어야 자연스러우므로 형용사 (A) open이 정답이다.", translation: '루이스빌 비즈니스 워크숍의 참석은 모든 사업주들에게 개방되어 있다.' },
+      { id: 'p5g-u01-p2-02', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-2', question: "The inspiring personal stories in the keynote speaker's speech made it -------.", options: ['memories', 'memorable', 'memorably', 'memorized'], answer: 1, explanation: "빈칸은 'made+목적어(it)+목적격 보어'의 5형식 구문에서 목적어 it을 보충 설명하는 목적격 보어 자리이다. 따라서 형용사 (B) memorable(기억할 만한)이 정답이다.", translation: '기조 연설자의 연설에서 영감을 주는 그의 개인적 이야기는 연설을 기억에 남게 만들었다.' },
+      { id: 'p5g-u01-p2-03', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-3', question: 'Though it was passed yesterday, the new law will not become ------- until next year.', options: ['effect', 'effects', 'effective', 'effectively'], answer: 2, explanation: '2형식 동사 become 뒤에 오며, 주절의 주어 the new law를 보충 설명하는 주격 보어 자리이다. 따라서 형용사 (C) effective(시행되는)가 정답이다.', translation: '어제 통과되기는 했지만, 새 법은 내년까지 시행되지 않을 것이다.' },
+      { id: 'p5g-u01-p2-04', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-4', question: 'The afternoon flight from Tokyo has been canceled ------- a mechanical problem.', options: ['as much as', 'due to', 'because', 'in case'], answer: 1, explanation: '빈칸 뒤에 명사구 a mechanical problem이 이어지므로 이유를 나타내는 전치사 (B) due to(~ 때문에)가 정답이다. because는 접속사이므로 뒤에 절이 나와야 한다.', translation: '도쿄발 오후 항공편은 기계적 결함 때문에 결항되었다.' },
+      { id: 'p5g-u01-p2-05', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-5', question: "The architect made sure the project plan would be ------- to the town's residents.", options: ['acceptable', 'to accept', 'acceptably', 'accepting'], answer: 0, explanation: "빈칸은 that절의 주어인 the project plan에 대해 설명하는 주격 보어 자리이다. 따라서 '받아들여지는'을 의미하는 형용사 (A) acceptable이 정답이다.", translation: '건축가는 프로젝트 계획이 지역 주민들에게 받아들여질 만하도록 노력했다.' },
+      { id: 'p5g-u01-p2-06', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-6', question: 'Guffey Motors believes that drivers will find its new compact car ------- for city driving.', options: ['idealizes', 'idealize', 'ideally', 'ideal'], answer: 3, explanation: "빈칸은 'find+목적어(its new compact car)+목적격 보어'의 5형식 구문에서 목적어를 보충 설명하는 목적격 보어 자리이므로 형용사 (D) ideal이 정답이다.", translation: '거피 모터스는 운전자들이 자사의 신형 소형차를 도시 주행에 이상적으로 느낄 것이라고 믿는다.' },
+      { id: 'p5g-u01-p2-07', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-7', question: 'The clients from Seaton Beverages seemed slightly ------- with the marketing strategy we proposed.', options: ['disappoint', 'disappoints', 'disappointed', 'disappointment'], answer: 2, explanation: '빈칸은 2형식 동사 seemed의 주격 보어 자리이며, 앞에 부사 slightly가 있으므로 부사의 수식을 받을 수 있는 형용사(과거분사) (C) disappointed(실망한)가 정답이다.', translation: '시튼 음료의 고객들은 우리가 제안한 마케팅 전략에 조금 실망한 것 같았다.' },
+      { id: 'p5g-u01-p2-08', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS PRACTICE', number: 'P2-8', question: '------- the new computers are arriving next week, no plans have been made to dispose of the old ones.', options: ['Despite', 'Nevertheless', 'Although', 'Whereby'], answer: 2, explanation: "빈칸 뒤에 '주어(the new computers)+동사(are arriving)'가 이어지므로 양보의 부사절 접속사 (C) Although가 정답이다. Despite는 전치사, Nevertheless는 접속부사이다.", translation: '다음 주에 새 컴퓨터가 오는데도 기존 컴퓨터를 폐기할 계획을 세우지 않았다.' },
+      { id: 'p5g-u01-t-01', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 1', question: 'The new ------- of cosmetics will be distributed to stores sometime next month.', options: ['line', 'liner', 'lined', 'lining'], answer: 0, explanation: "빈칸 앞에 정관사와 형용사가 있으므로 명사 자리이며, 문맥상 '신제품 라인'을 뜻하는 명사 (A) line이 정답이다.", translation: '새로운 화장품 라인은 다음 달 중에 매장에 유통될 예정이다.' },
+      { id: 'p5g-u01-t-02', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 2', question: 'Due to its variety of uses, demand for corn is expected to remain ------- for the foreseeable future.', options: ['heighten', 'height', 'high', 'highly'], answer: 2, explanation: '2형식 동사 remain 뒤에 오는 주격 보어 자리로, 주어인 demand for corn의 상태를 설명하는 형용사 (C) high(높은)가 정답이다.', translation: '다양한 용도 때문에 옥수수 수요는 가까운 장래에 여전히 높을 것으로 예상된다.' },
+      { id: 'p5g-u01-t-03', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 3', question: 'The Bridgewater School of Design ------- certificates to students upon successful completion of the program.', options: ['is awarding', 'to award', 'having awarded', 'being awarded'], answer: 0, explanation: 'The Bridgewater School of Design이 주어이고 빈칸이 동사 자리이다. 준동사인 to부정사와 분사는 문장의 동사가 될 수 없으므로 (A) is awarding이 정답이다.', translation: '브릿지워터 디자인 학교는 프로그램을 성공적으로 수료하는 즉시 학생들에게 수료증을 수여할 것이다.' },
+      { id: 'p5g-u01-t-04', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 4', question: 'The goal of our publication is to provide ------- to students who want to study overseas.', options: ['to assist', 'assisting', 'assistance', 'assist'], answer: 2, explanation: "빈칸은 to부정사(to provide)의 목적어 자리이므로 '도움'이라는 의미의 명사 (C) assistance가 정답이다.", translation: '우리 출판물의 목적은 유학을 가려는 학생들에게 도움을 제공하는 것이다.' },
+      { id: 'p5g-u01-t-05', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 5', question: "Many rail travelers ------- Westerch Station's layout confusing.", options: ['agree', 'take', 'look', 'find'], answer: 3, explanation: "빈칸 뒤 목적어와 목적격 보어인 형용사 confusing이 있으므로 '~을 ...하게 생각하다, 느끼다'의 의미를 지닌 5형식 동사 (D) find가 정답이다.", translation: '많은 철도 이용객들은 웨스터치 역의 배치가 헷갈린다고 느낀다.' },
+      { id: 'p5g-u01-t-06', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 6', question: 'After analyzing the provided samples, the laboratory ------- a report on the condition of your soil.', options: ['having produced', 'producing', 'to produce', 'will produce'], answer: 3, explanation: '빈칸은 주어 the laboratory의 동사 자리로, a report를 목적어로 취한다. 문장의 동사 역할을 할 수 있는 (D) will produce가 정답이다.', translation: '제공된 샘플을 분석한 후, 실험실에서 토양 상태에 대한 보고서를 작성할 것입니다.' },
+      { id: 'p5g-u01-t-07', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 7', question: '------- the nursery started growing rare seedlings, its profit has increased significantly.', options: ['Since', 'With', 'Despite', 'Due to'], answer: 0, explanation: '빈칸은 완전한 절(the nursery started growing rare seedlings)을 이끄는 부사절 접속사 자리이다. 보기 중 유일한 접속사인 (A) Since(~ 이래로)가 정답이다.', translation: '묘목장이 희귀 묘목을 재배하기 시작한 이래로 수익이 크게 증가했다.' },
+      { id: 'p5g-u01-t-08', part: 'Part 5 문법', unit: 'UNIT 01 문장 구조', section: 'ETS TEST', number: 'TEST 8', question: 'Use an airtight container to keep the finished cake ------- until it is served.', options: ['freshness', 'freshen', 'fresh', 'freshly'], answer: 2, explanation: "빈칸은 'keep+목적어(the finished cake)+목적격 보어'의 5형식 구문에서 목적어를 보충 설명하는 자리이므로 형용사 (C) fresh(신선한)가 정답이다.", translation: '서빙될 때까지 완성된 케이크를 신선하게 유지하기 위해서는 밀폐 용기를 사용하세요.' }
     ];
 
     // =========================================================================
-    // 2. STUDY NOTES & FLASHCARDS DATA (7 ESSENTIAL TOEIC CATEGORIES)
+    // 2. FALLBACK STUDY NOTES (Used only if ./study_notes.json fails to load)
     // =========================================================================
-    const STUDY_NOTES = [
+    const DEFAULT_STUDY_NOTES = [
       {
-        catId: 'nouns',
-        catName: '명사·복합명사·불가산',
-        groups: [
-          {
-            title: '빈출 불가산명사 (관사 a/an X, 복수형 X)',
-            items: [
-              { id: 'n-u1', en: 'advice / information / knowledge', ko: '조언 / 정보 / 지식' },
-              { id: 'n-u2', en: 'consent / access / approval', ko: '동의 / 접근 / 승인' },
-              { id: 'n-u3', en: 'equipment / machinery / furniture', ko: '장비 / 기계류 / 가구' },
-              { id: 'n-u4', en: 'merchandise / baggage / luggage', ko: '상품 / 수하물 / 수하물' },
-              { id: 'n-u5', en: 'advertising / research / permission', ko: '광고업 / 연구 / 허가 (vs. a permit 허가증)' },
-              { id: 'n-u6', en: 'accounting / photocopying / production', ko: '회계 / 복사 / 생산 (vs. a product 제품)' },
-              { id: 'n-u7', en: 'planning / satisfaction', ko: '기획 (vs. a plan 계획) / 만족' }
-            ]
-          },
-          {
-            title: '사람 명사 vs. 사물/추상 명사',
-            items: [
-              { id: 'n-p1', en: 'participant vs. participation', ko: '참여자 vs. 참여' },
-              { id: 'n-p2', en: 'assistant vs. assistance', ko: '조수 vs. 지원, 도움' },
-              { id: 'n-p3', en: 'manufacturer vs. manufacturing', ko: '제조업자 vs. 제조업' },
-              { id: 'n-p4', en: 'visitor vs. visitation', ko: '방문객 vs. 방문' },
-              { id: 'n-p5', en: 'financier vs. finance', ko: '자본가 vs. 금융, 재정' },
-              { id: 'n-p6', en: 'inspector vs. inspection', ko: '검사관 vs. 검사' },
-              { id: 'n-p7', en: 'investor vs. investment', ko: '투자자 vs. 투자' },
-              { id: 'n-p8', en: 'specialist vs. specialty', ko: '전문가 vs. 전문 분야' }
-            ]
-          },
-          {
-            title: '빈출 복합명사 (명사 + 명사)',
-            items: [
-              { id: 'n-c1', en: 'management position / conference registration', ko: '경영[관리]직 / 회의 등록' },
-              { id: 'n-c2', en: 'expiration date / production manager', ko: '유효 기간, 만기일 / 생산 관리 책임자' },
-              { id: 'n-c3', en: 'application form / confirmation letter', ko: '지원서 / 확인서' },
-              { id: 'n-c4', en: 'employee performance / employee productivity', ko: '직원 성과 / 직원 생산성' },
-              { id: 'n-c5', en: 'expansion strategy / marketing strategy', ko: '확장 전략 / 마케팅 전략' },
-              { id: 'n-c6', en: 'assembly line / boarding document', ko: '조립 라인 / 탑승 서류' },
-              { id: 'n-c7', en: 'safety procedure / safety inspection', ko: '안전 절차 / 안전 점검' },
-              { id: 'n-c8', en: 'work environment / transportation expense', ko: '근무 환경 / 운송비' }
-            ]
-          },
-          {
-            title: '다른 품사처럼 보이는 명사 (-al / -ive / -ing)',
-            items: [
-              { id: 'n-t1', en: 'arrival / approval / disposal', ko: '도착 / 승인 / 처분' },
-              { id: 'n-t2', en: 'individual / potential / proposal', ko: '개인 / 잠재력 / 제안(서)' },
-              { id: 'n-t3', en: 'alternative / initiative / objective / representative', ko: '대안 / 주도성, 계획 / 목적 / 대표자, 직원' },
-              { id: 'n-t4', en: 'earnings / housing / opening / pricing', ko: '수익, 소득 / 주택 / 개점, 공석 / 가격 책정' },
-              { id: 'n-t5', en: 'recycling / shipping / advisory / receipt', ko: '재활용 / 배송 / 경보, 권고 / 수령, 영수증' }
-            ]
-          },
-          {
-            title: '전치사·동사 결합 명사 관용구',
-            items: [
-              { id: 'n-i1', en: 'in accordance with / in observance of', ko: '~에 따라서 / ~을 준수하여' },
-              { id: 'n-i2', en: 'in recognition of / in preparation for', ko: '~을 인정하여 / ~에 대비하여' },
-              { id: 'n-i3', en: 'out of stock / out of order / out of service', ko: '품절된 / 고장 난 / 운행되지 않는' },
-              { id: 'n-i4', en: 'at one\'s disposal / on hold / on display', ko: '~의 마음대로 / 보류된 / 전시 중인' },
-              { id: 'n-i5', en: 'for safety reasons / a revision to', ko: '안전상의 이유로 / ~의 변경, 수정' },
-              { id: 'n-i6', en: 'make progress / take initiative / take measures', ko: '진전을 보이다 / 주도권을 쥐다 / 조치를 취하다' }
-            ]
-          }
+        id: 'u01-2v',
+        unit: 'UNIT 01 문장 구조',
+        category: '문법 (UNIT 01~06)',
+        title: '주격 보어가 필요한 2형식 동사 (요약)',
+        items: [
+          { en: 'be / become / remain / stay', ko: '~이다 / ~되다 / ~한 채로 있다' },
+          { en: 'seem / look / appear / prove', ko: '~인 것 같다 / ~하게 보이다 / ~라고 판명되다' }
         ]
       },
       {
-        catId: 'pronouns',
-        catName: '대명사·수 일치',
-        groups: [
-          {
-            title: '재귀대명사 빈출 관용 표현',
-            items: [
-              { id: 'pr-r1', en: 'by oneself (= on one\'s own)', ko: '혼자서, 스스로' },
-              { id: 'pr-r2', en: 'pride oneself on ~', ko: '~에 대해 자부심을 가지다' },
-              { id: 'pr-r3', en: 'familiarize / acquaint oneself with ~', ko: '~을 숙지하다' },
-              { id: 'pr-r4', en: 'keep oneself updated', ko: '최신 소식을 계속 확인하다' },
-              { id: 'pr-r5', en: 'among themselves / in itself', ko: '자기들끼리 / 그 자체로' }
-            ]
-          },
-          {
-            title: '지시대명사 & 수식어 핵심 공식',
-            items: [
-              { id: 'pr-d1', en: 'those who + 복수동사', ko: '~하는 사람들 (them who 불가)' },
-              { id: 'pr-d2', en: 'anyone who + 단수동사', ko: '~하는 사람은 누구나 (항상 단수 취급)' },
-              { id: 'pr-d3', en: 'those + -ing / -ed / 전치사구', ko: '~하는 / ~된 / ~을 가진 사람들' },
-              { id: 'pr-d4', en: 'more/higher than that of (단수) vs. those of (복수)', ko: '앞선 단수명사 = that, 복수명사 = those로 대신' }
-            ]
-          },
-          {
-            title: '수량 표현 & 주어-동사 수 일치',
-            items: [
-              { id: 'pr-q1', en: 'one / each / another + of the + 복수명사 + 단수동사', ko: '하나 / 각각 / 또 다른 하나 (단수 취급)' },
-              { id: 'pr-q2', en: 'both / many / several / (a) few + of the + 복수명사 + 복수동사', ko: '둘 다 / 많은 / 몇몇 / 거의 없는 (복수 취급)' },
-              { id: 'pr-q3', en: 'much / (a) little + of the + 불가산명사 + 단수동사', ko: '많은 / 약간의 (불가산 단수 취급)' },
-              { id: 'pr-q4', en: 'all / most / some / any / half / none + of + 명사', ko: 'of 뒤 명사(복수/불가산)에 동사 수 일치' },
-              { id: 'pr-q5', en: 'the number of + 복수명사 + 단수동사', ko: '~의 수 (단수 취급)' },
-              { id: 'pr-q6', en: 'a number of + 복수명사 + 복수동사', ko: '많은 ~ (복수 취급)' },
-              { id: 'pr-q7', en: 'every / other (형용사) vs. -thing/-one/-body', ko: 'every/other는 주어 불가, -thing/-one은 of the 불가' }
-            ]
-          }
+        id: 'u02-uncountable',
+        unit: 'UNIT 02 명사',
+        category: '문법 (UNIT 01~06)',
+        title: '빈출 불가산명사 (요약)',
+        items: [
+          { en: 'advice / information / knowledge', ko: '조언 / 정보 / 지식' },
+          { en: 'equipment / machinery / furniture', ko: '장비 / 기계류 / 가구' },
+          { en: 'consent / access / permission', ko: '동의 / 접근 / 허가' }
         ]
       },
       {
-        catId: 'adjadv',
-        catName: '형용사·부사',
-        groups: [
-          {
-            title: '형태·의미 혼동 형용사 6쌍',
-            items: [
-              { id: 'aa-c1', en: 'confident vs. confidential', ko: '확신에 찬 vs. 기밀의' },
-              { id: 'aa-c2', en: 'considerable vs. considerate', ko: '상당한 vs. 사려 깊은' },
-              { id: 'aa-c3', en: 'comprehensive vs. comprehensible', ko: '포괄적인, 종합적인 vs. 이해할 수 있는' },
-              { id: 'aa-c4', en: 'extensive vs. extended', ko: '광범위한 vs. 연장된, 장시간의' },
-              { id: 'aa-c5', en: 'informative vs. informed', ko: '유익한 vs. 사전 통보된, 정보에 밝은' },
-              { id: 'aa-c6', en: 'useful vs. used', ko: '유용한 vs. 중고의, 익숙한' }
-            ]
-          },
-          {
-            title: '-ly / -ing / -ed로 끝나는 필수 형용사',
-            items: [
-              { id: 'aa-f1', en: 'costly / likely / lively / orderly / timely', ko: '비용이 드는 / 유력한 / 활기찬 / 질서 정연한 / 시기적절한' },
-              { id: 'aa-f2', en: 'existing / leading / promising / remaining', ko: '기존의 / 선두의 / 촉망되는 / 남아 있는' },
-              { id: 'aa-f3', en: 'qualified / complicated / detailed / experienced / expired', ko: '자격 있는 / 복잡한 / 상세한 / 경력 많은 / 만료된' }
-            ]
-          },
-          {
-            title: 'be동사 + 형용사 + 전치사 관용 표현',
-            items: [
-              { id: 'aa-b1', en: 'be familiar / compatible / consistent / satisfied with', ko: '~에 익숙하다 / 호환되다 / 일치하다 / 만족하다' },
-              { id: 'aa-b2', en: 'be responsible / eligible / available / renowned for', ko: '~을 맡다 / 자격이 있다 / 이용 가능하다 / 유명하다' },
-              { id: 'aa-b3', en: 'be relevant / accessible / comparable / subject to', ko: '~와 관련되다 / 접근 쉽다 / 필적하다 / 대상이다' },
-              { id: 'aa-b4', en: 'be dependent / reliant on', ko: '~에 달려 있다, 의존하다' },
-              { id: 'aa-b5', en: 'be critical / appreciative / capable of', ko: '~에 비판적이다 / 감사하다 / ~할 수 있다' },
-              { id: 'aa-b6', en: 'be enthusiastic / knowledgeable / optimistic about', ko: '~에 열성적이다 / 해박하다 / 낙관적이다' },
-              { id: 'aa-b7', en: 'be exempt from', ko: '~을 면제받다' }
-            ]
-          },
-          {
-            title: '증감·변화 동사 + 부사 & 시간·숫자 수식 부사',
-            items: [
-              { id: 'aa-v1', en: 'significantly / considerably / substantially + 증감동사', ko: '상당히 (increase/decrease/improve/reduce 등)' },
-              { id: 'aa-v2', en: 'dramatically / sharply / noticeably / steadily / slightly', ko: '급격히 / 급격히 / 눈에 띄게 / 꾸준히 / 약간' },
-              { id: 'aa-v3', en: 'approximately / nearly / almost / roughly / at least + 숫자', ko: '대략 / 거의 / 적어도 + 숫자' },
-              { id: 'aa-v4', en: 'shortly / immediately / directly + after / before', ko: '~ 직후에 / ~ 직전에' },
-              { id: 'aa-v5', en: 'formerly / previously / recently (과거) vs. currently (진행)', ko: '이전에 / 최근에 vs. 현재' }
-            ]
-          },
-          {
-            title: '토익 빈출 부사 콜로케이션',
-            items: [
-              { id: 'aa-k1', en: 'temporarily unavailable / highly effective', ko: '일시적으로 이용할 수 없는 / 매우 효과적인' },
-              { id: 'aa-k2', en: 'strictly confidential / fiercely competitive', ko: '엄격히 기밀의 / 대단히 경쟁적인' },
-              { id: 'aa-k3', en: 'conveniently located / newly constructed', ko: '편리한 곳에 위치한 / 신축된' },
-              { id: 'aa-k4', en: 'reasonably priced / specifically designed', ko: '저렴한 가격의 / 특별히 고안된' },
-              { id: 'aa-k5', en: 'available exclusively to / unless otherwise stated', ko: '~만 이용할 수 있는 / 별도 지시가 없다면' },
-              { id: 'aa-k6', en: 'approve unanimously / eagerly await / work closely with', ko: '만장일치로 승인하다 / 간절히 기다리다 / 긴밀히 일하다' }
-            ]
-          }
+        id: 'u08-gerund-to',
+        unit: 'UNIT 08 to부정사와 동명사',
+        category: '문법 (UNIT 07~12)',
+        title: '전치사 to + 동명사/명사 (요약)',
+        items: [
+          { en: 'be dedicated / committed / devoted to -ing', ko: '~에 헌신[전념]하다' },
+          { en: 'look forward to / contribute to / object to -ing', ko: '고대하다 / 기여하다 / 반대하다' }
         ]
       },
       {
-        catId: 'prepconj',
-        catName: '전치사·접속사·접속부사',
-        groups: [
-          {
-            title: '시간 전치사 핵심 구별 (시점 vs 기간)',
-            items: [
-              { id: 'pc-t1', en: 'by (완료: submit/pay/complete) vs. until (계속: continue/wait)', ko: '~까지 (기한 완료) vs. ~까지 (상태 계속)' },
-              { id: 'pc-t2', en: 'during + 명사 vs. for + 숫자 기간 vs. while + 절', ko: '~ 동안 (특정 기간 명사 vs. 숫자 vs. 접속사)' },
-              { id: 'pc-t3', en: 'within + 기간 / throughout + 기간 / as of + 시점', ko: '~ 이내에 / ~ 내내 / ~부로' }
-            ]
-          },
-          {
-            title: '접속사(+주어+동사) vs. 전치사(+명사구) 완벽 대조',
-            items: [
-              { id: 'pc-v1', en: 'although / even though / though vs. despite / in spite of', ko: '비록 ~이지만 (접속사) vs. ~에도 불구하고 (전치사)' },
-              { id: 'pc-v2', en: 'because / since / as / now that vs. because of / due to / owing to', ko: '~ 때문에 (접속사) vs. ~ 때문에 (전치사)' },
-              { id: 'pc-v3', en: 'while vs. during', ko: '~하는 동안 (접속사) vs. ~ 동안 (전치사)' },
-              { id: 'pc-v4', en: 'as soon as / once vs. on / upon + -ing/명사', ko: '~하자마자 (접속사) vs. ~하자마자 (전치사)' },
-              { id: 'pc-v5', en: 'before / after vs. prior to / following', ko: '~ 전/후에 (접·전) vs. ~ 전/후에 (전치사 전용)' },
-              { id: 'pc-v6', en: 'given that / considering that vs. given / considering / in light of', ko: '~을 고려해 볼 때 (접속사) vs. ~을 고려하여 (전치사)' },
-              { id: 'pc-v7', en: 'if / provided (that) / assuming (that) / as long as / unless', ko: '만약 ~라면 / ~하는 한 / ~하지 않는다면 (조건 접속사)' }
-            ]
-          },
-          {
-            title: '구전치사 & 전치사 관용 표현',
-            items: [
-              { id: 'pc-p1', en: 'according to / in compliance with / in accordance with', ko: '~에 따르면 / ~을 준수하여 / ~에 따라서' },
-              { id: 'pc-p2', en: 'on behalf of / instead of / ahead of schedule', ko: '~을 대표하여 / ~ 대신에 / 예정보다 빨리' },
-              { id: 'pc-p3', en: 'in case of / in the event of / as a result of', ko: '~의 경우에 / ~의 경우에 / ~의 결과로' },
-              { id: 'pc-p4', en: 'regardless of / regarding / concerning / pertaining to', ko: '~와 상관없이 / ~에 관한' },
-              { id: 'pc-p5', en: 'in addition to / as well as / other than / aside from', ko: '~에 더하여 / ~뿐만 아니라 / ~을 제외하고' },
-              { id: 'pc-p6', en: 'until further notice / under the supervision of / at one\'s earliest convenience', ko: '추후 공지 때까지 / ~의 감독하에 / 가급적 빨리' }
-            ]
-          },
-          {
-            title: '상관접속사 짝 맞추기',
-            items: [
-              { id: 'pc-c1', en: 'both A and B / either A or B / neither A nor B', ko: 'A와 B 둘 다 / A 또는 B / A도 B도 아닌' },
-              { id: 'pc-c2', en: 'not only A but (also) B (= B as well as A) / not A but B', ko: 'A뿐만 아니라 B도 / A가 아니라 B' }
-            ]
-          },
-          {
-            title: 'Part 6 빈출 접속부사 (단독 부사, 콤마 동반)',
-            items: [
-              { id: 'pc-a1', en: 'however / nevertheless / on the other hand / in contrast', ko: '그러나 / 그럼에도 불구하고 / 반면에 / 그에 반해서' },
-              { id: 'pc-a2', en: 'therefore / thus / consequently / as a result / accordingly', ko: '그러므로 / 따라서 / 결과적으로 / 그 결과 / 그에 따라' },
-              { id: 'pc-a3', en: 'moreover / furthermore / besides / in addition / likewise', ko: '게다가 / 게다가 / 게다가 / 추가로 / 마찬가지로' },
-              { id: 'pc-a4', en: 'otherwise / instead / meanwhile / for instance / to that end', ko: '그렇지 않다면 / 대신에 / 그동안 / 예를 들면 / 그런 목적으로' }
-            ]
-          }
+        id: 'u13-verb-prep',
+        unit: 'UNIT 13 동사 어휘',
+        category: '어휘 (UNIT 13~16)',
+        title: '특정 전치사와 함께 쓰이는 자동사 (요약)',
+        items: [
+          { en: 'comply with / conform to / coincide with', ko: '~을 준수하다 / ~에 따르다 / ~와 일치하다' },
+          { en: 'subscribe to / account for / participate in', ko: '~을 구독하다 / 설명하다·차지하다 / 참석하다' }
         ]
       },
       {
-        catId: 'verbs',
-        catName: '동사·구동사·수동태',
-        groups: [
-          {
-            title: '1형식 자동사 + 전치사 (수동태 불가)',
-            items: [
-              { id: 'v-i1', en: 'comply with / conform to / coincide with', ko: '~을 준수하다 / ~에 따르다 / ~와 일치하다' },
-              { id: 'v-i2', en: 'depend on / rely on / focus on / concentrate on', ko: '~에 의존하다 / ~에 집중하다' },
-              { id: 'v-i3', en: 'consist of / result from / benefit from / refrain from', ko: '~로 구성되다 / ~에서 발생하다 / 이득을 얻다 / ~을 삼가다' },
-              { id: 'v-i4', en: 'subscribe to / contribute to / object to / refer to / respond to', ko: '구독하다 / 기여하다 / 반대하다 / 참고하다 / 답변하다' },
-              { id: 'v-i5', en: 'apply for(to) / register for / qualify for / account for', ko: '지원하다 / 등록하다 / 자격을 얻다 / 설명하다, 차지하다' },
-              { id: 'v-i6', en: 'participate in / specialize in / serve as / appeal to / proceed with', ko: '참석하다 / 전문으로 하다 / ~로 역임하다 / 호소하다 / 진행하다' }
-            ]
-          },
-          {
-            title: '빈출 구동사 (동사 + 전치사/부사)',
-            items: [
-              { id: 'v-p1', en: 'look into / carry out / bring up / act on', ko: '알아보다, 조사하다 / 수행하다 / (화제를) 꺼내다 / 작용하다' },
-              { id: 'v-p2', en: 'hand in (= turn in) / hand over / take over from', ko: '제출하다 / 넘겨주다 / ~로부터 인계받다' },
-              { id: 'v-p3', en: 'pour in / team up with / sign up for / pick out', ko: '쏟아지다 / ~와 협력하다 / 등록하다 / 선택하다' },
-              { id: 'v-p4', en: 'take place / shut down / use up / take apart', ko: '열리다 / 정지시키다 / 다 써 버리다 / 분해하다' }
-            ]
-          },
-          {
-            title: '타동사+전치사 & 빈출 수동태 표현',
-            items: [
-              { id: 'v-s1', en: 'be attributed to / be deducted from / be equipped with', ko: '~의 덕분으로 여겨지다 / ~에서 차감되다 / ~을 갖추고 있다' },
-              { id: 'v-s2', en: 'be recognized for / be forwarded to / be informed of', ko: '~의 공로를 인정받다 / ~에게 전달되다 / ~에 대해 알다' },
-              { id: 'v-s3', en: 'prohibit [prevent/keep] A from -ing', ko: 'A가 ~하는 것을 금지하다[막다]' },
-              { id: 'v-s4', en: 'assist A with B / provide A with B / compensate A for B', ko: 'A의 B를 돕다 / A에게 B를 제공하다 / A에게 B를 보상하다' },
-              { id: 'v-s5', en: 'remind / inform / notify + 사람 + of 명사 / that절', ko: '사람에게 ~을 상기시키다 / 알리다' }
-            ]
-          },
-          {
-            title: '당위성 that절 동사원형 (should 생략)',
-            items: [
-              { id: 'v-d1', en: 'insist / advise / urge / require / request / recommend / suggest + that S + (should) V원형', ko: '주장·권고·요구·제안 동사 뒤 that절에는 동사원형' },
-              { id: 'v-d2', en: 'It is necessary / imperative / vital / important / critical + that S + (should) V원형', ko: '필수적·중요한 당위성 형용사 뒤 that절에는 동사원형' }
-            ]
-          }
-        ]
-      },
-      {
-        catId: 'verbals',
-        catName: 'to부정사·동명사·분사',
-        groups: [
-          {
-            title: 'to부정사를 목적어/목적격 보어로 취하는 동사',
-            items: [
-              { id: 'vb-t1', en: 'want / hope / wish / decide / plan / intend / agree / refuse / fail / manage / deserve / aim + to V', ko: 'to부정사만 목적어로 취하는 핵심 동사' },
-              { id: 'vb-t2', en: 'ask / require / allow / permit / advise / urge / encourage / invite / remind / enable / expect + O + to V', ko: '5형식 목적격 보어로 to V (수동태: be p.p. + to V)' },
-              { id: 'vb-t3', en: 'authority / opportunity / ability / decision / effort / plan / way / right + to V', ko: 'to부정사의 수식을 받는 빈출 명사' }
-            ]
-          },
-          {
-            title: '동명사를 목적어로 취하는 동사 & 함정 전치사 to',
-            items: [
-              { id: 'vb-g1', en: 'avoid / consider / suggest / recommend / finish / postpone / enjoy / include / discontinue / admit / deny / mind + -ing', ko: '동명사(-ing)를 목적어로 취하는 핵심 동사' },
-              { id: 'vb-g2', en: 'be dedicated / committed / devoted to + -ing/명사', ko: '~에 헌신[전념]하다 (전치사 to 주의!)' },
-              { id: 'vb-g3', en: 'look forward to / contribute to / object to / lead to + -ing/명사', ko: '고대하다 / 기여하다 / 반대하다 / ~로 이어지다' },
-              { id: 'vb-g4', en: 'be used [accustomed] to / be opposed to / be subject to + -ing/명사', ko: '~에 익숙하다 / 반대하다 / ~의 대상이다' }
-            ]
-          },
-          {
-            title: '감정 분사 (-ing 유발 vs. -ed 느낌) & 빈출 분사+명사',
-            items: [
-              { id: 'vb-p1', en: 'exciting / satisfying / pleasing / confusing / tiring / surprising / interesting', ko: '감정을 유발하는 사물/상황 (현재분사 -ing)' },
-              { id: 'vb-p2', en: 'excited / satisfied / pleased / confused / tired / surprised / interested / delighted', ko: '감정을 느끼는 사람 (과거분사 -ed)' },
-              { id: 'vb-p3', en: 'existing facility / remaining staff / demanding task / leading company / growing industry', ko: '기존 시설 / 남은 직원 / 까다로운 업무 / 선두 기업 / 성장 산업' },
-              { id: 'vb-p4', en: 'detailed information / experienced employee / updated manual / qualified applicant / damaged item', ko: '자세한 정보 / 경력 직원 / 업데이트된 설명서 / 적격 지원자 / 파손품' }
-            ]
-          }
-        ]
-      },
-      {
-        catId: 'clauses',
-        catName: '관계사·비교·가정법·도치',
-        groups: [
-          {
-            title: '관계대명사 vs. 관계부사 핵심 공식',
-            items: [
-              { id: 'cl-r1', en: '관계대명사 (who/which/that) + 불완전한 절', ko: '주어 또는 목적어가 빠진 절 (콤마·전치사 뒤 that 불가)' },
-              { id: 'cl-r2', en: '소유격 관계대명사 whose + (무관사) 명사', ko: '사람·사물 선행사 모두 가능, 뒤에 완전한 절' },
-              { id: 'cl-r3', en: '수량 표현 + of + whom (사람) / which (사물)', ko: 'most/some/all/two of whom(which) — 대명사 them 불가' },
-              { id: 'cl-r4', en: '관계부사 (when/where/why/how) + 완전한 절', ko: '전치사 + 관계대명사(in/on/at which)로 전환 가능' }
-            ]
-          },
-          {
-            title: '비교급·최상급 강조 부사 & 관용 표현',
-            items: [
-              { id: 'cl-c1', en: 'much / even / far / still / a lot / considerably / significantly + 비교급', ko: '훨씬, 상당히 (very/too는 비교급 강조 불가)' },
-              { id: 'cl-c2', en: 'the very [single] + 최상급 / by far + the 최상급 / the 최상급 + ever', ko: '최상급 강조 부사 위치 주의' },
-              { id: 'cl-c3', en: 'no later than / at the latest / at the earliest / no longer / A rather than B', ko: '늦어도 ~까지 / 아무리 늦어도 / 아무리 빨라도 / 더 이상 ~않는 / B보다는 A' }
-            ]
-          },
-          {
-            title: '가정법 3대 공식 & 도치 4유형',
-            items: [
-              { id: 'cl-s1', en: '가정법 과거: If S + V과거(were), S + would/could + V원형', ko: '현재 사실 반대 가정' },
-              { id: 'cl-s2', en: '가정법 과거완료: If S + had p.p., S + would/could + have p.p.', ko: '과거 사실 반대 가정 (if 생략 도치: Had S + p.p.)' },
-              { id: 'cl-s3', en: '가정법 미래: If S + should V원형, S + will/명령문', ko: '희박한 미래 가정 (if 생략 도치: Should S + V원형)' },
-              { id: 'cl-s4', en: '도치 3유형: 보어 도치 / 부정어(Seldom/Never) 도치 / Only 도치', ko: 'Included is ~ / Seldom does S V / Only after ~ did S V' }
-            ]
-          }
+        id: 'u18-conj-adv',
+        unit: 'UNIT 18 접속부사 문제',
+        category: 'Part 6 (접속부사)',
+        title: 'Part 6 빈출 접속부사 (요약)',
+        items: [
+          { en: 'however / nevertheless / on the other hand', ko: '그러나 / 그럼에도 불구하고 / 반면에' },
+          { en: 'therefore / consequently / moreover / otherwise', ko: '그러므로 / 결과적으로 / 게다가 / 그렇지 않다면' }
         ]
       }
     ];
@@ -962,22 +775,29 @@
     // 3. LOCALSTORAGE & STATE LAYER
     // =========================================================================
     const STORAGE_KEYS = {
-      IMPORTED_QS: 'ets_p56_imported_qs_v3',
-      SOLVED:      'ets_p56_solved_v3',
-      WRONG:       'ets_p56_wrong_v3',
-      BOOKMARKS:   'ets_p56_bookmarks_v3',
-      MEMORIZED:   'ets_p56_memorized_v3'
+      IMPORTED_QS:    'ets_p56_imported_qs_v3',
+      IMPORTED_NOTES: 'ets_p56_imported_notes_v3',
+      SOLVED:         'ets_p56_solved_v3',
+      WRONG:          'ets_p56_wrong_v3',
+      BOOKMARKS:      'ets_p56_bookmarks_v3',
+      MEMORIZED:      'ets_p56_memorized_v3'
     };
 
     const OPTION_LABELS = ['A', 'B', 'C', 'D'];
 
     let db = {
       questions: [],       // Merged: DEFAULT + fetched questions.json + localStorage imported
-      importedQs: [],      // Only user-imported questions saved in localStorage
+      fetchedQs: [],
+      importedQs: [],
+      studyNotes: [],      // Merged: fetched study_notes.json or DEFAULT_STUDY_NOTES + importedNotes
+      fetchedNotes: [],
+      importedNotes: [],
+      questionsFetchFailed: false,
+      notesFetchFailed: false,
       solved: {},          // { [id]: { correct: bool } }
       wrongIds: [],        // string[]
       bookmarkIds: [],     // string[]
-      memorizedIds: []     // string[] (for Study Notes)
+      memorizedIds: []     // string[]
     };
 
     let state = {
@@ -998,19 +818,27 @@
       lastWrongQuestions: [],
       // Study notes
       notesCat: 'all',
+      notesUnit: 'all',
       maskMode: 'none',          // 'none' | 'ko' | 'en'
-      unmemOnly: false
+      unmemOnly: false,
+      // Flashcard modal
+      fcItems: [],
+      fcIndex: 0,
+      fcFlipped: false,
+      fcMemorizedInSession: 0
     };
 
     function loadProgressFromStorage() {
       try {
         db.importedQs = JSON.parse(localStorage.getItem(STORAGE_KEYS.IMPORTED_QS) || '[]');
+        db.importedNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.IMPORTED_NOTES) || '[]');
         db.solved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SOLVED) || '{}');
         db.wrongIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.WRONG) || '[]');
         db.bookmarkIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]');
         db.memorizedIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMORIZED) || '[]');
       } catch (e) {
         db.importedQs = [];
+        db.importedNotes = [];
         db.solved = {};
         db.wrongIds = [];
         db.bookmarkIds = [];
@@ -1021,6 +849,7 @@
     function saveProgressToStorage() {
       try {
         localStorage.setItem(STORAGE_KEYS.IMPORTED_QS, JSON.stringify(db.importedQs));
+        localStorage.setItem(STORAGE_KEYS.IMPORTED_NOTES, JSON.stringify(db.importedNotes));
         localStorage.setItem(STORAGE_KEYS.SOLVED, JSON.stringify(db.solved));
         localStorage.setItem(STORAGE_KEYS.WRONG, JSON.stringify(db.wrongIds));
         localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(db.bookmarkIds));
@@ -1047,48 +876,106 @@
       };
     }
 
-    function rebuildQuestionBank(fetchedList = []) {
+    function normalizeNoteSection(sec) {
+      if (!sec || !sec.id || !sec.title || !Array.isArray(sec.items)) return null;
+      return {
+        id: String(sec.id),
+        unit: sec.unit || '기타 단원',
+        category: sec.category || '기타',
+        title: sec.title,
+        items: sec.items
+          .filter(it => it && typeof it.en === 'string' && typeof it.ko === 'string')
+          .map((it, idx) => ({
+            uid: it.id ? String(it.id) : `${sec.id}__${idx}`,
+            en: it.en,
+            ko: it.ko
+          }))
+      };
+    }
+
+    function rebuildQuestionBank() {
       const merged = [];
       const idxMap = new Map();
-
       const addList = (arr) => {
         if (!Array.isArray(arr)) return;
         arr.forEach(raw => {
           const norm = normalizeQuestion(raw);
           if (!norm) return;
-          if (idxMap.has(norm.id)) {
-            merged[idxMap.get(norm.id)] = norm;
-          } else {
+          if (idxMap.has(norm.id)) merged[idxMap.get(norm.id)] = norm;
+          else {
             idxMap.set(norm.id, merged.length);
             merged.push(norm);
           }
         });
       };
-
       addList(DEFAULT_QUESTIONS);
-      addList(fetchedList);
+      addList(db.fetchedQs);
       addList(db.importedQs);
-
       db.questions = merged;
       updateHeaderLoadBadge();
     }
 
-    async function autoFetchQuestionsJson() {
-      try {
-        const res = await fetch('./questions.json', { cache: 'no-cache' });
-        if (!res.ok) throw new Error('not found');
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
-        if (list.length > 0) {
-          rebuildQuestionBank(list);
-          renderAllBadgesAndActiveView();
-          return;
-        }
-      } catch (e) {
-        // Silently fall back to DEFAULT_QUESTIONS + localStorage
+    function rebuildStudyNotes() {
+      const base = (db.fetchedNotes.length > 0 || db.importedNotes.length > 0) ? [] : DEFAULT_STUDY_NOTES;
+      const merged = [];
+      const idxMap = new Map();
+      const addList = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(raw => {
+          const norm = normalizeNoteSection(raw);
+          if (!norm) return;
+          if (idxMap.has(norm.id)) merged[idxMap.get(norm.id)] = norm;
+          else {
+            idxMap.set(norm.id, merged.length);
+            merged.push(norm);
+          }
+        });
+      };
+      addList(base);
+      addList(db.fetchedNotes);
+      addList(db.importedNotes);
+      db.studyNotes = merged;
+    }
+
+    async function autoFetchAllJson() {
+      const [qRes, nRes] = await Promise.allSettled([
+        fetch('./questions.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(); return r.json(); }),
+        fetch('./study_notes.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      ]);
+
+      if (qRes.status === 'fulfilled') {
+        const data = qRes.value;
+        db.fetchedQs = Array.isArray(data) ? data : (Array.isArray(data?.questions) ? data.questions : []);
+        db.questionsFetchFailed = db.fetchedQs.length === 0;
+      } else {
+        db.fetchedQs = [];
+        db.questionsFetchFailed = true;
       }
-      rebuildQuestionBank([]);
+
+      if (nRes.status === 'fulfilled') {
+        const data = nRes.value;
+        db.fetchedNotes = Array.isArray(data) ? data : (Array.isArray(data?.notes) ? data.notes : []);
+        db.notesFetchFailed = db.fetchedNotes.length === 0;
+      } else {
+        db.fetchedNotes = [];
+        db.notesFetchFailed = true;
+      }
+
+      rebuildQuestionBank();
+      rebuildStudyNotes();
+      updateFetchBanners();
       renderAllBadgesAndActiveView();
+    }
+
+    function updateFetchBanners() {
+      const bankBanner = document.getElementById('bank-fetch-banner');
+      const notesBanner = document.getElementById('notes-fetch-banner');
+      if (bankBanner) {
+        bankBanner.classList.toggle('hidden', !(db.questionsFetchFailed && db.importedQs.length === 0));
+      }
+      if (notesBanner) {
+        notesBanner.classList.toggle('hidden', !(db.notesFetchFailed && db.importedNotes.length === 0));
+      }
     }
 
     function updateHeaderLoadBadge() {
@@ -1697,6 +1584,12 @@
     // =========================================================================
     function setNotesCategory(catId) {
       state.notesCat = catId;
+      state.notesUnit = 'all';
+      renderNotesView();
+    }
+
+    function setNotesUnit(unitVal) {
+      state.notesUnit = unitVal;
       renderNotesView();
     }
 
@@ -1724,117 +1617,197 @@
       renderNotesView();
     }
 
-    function toggleMemorizedItem(itemId) {
-      if (db.memorizedIds.includes(itemId)) {
-        db.memorizedIds = db.memorizedIds.filter(id => id !== itemId);
+    function toggleMemorizedItem(uid) {
+      if (db.memorizedIds.includes(uid)) {
+        db.memorizedIds = db.memorizedIds.filter(id => id !== uid);
       } else {
-        db.memorizedIds.push(itemId);
+        db.memorizedIds.push(uid);
       }
       saveProgressToStorage();
       renderNotesView();
     }
 
+    function getFilteredNoteSections() {
+      const query = (document.getElementById('notes-search')?.value || '').trim().toLowerCase();
+      return db.studyNotes.map(sec => {
+        if (state.notesCat !== 'all' && sec.category !== state.notesCat) return null;
+        if (state.notesUnit !== 'all' && sec.unit !== state.notesUnit) return null;
+
+        const titleMatch = query && (sec.title.toLowerCase().includes(query) || sec.unit.toLowerCase().includes(query));
+        const items = sec.items.filter(it => {
+          if (state.unmemOnly && db.memorizedIds.includes(it.uid)) return false;
+          if (query && !titleMatch && !it.en.toLowerCase().includes(query) && !it.ko.toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+        if (items.length === 0) return null;
+        return { ...sec, filteredItems: items };
+      }).filter(Boolean);
+    }
+
     function renderNotesView() {
-      // Calculate overall progress
-      let allItems = [];
-      STUDY_NOTES.forEach(cat => cat.groups.forEach(g => g.items.forEach(it => allItems.push(it))));
-      const memCount = allItems.filter(it => db.memorizedIds.includes(it.id)).length;
+      // Overall progress
+      const allItems = db.studyNotes.flatMap(sec => sec.items);
+      const memCount = allItems.filter(it => db.memorizedIds.includes(it.uid)).length;
       const memPct = allItems.length > 0 ? Math.round((memCount / allItems.length) * 100) : 0;
 
-      document.getElementById('notes-progress-text').textContent = `${memCount} / ${allItems.length} (${memPct}%)`;
+      document.getElementById('notes-progress-text').textContent = `${memCount} / ${allItems.length}개 (${memPct}%)`;
       document.getElementById('notes-progress-bar').style.width = `${memPct}%`;
 
-      // Render Category Pills
+      // Category Pills (Dynamic from data)
+      const categories = ['all', ...new Set(db.studyNotes.map(s => s.category))];
+      if (!categories.includes(state.notesCat)) state.notesCat = 'all';
+
       const pillsEl = document.getElementById('notes-cat-pills');
       pillsEl.innerHTML = '';
-      const catList = [{ catId: 'all', catName: '전체 보기' }, ...STUDY_NOTES];
-      catList.forEach(cat => {
-        const isAct = state.notesCat === cat.catId;
+      categories.forEach(cat => {
+        const isAct = state.notesCat === cat;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.onclick = () => setNotesCategory(cat.catId);
+        btn.onclick = () => setNotesCategory(cat);
         btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition-colors ${isAct ? 'bg-navy text-white border-navy' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}`;
-        btn.textContent = cat.catName;
+        btn.textContent = cat === 'all' ? '전체' : cat;
         pillsEl.appendChild(btn);
       });
 
-      // Filter & Render Cards
-      const query = (document.getElementById('notes-search').value || '').trim().toLowerCase();
+      // UNIT Dropdown (Dynamic from data, scoped by category if selected)
+      const unitSelect = document.getElementById('notes-unit-select');
+      const availableUnits = [...new Set(
+        db.studyNotes
+          .filter(s => state.notesCat === 'all' || s.category === state.notesCat)
+          .map(s => s.unit)
+      )];
+      if (state.notesUnit !== 'all' && !availableUnits.includes(state.notesUnit)) {
+        state.notesUnit = 'all';
+      }
+      unitSelect.innerHTML = `<option value="all">전체 UNIT (${availableUnits.length})</option>` +
+        availableUnits.map(u => `<option value="${escAttr(u)}" ${state.notesUnit === u ? 'selected' : ''}>${u}</option>`).join('');
+
+      // Render Filtered Sections
+      const filteredSections = getFilteredNoteSections();
       const container = document.getElementById('notes-content-container');
       container.innerHTML = '';
 
-      let renderedCount = 0;
+      if (filteredSections.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-slate-400 text-sm font-medium border border-slate-200/80">조건에 맞는 암기 항목이 없습니다.</div>`;
+        return;
+      }
 
-      STUDY_NOTES.forEach(cat => {
-        if (state.notesCat !== 'all' && state.notesCat !== cat.catId) return;
+      filteredSections.forEach(sec => {
+        const secTotal = sec.items.length;
+        const secMem = sec.items.filter(it => db.memorizedIds.includes(it.uid)).length;
+        const secPct = secTotal > 0 ? Math.round((secMem / secTotal) * 100) : 0;
 
-        // Category-level progress
-        const catItems = cat.groups.flatMap(g => g.items);
-        const catMem = catItems.filter(it => db.memorizedIds.includes(it.id)).length;
-        const catPct = Math.round((catMem / catItems.length) * 100);
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80';
 
-        const filteredGroups = cat.groups.map(g => {
-          const items = g.items.filter(it => {
-            if (state.unmemOnly && db.memorizedIds.includes(it.id)) return false;
-            if (query && !it.en.toLowerCase().includes(query) && !it.ko.toLowerCase().includes(query)) return false;
-            return true;
-          });
-          return { ...g, items };
-        }).filter(g => g.items.length > 0);
-
-        if (filteredGroups.length === 0) return;
-
-        const catSection = document.createElement('div');
-        catSection.className = 'space-y-3';
-        catSection.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-brand"></span>
-              <h3 class="text-base font-extrabold text-navy">${cat.catName}</h3>
-            </div>
-            <span class="text-xs font-bold text-slate-500">암기 ${catMem}/${catItems.length} (${catPct}%)</span>
-          </div>
-        `;
-
-        filteredGroups.forEach(group => {
-          const card = document.createElement('div');
-          card.className = 'bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80';
-
-          const rowsHtml = group.items.map(it => {
-            renderedCount++;
-            const isMem = db.memorizedIds.includes(it.id);
-            const enMask = state.maskMode === 'en' ? 'blur-mask' : '';
-            const koMask = state.maskMode === 'ko' ? 'blur-mask' : '';
-
-            return `
-              <div class="py-3 border-b border-slate-100 last:border-b-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 ${isMem ? 'opacity-65' : ''}">
-                <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-3 items-baseline">
-                  <div onclick="this.classList.toggle('blur-revealed')" class="sm:col-span-6 text-sm font-bold text-navy leading-snug ${enMask}">
-                    ${it.en}
-                  </div>
-                  <div onclick="this.classList.toggle('blur-revealed')" class="sm:col-span-6 text-xs sm:text-sm text-slate-600 leading-snug ${koMask}">
-                    ${it.ko}
-                  </div>
+        const rowsHtml = sec.filteredItems.map(it => {
+          const isMem = db.memorizedIds.includes(it.uid);
+          const enMask = state.maskMode === 'en' ? 'blur-mask' : '';
+          const koMask = state.maskMode === 'ko' ? 'blur-mask' : '';
+          return `
+            <div class="py-2.5 border-b border-slate-100 last:border-b-0 flex items-start sm:items-center gap-3 ${isMem ? 'opacity-60' : ''}">
+              <input type="checkbox" ${isMem ? 'checked' : ''} onchange="toggleMemorizedItem('${escAttr(it.uid)}')" class="mt-1 sm:mt-0 w-4 h-4 rounded border-slate-300 text-brand focus:ring-brand cursor-pointer shrink-0" />
+              <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                <div onclick="this.classList.toggle('blur-revealed')" class="sm:col-span-6 text-sm font-bold text-navy leading-snug ${enMask}">
+                  ${it.en}
                 </div>
-                <button onclick="toggleMemorizedItem('${it.id}')" class="self-end sm:self-center px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors shrink-0 ${isMem ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'}">
-                  ${isMem ? '✓ 암기 완료' : '암기 체크'}
-                </button>
+                <div onclick="this.classList.toggle('blur-revealed')" class="sm:col-span-6 text-xs sm:text-sm text-slate-600 leading-snug ${koMask}">
+                  ${it.ko}
+                </div>
               </div>
-            `;
-          }).join('');
-
-          card.innerHTML = `
-            <h4 class="text-xs sm:text-sm font-extrabold text-brand mb-2 pb-2 border-b border-slate-100">${group.title}</h4>
-            <div>${rowsHtml}</div>
+            </div>
           `;
-          catSection.appendChild(card);
-        });
+        }).join('');
 
-        container.appendChild(catSection);
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-slate-100">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-brand-light text-brand text-[11px] font-extrabold">${sec.unit}</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-navy">${sec.title}</h4>
+            </div>
+            <span class="text-xs font-bold text-slate-500 tabular-nums">암기 ${secMem}/${secTotal} (${secPct}%)</span>
+          </div>
+          <div>${rowsHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==================== FLASHCARD MINI-TEST LOGIC ====================
+    function openFlashcardModal() {
+      const sections = getFilteredNoteSections();
+      const flat = [];
+      sections.forEach(sec => {
+        sec.filteredItems.forEach(it => {
+          flat.push({ ...it, unit: sec.unit, title: sec.title });
+        });
       });
 
-      if (renderedCount === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center text-slate-400 text-sm font-medium border border-slate-200/80">조건에 맞는 암기 항목이 없습니다.</div>`;
+      if (flat.length === 0) {
+        showToast('테스트할 암기 항목이 없습니다. 필터를 확인해 주세요.');
+        return;
+      }
+
+      // Shuffle
+      for (let i = flat.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [flat[i], flat[j]] = [flat[j], flat[i]];
+      }
+
+      state.fcItems = flat;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      state.fcMemorizedInSession = 0;
+
+      document.getElementById('fc-card-body').classList.remove('hidden');
+      document.getElementById('fc-done-body').classList.add('hidden');
+      document.getElementById('flashcard-modal').classList.remove('hidden');
+      renderFlashcard();
+    }
+
+    function closeFlashcardModal() {
+      document.getElementById('flashcard-modal').classList.add('hidden');
+      renderNotesView();
+    }
+
+    function renderFlashcard() {
+      const total = state.fcItems.length;
+      const item = state.fcItems[state.fcIndex];
+      document.getElementById('fc-counter').textContent = `${state.fcIndex + 1} / ${total}`;
+      document.getElementById('fc-progress-bar').style.width = `${((state.fcIndex + 1) / total) * 100}%`;
+      document.getElementById('fc-meta').textContent = `${item.unit} · ${item.title}`;
+      document.getElementById('fc-en').textContent = item.en;
+      document.getElementById('fc-ko').textContent = item.ko;
+
+      state.fcFlipped = false;
+      document.getElementById('fc-ko-wrap').classList.add('hidden');
+      document.getElementById('fc-hint').classList.remove('hidden');
+    }
+
+    function flipFlashcard() {
+      state.fcFlipped = !state.fcFlipped;
+      document.getElementById('fc-ko-wrap').classList.toggle('hidden', !state.fcFlipped);
+      document.getElementById('fc-hint').classList.toggle('hidden', state.fcFlipped);
+    }
+
+    function flashcardAnswer(memorized) {
+      const item = state.fcItems[state.fcIndex];
+      if (memorized) {
+        if (!db.memorizedIds.includes(item.uid)) {
+          db.memorizedIds.push(item.uid);
+          saveProgressToStorage();
+        }
+        state.fcMemorizedInSession++;
+      }
+
+      if (state.fcIndex < state.fcItems.length - 1) {
+        state.fcIndex++;
+        renderFlashcard();
+      } else {
+        document.getElementById('fc-card-body').classList.add('hidden');
+        document.getElementById('fc-done-body').classList.remove('hidden');
+        document.getElementById('fc-done-summary').textContent = `총 ${state.fcItems.length}개 중 ${state.fcMemorizedInSession}개를 암기 완료로 체크했습니다.`;
       }
     }
 
@@ -1946,12 +1919,35 @@
     function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
 
     function mergeImportedQuestions(parsed) {
-      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
-      if (list.length === 0) throw new Error('불러올 문항 배열이 비어 있습니다.');
+      const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : (Array.isArray(parsed?.notes) ? parsed.notes : []));
+      if (list.length === 0) throw new Error('불러올 JSON 배열이 비어 있습니다.');
 
+      // Auto-detect study_notes.json vs questions.json
+      const first = list[0];
+      const isStudyNotes = first && Array.isArray(first.items) && typeof first.title === 'string';
+
+      if (isStudyNotes) {
+        const map = new Map();
+        db.importedNotes.forEach((s, i) => map.set(s.id, i));
+        list.forEach(raw => {
+          const norm = normalizeNoteSection(raw);
+          if (!norm) return;
+          if (map.has(norm.id)) db.importedNotes[map.get(norm.id)] = norm;
+          else {
+            map.set(norm.id, db.importedNotes.length);
+            db.importedNotes.push(norm);
+          }
+        });
+        saveProgressToStorage();
+        rebuildStudyNotes();
+        updateFetchBanners();
+        renderAllBadgesAndActiveView();
+        return { type: 'notes', count: db.studyNotes.reduce((s, sec) => s + sec.items.length, 0) };
+      }
+
+      // Otherwise treat as questions.json
       const map = new Map();
       db.importedQs.forEach((q, i) => map.set(q.id, i));
-      let added = 0;
       list.forEach(raw => {
         const norm = normalizeQuestion(raw);
         if (!norm) return;
@@ -1959,14 +1955,14 @@
         else {
           map.set(norm.id, db.importedQs.length);
           db.importedQs.push(norm);
-          added++;
         }
       });
 
       saveProgressToStorage();
-      rebuildQuestionBank(db.questions);
+      rebuildQuestionBank();
+      updateFetchBanners();
       renderAllBadgesAndActiveView();
-      return added;
+      return { type: 'questions', count: db.questions.length };
     }
 
     function handlePasteQuestionImport() {
@@ -1980,9 +1976,9 @@
       }
       try {
         const parsed = JSON.parse(raw);
-        mergeImportedQuestions(parsed);
+        const res = mergeImportedQuestions(parsed);
         closeImportModal();
-        showToast(`문제 불러오기 완료! (현재 총 ${db.questions.length}문항)`);
+        showToast(res.type === 'notes' ? `핵심 암기장 로드 완료! (총 ${res.count}개 항목)` : `문제 불러오기 완료! (총 ${res.count}문항)`);
       } catch (err) {
         errEl.textContent = `JSON 파싱 오류: ${err.message}`;
         errEl.classList.remove('hidden');
@@ -1998,13 +1994,15 @@
     async function processQuestionFiles(files) {
       const errEl = document.getElementById('import-error-msg');
       errEl.classList.add('hidden');
+      let lastRes = null;
       try {
         for (const f of files) {
           const text = await f.text();
-          mergeImportedQuestions(JSON.parse(text));
+          lastRes = mergeImportedQuestions(JSON.parse(text));
         }
         closeImportModal();
-        showToast(`파일 불러오기 완료! (현재 총 ${db.questions.length}문항)`);
+        if (lastRes?.type === 'notes') showToast(`핵심 암기장 로드 완료! (총 ${lastRes.count}개 항목)`);
+        else showToast(`파일 불러오기 완료! (총 ${db.questions.length}문항)`);
       } catch (err) {
         errEl.textContent = `파일 오류: ${err.message}`;
         errEl.classList.remove('hidden');
@@ -2133,7 +2131,7 @@
       loadProgressFromStorage();
       setupDropzone();
       setupKeyboardShortcuts();
-      autoFetchQuestionsJson();
+      autoFetchAllJson();
     });
   </script>
 </body>
